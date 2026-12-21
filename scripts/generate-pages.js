@@ -227,7 +227,7 @@ export function renderSite(locale) {
       </div>
       <div class="hero__showcase container" aria-hidden="true">
         ${laptopFrame(picture(showDesktop.images.desktop, showDesktop.images.desktopJpg, "", { width: 1600, height: 1000, eager: true }), "hero__laptop")}
-        ${phoneFrame(picture(showMobile.images.mobile, showMobile.images.mobileJpg, "", { width: 780, height: 1328, eager: true }), "hero__phone")}
+        ${phoneFrame(picture(showMobile.images.mobile, showMobile.images.mobileJpg, "", { width: 780, height: 1688, eager: true }), "hero__phone")}
       </div>
     </section>
 
@@ -435,7 +435,7 @@ ${ctaBand()}`;
     <section class="case-visual" aria-hidden="true">
       <div class="container case-visual__inner">
         ${laptopFrame(picture(project.images.desktop, project.images.desktopJpg, "", { width: 1600, height: 1000, eager: true }), "case-visual__laptop")}
-        ${phoneFrame(picture(project.images.mobile, project.images.mobileJpg, "", { width: 780, height: 1328 }), "case-visual__phone")}
+        ${phoneFrame(picture(project.images.mobile, project.images.mobileJpg, "", { width: 780, height: 1688 }), "case-visual__phone")}
       </div>
     </section>
 

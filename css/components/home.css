@@ -181,8 +181,14 @@
 .phone__screen {
   overflow: hidden;
   border-radius: 1.35rem;
-  aspect-ratio: 9 / 18;
+  aspect-ratio: 390 / 844;
   background: #fff;
+}
+
+.phone__screen picture,
+.laptop__screen picture {
+  display: block;
+  height: 100%;
 }
 
 .phone__screen img {
