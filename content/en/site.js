@@ -58,7 +58,7 @@ export const home = {
     secondary: { label: "Our projects", href: "/projecten" },
   },
   work: {
-    label: "Work",
+    label: "Projects",
     title: "Recently launched.",
     text: "Websites we built recently. All live, for real businesses.",
     link: { label: "All projects", href: "/projecten" },
@@ -121,8 +121,8 @@ export const pricingPage = {
 };
 
 export const workPage = {
-  label: "Work",
-  title: "Our work.",
+  label: "Projects",
+  title: "Our projects.",
   text: "Websites we designed and built. All live, for real businesses.",
 };
 

@@ -40,15 +40,15 @@ function toneClass(tone) {
 }
 
 /**
- * Primaire knop: tekstblok plus los pijlblok.
+ * Primaire knop: effen vlak met rand en een harde, verschoven schaduw.
+ * Alleen de verzendknop krijgt een icoon (het vliegtuigje), via iconHtml.
  * @param {{ href?: string, label: string, tone?: "dark"|"blue", size?: "sm", className?: string,
- *   type?: "button"|"submit", attrs?: string, icon?: string, iconHtml?: string }} options
+ *   type?: "button"|"submit", attrs?: string, iconHtml?: string }} options
  */
-export function ctaButton({ href, label, tone, size, className = "", type, attrs = "", icon = "arrow-right", iconHtml }) {
+export function ctaButton({ href, label, tone, size, className = "", type, attrs = "", iconHtml }) {
   const classes = `btn btn--primary${toneClass(tone)}${size === "sm" ? " btn--sm" : ""}${className ? ` ${className}` : ""}`;
-  const inner = `<span class="btn__label"${type === "submit" ? " data-submit-label" : ""}>${escapeHtml(label)}</span><span class="btn__icon" aria-hidden="true">${
-    iconHtml || `${lucide(icon, "btn__arrow")}${lucide(icon, "btn__arrow btn__arrow--in")}`
-  }</span>`;
+  const icon = iconHtml ? `<span class="btn__icon" aria-hidden="true">${iconHtml}</span>` : "";
+  const inner = `${icon}<span class="btn__label"${type === "submit" ? " data-submit-label" : ""}>${escapeHtml(label)}</span>`;
   return href
     ? `<a class="${classes}" href="${href}"${attrs ? ` ${attrs}` : ""}>${inner}</a>`
     : `<button type="${type || "button"}" class="${classes}"${attrs ? ` ${attrs}` : ""}>${inner}</button>`;

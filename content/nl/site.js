@@ -58,7 +58,7 @@ export const home = {
     secondary: { label: "Onze projecten", href: "/projecten" },
   },
   work: {
-    label: "Werk",
+    label: "Projecten",
     title: "Recent opgeleverd.",
     text: "Websites die we de afgelopen tijd hebben gebouwd. Allemaal live, voor echte ondernemers.",
     link: { label: "Alle projecten", href: "/projecten" },
@@ -121,8 +121,8 @@ export const pricingPage = {
 };
 
 export const workPage = {
-  label: "Werk",
-  title: "Ons werk.",
+  label: "Projecten",
+  title: "Onze projecten.",
   text: "Websites die we hebben ontworpen en gebouwd. Allemaal live, voor echte ondernemers.",
 };
 

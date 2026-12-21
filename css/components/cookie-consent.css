@@ -69,7 +69,9 @@
 .cookie-consent__btn {
   --btn-h: 2.75rem;
   --btn-pad: 1rem;
+  --btn-shadow: 3px;
   flex: 1 1 9rem;
+  min-width: 0;
   font-size: 0.875rem;
 }
 
