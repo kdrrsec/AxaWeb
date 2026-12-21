@@ -16,7 +16,7 @@
   display: grid;
   align-content: start;
   gap: 1rem;
-  max-width: 22rem;
+  max-width: 26rem;
 }
 
 .site-footer__brand img {
