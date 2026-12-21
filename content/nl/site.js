@@ -103,7 +103,6 @@ export const home = {
     label: "Werkwijze",
     title: "Van idee naar online.",
     text: "Geen vaag traject, maar vijf duidelijke stappen. Je weet steeds waar we staan.",
-    center: { kicker: "Van idee naar", title: "online." },
     cta: { label: "Vraag een offerte aan", href: "/offerte" },
     steps: [
       {

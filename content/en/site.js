@@ -103,7 +103,6 @@ export const home = {
     label: "Process",
     title: "From idea to online.",
     text: "No vague process, just five clear steps. You always know where we are.",
-    center: { kicker: "From idea to", title: "online." },
     cta: { label: "Request a quote", href: "/offerte" },
     steps: [
       {
