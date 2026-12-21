@@ -247,10 +247,16 @@
                 <label class="chip"><input type="radio" name="quoteTiming" value="orientatie" /><span>Just exploring</span></label>
               </div>
             </div>
-            <div class="field">
-              <label for="currentSite">Do you already have a website? <span class="opt">(optional)</span></label>
-              <input class="field__control" type="text" id="currentSite" name="currentSite" inputmode="url" autocomplete="url" maxlength="200" placeholder="www.yourbusiness.com" aria-describedby="currentSiteHint" />
-              <p class="field__hint" id="currentSiteHint">Leave empty if you don't have one yet.</p>
+            <div class="quote-group" role="group" aria-labelledby="quote-domain-label">
+              <p class="quote-group__label" id="quote-domain-label">Do you already have a domain name?</p>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="quoteDomain" value="ja" /><span>Yes</span></label>
+                <label class="chip"><input type="radio" name="quoteDomain" value="nee" /><span>Not yet</span></label>
+              </div>
+            </div>
+            <div class="field" data-domain-field>
+              <label for="domainName">Which domain name? <span class="opt">(optional)</span></label>
+              <input class="field__control" type="text" id="domainName" name="domainName" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="yourbusiness.com" />
             </div>
             <div class="field">
               <label for="quoteNote">Anything else we should know? <span class="opt">(optional)</span></label>
@@ -317,7 +323,7 @@
           <p class="quote-summary__vat">All prices exclude 21% VAT.</p>
         </aside>
       </div>
-      <script type="application/json" id="quote-data">{"choices":{"abonnement":{"name":"Website subscription","price":"From €22.50 per month","extra":""},"op-maat":{"name":"Custom website","price":"From €499 one-time","extra":"hosting and maintenance €70 per month"},"anders":{"name":"Help me choose","price":"","extra":""}},"summary":{"title":"Your request","choice":"Choice","price":"Starting price","pages":"Pages","features":"Features","timing":"Start","currentSite":"Current website","note":"Notes","empty":"Not chosen yet","priceAdvice":"Included in the quote","extraNote":"A bigger website, online booking, an online shop or multiple languages are priced separately. You'll see the price up front in the quote.","vat":"All prices exclude 21% VAT."},"messageTitle":"Quote request via the website wizard"}</script>
+      <script type="application/json" id="quote-data">{"choices":{"abonnement":{"name":"Website subscription","price":"From €22.50 per month","extra":""},"op-maat":{"name":"Custom website","price":"From €499 one-time","extra":"hosting and maintenance €70 per month"},"anders":{"name":"Help me choose","price":"","extra":""}},"summary":{"title":"Your request","choice":"Choice","price":"Starting price","pages":"Pages","features":"Features","timing":"Start","domain":"Domain name","note":"Notes","empty":"Not chosen yet","priceAdvice":"Included in the quote","extraNote":"A bigger website, online booking, an online shop or multiple languages are priced separately. You'll see the price up front in the quote.","vat":"All prices exclude 21% VAT."},"messageTitle":"Quote request via the website wizard"}</script>
     </section>
   </main>
 

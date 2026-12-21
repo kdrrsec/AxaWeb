@@ -599,10 +599,14 @@ ${ctaBand()}`;
               <div class="chips">${chips("quoteTiming", "radio", page.timing.options)}
               </div>
             </div>
-            <div class="field">
-              <label for="currentSite">${escapeHtml(page.currentSite.label)} ${opt}</label>
-              <input class="field__control" type="text" id="currentSite" name="currentSite" inputmode="url" autocomplete="url" maxlength="200" placeholder="${escapeHtml(page.currentSite.placeholder)}" aria-describedby="currentSiteHint" />
-              <p class="field__hint" id="currentSiteHint">${escapeHtml(page.currentSite.hint)}</p>
+            <div class="quote-group" role="group" aria-labelledby="quote-domain-label">
+              <p class="quote-group__label" id="quote-domain-label">${escapeHtml(page.domain.label)}</p>
+              <div class="chips">${chips("quoteDomain", "radio", page.domain.options)}
+              </div>
+            </div>
+            <div class="field" data-domain-field>
+              <label for="domainName">${escapeHtml(page.domain.nameLabel)} ${opt}</label>
+              <input class="field__control" type="text" id="domainName" name="domainName" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="${escapeHtml(page.domain.placeholder)}" />
             </div>
             <div class="field">
               <label for="quoteNote">${escapeHtml(page.note.label)} ${opt}</label>

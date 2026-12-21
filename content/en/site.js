@@ -200,10 +200,14 @@ export const quotePage = {
       { value: "galerij", label: "Photos or portfolio" },
     ],
   },
-  currentSite: {
-    label: "Do you already have a website?",
-    placeholder: "www.yourbusiness.com",
-    hint: "Leave empty if you don't have one yet.",
+  domain: {
+    label: "Do you already have a domain name?",
+    options: [
+      { value: "ja", label: "Yes" },
+      { value: "nee", label: "Not yet" },
+    ],
+    nameLabel: "Which domain name?",
+    placeholder: "yourbusiness.com",
   },
   timing: {
     label: "When would you like to start?",
@@ -224,7 +228,7 @@ export const quotePage = {
     pages: "Pages",
     features: "Features",
     timing: "Start",
-    currentSite: "Current website",
+    domain: "Domain name",
     note: "Notes",
     empty: "Not chosen yet",
     priceAdvice: "Included in the quote",

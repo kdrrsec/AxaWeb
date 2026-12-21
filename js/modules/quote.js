@@ -38,6 +38,17 @@ export function initQuote() {
 
   form.dataset.enhanced = "true";
 
+  const domainField = form.querySelector("[data-domain-field]");
+
+  /** De domeinnaam zelf, of anders het gekozen antwoord ("Ja", "Nee, nog niet"). */
+  function domainAnswer() {
+    const choice = form.querySelector('input[name="quoteDomain"]:checked');
+    if (!choice) return "";
+    const label = checkedLabel(choice);
+    const name = form.querySelector("#domainName")?.value.trim() || "";
+    return choice.value === "ja" && name ? name : label;
+  }
+
   function answers() {
     const choice = form.querySelector('input[name="quoteChoice"]:checked');
     const pages = form.querySelector('input[name="quotePages"]:checked');
@@ -53,7 +64,7 @@ export function initQuote() {
       pages: pages ? checkedLabel(pages) : "",
       features: features.map(checkedLabel),
       timing: timing ? checkedLabel(timing) : "",
-      currentSite: form.querySelector("#currentSite")?.value.trim() || "",
+      domain: domainAnswer(),
       note: form.querySelector("#quoteNote")?.value.trim() || "",
       extra,
     };
@@ -67,7 +78,7 @@ export function initQuote() {
       [s.pages, a.pages],
       [s.features, a.features.join(", ")],
       [s.timing, a.timing],
-      [s.currentSite, a.currentSite],
+      [s.domain, a.domain],
     ]
       .filter(([, value]) => value)
       .map(([label, value]) => `${label}: ${value}`);
@@ -99,6 +110,10 @@ export function initQuote() {
     setSummary("pages", a.pages);
     setSummary("features", a.features.join(", "));
     setSummary("timing", a.timing);
+
+    if (domainField) {
+      domainField.hidden = form.querySelector('input[name="quoteDomain"]:checked')?.value !== "ja";
+    }
 
     if (extraNote) extraNote.hidden = !a.extra;
     if (summaryExtra) {

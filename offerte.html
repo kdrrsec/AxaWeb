@@ -247,10 +247,16 @@
                 <label class="chip"><input type="radio" name="quoteTiming" value="orientatie" /><span>Ik oriënteer me nog</span></label>
               </div>
             </div>
-            <div class="field">
-              <label for="currentSite">Heb je al een website? <span class="opt">(optioneel)</span></label>
-              <input class="field__control" type="text" id="currentSite" name="currentSite" inputmode="url" autocomplete="url" maxlength="200" placeholder="www.jouwbedrijf.nl" aria-describedby="currentSiteHint" />
-              <p class="field__hint" id="currentSiteHint">Laat leeg als je nog geen website hebt.</p>
+            <div class="quote-group" role="group" aria-labelledby="quote-domain-label">
+              <p class="quote-group__label" id="quote-domain-label">Heb je al een domeinnaam?</p>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="quoteDomain" value="ja" /><span>Ja</span></label>
+                <label class="chip"><input type="radio" name="quoteDomain" value="nee" /><span>Nee, nog niet</span></label>
+              </div>
+            </div>
+            <div class="field" data-domain-field>
+              <label for="domainName">Welke domeinnaam? <span class="opt">(optioneel)</span></label>
+              <input class="field__control" type="text" id="domainName" name="domainName" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="jouwbedrijf.nl" />
             </div>
             <div class="field">
               <label for="quoteNote">Nog iets wat we moeten weten? <span class="opt">(optioneel)</span></label>
@@ -317,7 +323,7 @@
           <p class="quote-summary__vat">Alle prijzen zijn exclusief 21% btw.</p>
         </aside>
       </div>
-      <script type="application/json" id="quote-data">{"choices":{"abonnement":{"name":"Website abonnement","price":"Vanaf €22,50 per maand","extra":""},"op-maat":{"name":"Website op maat","price":"Vanaf €499 eenmalig","extra":"hosting en onderhoud €70 per maand"},"anders":{"name":"Help me kiezen","price":"","extra":""}},"summary":{"title":"Jouw aanvraag","choice":"Keuze","price":"Startprijs","pages":"Pagina's","features":"Functies","timing":"Start","currentSite":"Huidige website","note":"Toelichting","empty":"Nog niet gekozen","priceAdvice":"Volgt in de offerte","extraNote":"Een grotere website, online afspraken, een webshop of meerdere talen prijzen we apart. Je ziet de prijs vooraf in de offerte.","vat":"Alle prijzen zijn exclusief 21% btw."},"messageTitle":"Offerte-aanvraag via de keuzehulp"}</script>
+      <script type="application/json" id="quote-data">{"choices":{"abonnement":{"name":"Website abonnement","price":"Vanaf €22,50 per maand","extra":""},"op-maat":{"name":"Website op maat","price":"Vanaf €499 eenmalig","extra":"hosting en onderhoud €70 per maand"},"anders":{"name":"Help me kiezen","price":"","extra":""}},"summary":{"title":"Jouw aanvraag","choice":"Keuze","price":"Startprijs","pages":"Pagina's","features":"Functies","timing":"Start","domain":"Domeinnaam","note":"Toelichting","empty":"Nog niet gekozen","priceAdvice":"Volgt in de offerte","extraNote":"Een grotere website, online afspraken, een webshop of meerdere talen prijzen we apart. Je ziet de prijs vooraf in de offerte.","vat":"Alle prijzen zijn exclusief 21% btw."},"messageTitle":"Offerte-aanvraag via de keuzehulp"}</script>
     </section>
   </main>
 

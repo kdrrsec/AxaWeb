@@ -201,10 +201,14 @@ export const quotePage = {
       { value: "galerij", label: "Foto's of portfolio" },
     ],
   },
-  currentSite: {
-    label: "Heb je al een website?",
-    placeholder: "www.jouwbedrijf.nl",
-    hint: "Laat leeg als je nog geen website hebt.",
+  domain: {
+    label: "Heb je al een domeinnaam?",
+    options: [
+      { value: "ja", label: "Ja" },
+      { value: "nee", label: "Nee, nog niet" },
+    ],
+    nameLabel: "Welke domeinnaam?",
+    placeholder: "jouwbedrijf.nl",
   },
   timing: {
     label: "Wanneer wil je starten?",
@@ -225,7 +229,7 @@ export const quotePage = {
     pages: "Pagina's",
     features: "Functies",
     timing: "Start",
-    currentSite: "Huidige website",
+    domain: "Domeinnaam",
     note: "Toelichting",
     empty: "Nog niet gekozen",
     priceAdvice: "Volgt in de offerte",
