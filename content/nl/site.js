@@ -1,0 +1,140 @@
+/*
+ * Paginateksten (NL). Kort en concreet. Bedragen komen uit data/pricing.js.
+ * Niet toevoegen zonder akkoord: looptijden, opzegtermijnen, eigendom en
+ * inbegrepen diensten.
+ */
+import { priceLabels } from "../../data/pricing.js";
+
+const price = priceLabels("nl");
+
+export const nav = [
+  { key: "werk", href: "/projecten" },
+  { key: "prijzen", href: "/pakketten" },
+  { key: "werkwijze", href: "/#werkwijze" },
+  { key: "contact", href: "/contact" },
+];
+
+export const offers = {
+  label: "Prijzen",
+  title: "Twee manieren om te starten.",
+  vatNote: `Alle prijzen zijn exclusief ${price.vatRate} btw.`,
+  items: [
+    {
+      id: "abonnement",
+      name: "Website abonnement",
+      from: "Vanaf",
+      price: price.subscriptionMonthly,
+      unit: "per maand, excl. btw",
+      text: "Een professionele website voor een vast, laag bedrag per maand. De betaalbare manier om goed online te staan.",
+      note: "Een grotere website, extra functies of koppelingen? Daar maken we een prijs op maat voor.",
+      cta: { label: "Kies het abonnement", href: "/contact?type=abonnement" },
+    },
+    {
+      id: "op-maat",
+      name: "Website op maat",
+      from: "Vanaf",
+      price: price.customOneTime,
+      unit: "eenmalig, excl. btw",
+      text: "Een website die we helemaal voor jouw bedrijf ontwerpen en bouwen. Je betaalt één keer voor de ontwikkeling.",
+      extra: {
+        label: "Hosting en onderhoud",
+        price: price.hostingMonthly,
+        unit: "per maand, excl. btw",
+      },
+      cta: { label: "Vraag een offerte aan", href: "/contact?type=op-maat" },
+    },
+  ],
+};
+
+export const home = {
+  hero: {
+    title: "Websites die werken voor je bedrijf.",
+    text: "We ontwerpen en bouwen websites voor ondernemers. Persoonlijk, snel en met een duidelijke prijs.",
+    priceLabel: "Website abonnement",
+    priceFrom: "vanaf",
+    price: price.subscriptionMonthly,
+    priceUnit: "per maand, excl. btw",
+    primary: { label: "Plan een kennismaking", href: "/contact" },
+    secondary: { label: "Bekijk ons werk", href: "/projecten" },
+  },
+  work: {
+    label: "Werk",
+    title: "Recent opgeleverd.",
+    text: "Websites die we de afgelopen tijd hebben gebouwd. Allemaal live, voor echte ondernemers.",
+    link: { label: "Alle projecten", href: "/projecten" },
+  },
+  process: {
+    label: "Werkwijze",
+    title: "Zo werkt het.",
+    steps: [
+      {
+        title: "Kennismaken",
+        text: "Je vertelt over je bedrijf en wat je nodig hebt. Samen kiezen we de optie die past.",
+      },
+      {
+        title: "Ontwerpen en bouwen",
+        text: "Je stuurt je teksten, foto's en logo. Wij maken er een website van.",
+      },
+      {
+        title: "Feedback",
+        text: "Je bekijkt de website en geeft aan wat er anders moet. Wij passen het aan.",
+      },
+      {
+        title: "Online",
+        text: "Je website gaat live. Heb je daarna een vraag, dan weet je ons te vinden.",
+      },
+    ],
+  },
+  contact: {
+    title: "Klaar voor een nieuwe website?",
+    text: "Stuur ons een bericht. Je krijgt binnen één werkdag antwoord.",
+    button: { label: "Stuur een bericht", href: "/contact" },
+  },
+};
+
+export const pricingPage = {
+  label: "Prijzen",
+  title: "Duidelijke prijzen.",
+  text: `Kies een website abonnement of laat een website op maat bouwen. Alle bedragen zijn exclusief ${price.vatRate} btw.`,
+  facts: {
+    title: "Goed om te weten",
+    items: [
+      {
+        question: "Zijn de prijzen inclusief btw?",
+        answer: `Nee. Op alle bedragen komt ${price.vatRate} btw.`,
+      },
+      {
+        question: "Wat als ik meer nodig heb?",
+        answer:
+          "Een grotere website, extra functies of uitgebreide koppelingen prijzen we apart. Je krijgt vooraf een duidelijke offerte.",
+      },
+      {
+        question: "Zit hosting in de prijs van een website op maat?",
+        answer: `Nee. Hosting en onderhoud kosten ${price.hostingMonthly} per maand. Dat staat los van de eenmalige ontwikkelprijs.`,
+      },
+      {
+        question: "Hoe snel krijg ik antwoord?",
+        answer: "Binnen één werkdag krijg je een persoonlijke reactie op je aanvraag.",
+      },
+    ],
+  },
+};
+
+export const workPage = {
+  label: "Werk",
+  title: "Ons werk.",
+  text: "Websites die we hebben ontworpen en gebouwd. Allemaal live, voor echte ondernemers.",
+};
+
+export const contactPage = {
+  label: "Contact",
+  title: "Laten we kennismaken.",
+  text: "Vertel kort wat je zoekt. Je krijgt binnen één werkdag een persoonlijke reactie.",
+  aside: {
+    emailLabel: "E-mail",
+    responseLabel: "Reactietijd",
+    responseValue: "Binnen één werkdag",
+    pricesText: "Eerst de prijzen bekijken?",
+    pricesLink: { label: "Naar de prijzen", href: "/pakketten" },
+  },
+};

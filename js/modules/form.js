@@ -111,7 +111,6 @@ function collectPayload(fields, form) {
     email: fields.email.value,
     phone: fields.phone.value,
     projectType: fields.projectType.value,
-    budget: fields.budget.value,
     message: fields.message.value,
     privacy: fields.privacy.checked,
     website: form.querySelector("#website")?.value || "",
@@ -127,7 +126,6 @@ function applyClientFieldChecks(fields, errors) {
     email: fields.email.value,
     phone: fields.phone.value,
     projectType: fields.projectType.value,
-    budget: fields.budget.value,
     message: fields.message.value,
     privacy: fields.privacy.checked,
     website: "",
@@ -146,10 +144,19 @@ function applyClientFieldChecks(fields, errors) {
   return result.ok;
 }
 
+/** Kiest de optie uit ?type= voor (bijv. vanaf de prijzen: /contact?type=abonnement). */
+function prefillProjectType(form) {
+  const select = form.querySelector("#projectType");
+  const type = new URLSearchParams(window.location.search).get("type");
+  if (!select || !type) return;
+  if ([...select.options].some((option) => option.value === type)) select.value = type;
+}
+
 export function initContactForm() {
   const form = document.getElementById("contactForm");
   if (!form) return;
 
+  prefillProjectType(form);
   initCustomSelects(form);
 
   const startedAt = form.querySelector("#formStartedAt");
@@ -166,7 +173,6 @@ export function initContactForm() {
     email: form.querySelector("#email"),
     phone: form.querySelector("#phone"),
     projectType: form.querySelector("#projectType"),
-    budget: form.querySelector("#budget"),
     message: form.querySelector("#message"),
     privacy: form.querySelector("#privacy"),
   };
@@ -176,7 +182,6 @@ export function initContactForm() {
     email: form.querySelector("#emailError"),
     phone: form.querySelector("#phoneError"),
     projectType: form.querySelector("#projectTypeError"),
-    budget: form.querySelector("#budgetError"),
     message: form.querySelector("#messageError"),
     privacy: form.querySelector("#privacyError"),
   };
@@ -189,7 +194,6 @@ export function initContactForm() {
     ["email", "email"],
     ["phone", "phone"],
     ["projectType", "projectType"],
-    ["budget", "budget"],
     ["message", "message"],
     ["privacy", "privacy"],
   ];

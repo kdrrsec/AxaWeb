@@ -12,15 +12,8 @@ export const MIN_SUBMIT_MS = 2500;
 export const MAX_FORM_AGE_MS = 24 * 60 * 60 * 1000;
 export const CLOCK_SKEW_MS = 60_000;
 
-export const PROJECT_TYPE_VALUES = [
-  "website",
-  "webshop",
-  "website-as-a-service",
-  "hosting",
-  "onderhoud",
-  "maatwerk",
-  "anders",
-];
+/** Moet overeenkomen met messages/{locale}/form.json → options.projectTypes */
+export const PROJECT_TYPE_VALUES = ["abonnement", "op-maat", "hosting-onderhoud", "anders"];
 
 export const BUDGET_VALUES = [
   "under-1000",

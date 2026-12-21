@@ -1,78 +1,87 @@
-/* Legal document pages — privacy, terms, cookies, disclaimer */
-
 .legal {
-  padding: 2.5rem 0 4rem;
+  padding-block: clamp(3.5rem, 8vw, 6rem) var(--section);
 }
 
 .legal__content {
   max-width: 46rem;
 }
 
+.legal__title {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
 .legal__meta {
-  color: var(--text-muted, var(--text-secondary));
+  margin-top: 1rem;
+  margin-bottom: 2.5rem;
+  color: var(--subtle);
   font-size: 0.9375rem;
-  margin: 0 0 1.5rem;
 }
 
-.legal__content h1 {
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
+.legal h2 {
+  margin-top: 3rem;
   margin-bottom: 0.75rem;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
 }
 
-.legal__content h2 {
-  margin-top: 2.25rem;
-  margin-bottom: 0.65rem;
-  font-size: 1.15rem;
-}
-
-.legal__content h3 {
-  margin-top: 1.5rem;
+.legal h3 {
+  margin-top: 1.75rem;
   margin-bottom: 0.5rem;
-  font-size: 1.05rem;
+  font-size: 1.25rem;
 }
 
-.legal__content p,
-.legal__content li {
-  color: var(--text-secondary);
-  line-height: 1.75;
-  margin-bottom: 0.85rem;
+.legal p,
+.legal li {
+  color: #2c3a4d;
 }
 
-.legal__content ul,
-.legal__content ol {
+.legal p + p,
+.legal p + ul,
+.legal p + ol,
+.legal ul + p,
+.legal ol + p {
+  margin-top: 1rem;
+}
+
+.legal ul,
+.legal ol {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
   padding-left: 1.25rem;
-  margin-bottom: 1rem;
 }
 
-.legal__content ul {
+.legal ul {
   list-style: disc;
 }
 
-.legal__content ol {
+.legal ol {
   list-style: decimal;
 }
 
-.legal__content a {
-  color: var(--accent, #3b82f6);
+.legal a {
+  color: var(--blue);
   text-decoration: underline;
-  text-underline-offset: 0.15em;
+  text-underline-offset: 0.2em;
 }
 
-.legal__content a:hover {
-  color: var(--text-primary, #fff);
+.legal__actions {
+  margin-top: 2rem;
 }
 
 .legal__related {
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
 }
 
 .legal__related h2 {
   margin-top: 0;
+  font-size: 1.25rem;
 }
 
-.legal__actions {
-  margin: 1.25rem 0 0;
+.legal__related ul {
+  list-style: none;
+  padding-left: 0;
 }

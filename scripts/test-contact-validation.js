@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   validateContactPayload,
   PROJECT_TYPE_VALUES,
@@ -15,8 +16,7 @@ function base(overrides = {}) {
     company: "Voorbeeld BV",
     email: "jan@voorbeeld.nl",
     phone: "0612345678",
-    projectType: "website",
-    budget: "2500-5000",
+    projectType: "abonnement",
     message: "We zoeken een nieuwe website voor ons bedrijf met duidelijke uitstraling.",
     privacy: true,
     website: "",
@@ -65,7 +65,18 @@ const unsafeSource = validateContactPayload(base({ sourcePage: "https://evil.tes
 assert.equal(unsafeSource.ok, true);
 assert.equal(unsafeSource.data.sourcePage, "/");
 
-assert.ok(PROJECT_TYPE_VALUES.includes("website-as-a-service"));
+/* Formulieropties komen overeen met de servervalidatie */
+for (const locale of ["nl", "en"]) {
+  const form = JSON.parse(readFileSync(new URL(`../messages/${locale}/form.json`, import.meta.url), "utf8"));
+  assert.deepEqual(
+    form.options.projectTypes.map((option) => option.value),
+    PROJECT_TYPE_VALUES,
+    `${locale}: formulieropties wijken af van PROJECT_TYPE_VALUES`
+  );
+}
+assert.equal(validateContactPayload(base({ projectType: "website-as-a-service" })).fields?.projectType, "projectInvalid");
+/* Budget is optioneel en staat niet meer in het formulier */
+assert.equal(validateContactPayload(base()).ok, true);
 assert.ok(BUDGET_VALUES.includes("to-discuss"));
 
 /* Origin checks (non-production allows missing origin) */

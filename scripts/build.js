@@ -6,67 +6,43 @@ import { injectPublicEnv } from "./inject-public-env.js";
 import { generatePages } from "./generate-pages.js";
 import { generateLegalPages } from "./generate-legal-pages.js";
 import { generateSitemap } from "./generate-sitemap.js";
+import { fetchFonts, fontFamilies } from "./fetch-fonts.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "public");
 
 const cssFiles = [
+  "css/fonts.css",
   "css/tokens.css",
   "css/base.css",
   "css/layout.css",
+  "css/components/buttons.css",
   "css/components/header.css",
-  "css/components/hero.css",
-  "css/components/page.css",
-  "css/components/case.css",
-  "css/components/sections.css",
-  "css/components/form.css",
   "css/components/footer.css",
+  "css/components/home.css",
+  "css/components/pages.css",
+  "css/components/form.css",
   "css/components/cookie-consent.css",
   "css/components/legal.css",
-  "css/theme-light.css",
 ];
 
-const pageSlugs = [
-  "diensten",
-  "websites",
-  "webshops",
-  "hosting",
-  "onderhoud",
-  "pakketten",
-  "projecten",
-  "contact",
-  "offerte",
-];
-
-const enPageSlugs = [
-  "services",
-  "websites",
-  "webshops",
-  "hosting",
-  "maintenance",
-  "packages",
-  "projects",
-  "contact",
-  "quote",
-];
-
+/** NL-pagina's (naast index en 404) en hun EN-tegenhangers */
+const pageSlugs = ["pakketten", "projecten", "contact"];
+const enPageSlugs = ["packages", "projects", "contact"];
+const legalSlugs = ["privacy", "cookies", "algemene-voorwaarden", "disclaimer"];
 const enLegalSlugs = ["privacy", "cookies", "terms", "disclaimer"];
 
 const caseSlugs = [
+  "kadirs-hairstyle",
+  "autorijschool-yorulmaz",
   "bandendepot",
   "axanet",
-  "viralon",
-  "kadirs-hairstyle",
   "kapsalon-zafer",
-  "autorijschool-yorulmaz",
+  "viralon",
 ];
 
 const requiredFiles = [
   "index.html",
-  "privacy.html",
-  "cookies.html",
-  "algemene-voorwaarden.html",
-  "disclaimer.html",
   "404.html",
   "robots.txt",
   "sitemap.xml",
@@ -76,15 +52,11 @@ const requiredFiles = [
   "apple-touch-icon.png",
   "logo.png",
   "logo@2x.png",
-  "images/background.jpg",
-  "images/background.webp",
-  "images/hero-workspace.jpg",
-  "images/hero-workspace.webp",
-  "images/hero-workspace-1280.webp",
-  "js/main.js",
+  "images/og-axaweb.jpg",
   "js/page-main.js",
   "js/consent-default.js",
   "css/main.css",
+  ...fontFamilies.flatMap((family) => family.files.map((file) => `fonts/${file}`)),
 ];
 
 function assertExists(relativePath) {
@@ -141,34 +113,33 @@ function validateHtml(filePath, { allowNoindex = false, lang = "nl", requireHref
   }
 }
 
+await fetchFonts();
 injectPublicEnv();
 generatePages();
 generateLegalPages();
 generateSitemap();
 
 requiredFiles.forEach(assertExists);
-pageSlugs.forEach((slug) => assertExists(`${slug}.html`));
+[...pageSlugs, ...legalSlugs].forEach((slug) => assertExists(`${slug}.html`));
 caseSlugs.forEach((slug) => assertExists(`projecten/${slug}.html`));
 assertExists("en/index.html");
-enPageSlugs.forEach((slug) => assertExists(`en/${slug}.html`));
-enLegalSlugs.forEach((slug) => assertExists(`en/${slug}.html`));
+assertExists("en/404.html");
+[...enPageSlugs, ...enLegalSlugs].forEach((slug) => assertExists(`en/${slug}.html`));
 caseSlugs.forEach((slug) => assertExists(`en/projects/${slug}.html`));
 caseSlugs.forEach((slug) => {
-  assertExists(`images/projects/${slug}/desktop-hero.webp`);
-  assertExists(`images/projects/${slug}/mobile-hero.webp`);
+  ["desktop-hero", "desktop-mid", "mobile-hero"].forEach((name) => {
+    assertExists(`images/projects/${slug}/${name}.webp`);
+    assertExists(`images/projects/${slug}/${name}.jpg`);
+  });
 });
 
 validateHtml("index.html");
-validateHtml("privacy.html");
-validateHtml("cookies.html");
-validateHtml("algemene-voorwaarden.html");
-validateHtml("disclaimer.html");
 validateHtml("404.html", { allowNoindex: true, requireHreflang: false });
-pageSlugs.forEach((slug) => validateHtml(`${slug}.html`));
+[...pageSlugs, ...legalSlugs].forEach((slug) => validateHtml(`${slug}.html`));
 caseSlugs.forEach((slug) => validateHtml(`projecten/${slug}.html`));
 validateHtml("en/index.html", { lang: "en" });
-enPageSlugs.forEach((slug) => validateHtml(`en/${slug}.html`, { lang: "en" }));
-enLegalSlugs.forEach((slug) => validateHtml(`en/${slug}.html`, { lang: "en" }));
+validateHtml("en/404.html", { lang: "en", allowNoindex: true, requireHreflang: false });
+[...enPageSlugs, ...enLegalSlugs].forEach((slug) => validateHtml(`en/${slug}.html`, { lang: "en" }));
 caseSlugs.forEach((slug) => validateHtml(`en/projects/${slug}.html`, { lang: "en" }));
 
 if (existsSync(dist)) {
@@ -179,10 +150,6 @@ mkdirSync(dist, { recursive: true });
 
 const staticCopies = [
   "index.html",
-  "privacy.html",
-  "cookies.html",
-  "algemene-voorwaarden.html",
-  "disclaimer.html",
   "404.html",
   "robots.txt",
   "sitemap.xml",
@@ -193,6 +160,7 @@ const staticCopies = [
   "logo.png",
   "logo@2x.png",
   ...pageSlugs.map((slug) => `${slug}.html`),
+  ...legalSlugs.map((slug) => `${slug}.html`),
 ];
 
 staticCopies.forEach((file) => {
@@ -200,21 +168,17 @@ staticCopies.forEach((file) => {
 });
 
 mkdirSync(join(dist, "images"), { recursive: true });
-["background.jpg", "background.webp", "hero-workspace.jpg", "hero-workspace.webp", "hero-workspace-1280.webp"].forEach((file) => {
-  cpSync(join(root, "images", file), join(dist, "images", file));
-});
+cpSync(join(root, "images", "og-axaweb.jpg"), join(dist, "images", "og-axaweb.jpg"));
 cpSync(join(root, "images", "projects"), join(dist, "images", "projects"), { recursive: true });
 cpSync(join(root, "projecten"), join(dist, "projecten"), { recursive: true });
 cpSync(join(root, "en"), join(dist, "en"), { recursive: true });
 cpSync(join(root, "js"), join(dist, "js"), { recursive: true });
 cpSync(join(root, "css"), join(dist, "css"), { recursive: true });
-cpSync(join(root, "content"), join(dist, "content"), { recursive: true });
+cpSync(join(root, "fonts"), join(dist, "fonts"), { recursive: true });
 mkdirSync(join(dist, "i18n"), { recursive: true });
 ["config.js", "routing.js"].forEach((file) => {
   cpSync(join(root, "i18n", file), join(dist, "i18n", file));
 });
-cpSync(join(root, "messages"), join(dist, "messages"), { recursive: true });
-cpSync(join(root, "data"), join(dist, "data"), { recursive: true });
 
 const bundledCss = bundleCss();
 mkdirSync(join(dist, "css"), { recursive: true });
@@ -232,18 +196,10 @@ function useBundleCss(fileName) {
   writeFileSync(htmlPath, html, "utf8");
 }
 
-useBundleCss("index.html");
-useBundleCss("404.html");
-useBundleCss("privacy.html");
-useBundleCss("cookies.html");
-useBundleCss("algemene-voorwaarden.html");
-useBundleCss("disclaimer.html");
-pageSlugs.forEach((slug) => useBundleCss(`${slug}.html`));
+["index.html", "404.html", "en/index.html", "en/404.html"].forEach(useBundleCss);
+[...pageSlugs, ...legalSlugs].forEach((slug) => useBundleCss(`${slug}.html`));
+[...enPageSlugs, ...enLegalSlugs].forEach((slug) => useBundleCss(`en/${slug}.html`));
 caseSlugs.forEach((slug) => useBundleCss(`projecten/${slug}.html`));
-useBundleCss("en/index.html");
-if (existsSync(join(dist, "en/404.html"))) useBundleCss("en/404.html");
-enPageSlugs.forEach((slug) => useBundleCss(`en/${slug}.html`));
-enLegalSlugs.forEach((slug) => useBundleCss(`en/${slug}.html`));
 caseSlugs.forEach((slug) => useBundleCss(`en/projects/${slug}.html`));
 
 for (const slug of caseSlugs) {

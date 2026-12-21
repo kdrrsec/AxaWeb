@@ -104,9 +104,6 @@ export const cookiesDoc = {
               html: "<strong>Microsoft Clarity:</strong> sessie-inzichten en sessie-opnamen, alleen na toestemming. Gevoelige velden op het contact- en offerteformulier worden gemaskeerd; overige paginatekst niet standaard volledig.",
             },
             {
-              html: "<strong>Google Fonts:</strong> laadt het lettertype Manrope voor weergave.",
-            },
-            {
               html: "<strong>Marketingtools:</strong> niet actief zonder marketingtoestemming.",
             },
           ],

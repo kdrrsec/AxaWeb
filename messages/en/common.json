@@ -3,23 +3,22 @@
   "nav": {
     "ariaLabel": "Main navigation",
     "mobileAriaLabel": "Mobile navigation",
-    "diensten": "Services",
-    "pakketten": "Packages",
-    "projecten": "Projects",
+    "werk": "Work",
+    "prijzen": "Pricing",
+    "werkwijze": "Process",
     "contact": "Contact",
-    "homeAria": "AxaWeb home",
+    "homeAria": "AxaWeb, go to the homepage",
     "menuOpen": "Open menu",
     "menuClose": "Close menu"
   },
   "cta": {
     "requestQuote": "Request a quote",
-    "viewServices": "View our services",
-    "viewAllServices": "View all services",
-    "viewAllPackages": "View all packages",
-    "viewAllProjects": "View all projects",
-    "viewProject": "View project",
-    "startProject": "Start a project",
     "planIntro": "Schedule an intro call",
+    "sendMessage": "Send a message",
+    "viewWork": "See our work",
+    "viewPrices": "See pricing",
+    "allProjects": "All projects",
+    "viewProject": "View project",
     "moreInfo": "More information"
   },
   "breadcrumb": {
@@ -27,22 +26,17 @@
     "home": "Home"
   },
   "footer": {
-    "note": "Websites, web shops, hosting, and maintenance - managed through one dedicated contact.",
-    "servicesTitle": "Services",
-    "navTitle": "Navigation",
+    "note": "Websites for business owners. Designed and built in the Netherlands.",
+    "navTitle": "Menu",
+    "legalTitle": "Legal",
     "contactTitle": "Contact",
-    "websites": "Websites",
-    "webshops": "Web shops",
-    "hosting": "Hosting",
-    "onderhoud": "Maintenance",
     "privacy": "Privacy Policy",
     "terms": "Terms & Conditions",
     "cookiePolicy": "Cookie Policy",
     "disclaimer": "Disclaimer",
     "cookieSettings": "Cookie preferences",
-    "relatedTitle": "Related documents",
     "rights": "All rights reserved.",
-    "tagline": "Digital partner for ambitious businesses"
+    "vatNote": "All prices exclude VAT."
   },
   "legal": {
     "relatedTitle": "Related documents"
@@ -55,24 +49,18 @@
   "case": {
     "category": "Category",
     "live": "Live",
-    "client": "Client",
-    "context": "Context",
-    "approach": "Approach",
-    "design": "Design",
-    "development": "Development",
-    "responsive": "Responsive",
-    "tech": "Technology",
-    "hosting": "Hosting",
+    "services": "Work",
+    "client": "The client",
+    "challenge": "The brief",
+    "approach": "Our approach",
     "result": "Result",
-    "screenshots": "Screenshots",
-    "screenshotsTitle": "Desktop and mobile, as seen live.",
-    "captionDesktop": "Desktop - detail section",
-    "captionMobile": "Mobile - homepage",
     "nextProject": "Next project",
-    "viewNamed": "View {name}",
-    "nextStep": "Next step",
-    "ctaTitle": "Want a website built to this standard?",
-    "ctaLead": "Tell us about your project. We'll advise on approach, timeline, and investment - with no obligation.",
-    "ctaButton": "Request a quote"
+    "viewSite": "Visit the website"
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "This page doesn't exist.",
+    "text": "The page has moved or no longer exists.",
+    "button": "Go to the homepage"
   }
 }

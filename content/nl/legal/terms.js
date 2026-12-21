@@ -480,8 +480,6 @@ export const termsDoc = {
     { href: "/privacy", label: "Privacyverklaring" },
     { href: "/cookies", label: "Cookiebeleid" },
     { href: "/disclaimer", label: "Disclaimer" },
-    { href: "/pakketten", label: "Pakketten en Website as a Service" },
-    { href: "/hosting", label: "Hosting" },
-    { href: "/onderhoud", label: "Onderhoud" },
+    { href: "/pakketten", label: "Prijzen" },
   ],
 };

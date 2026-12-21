@@ -89,7 +89,7 @@ export const privacyDoc = {
         },
         {
           type: "p",
-          text: "Voor typografie laden we het lettertype Manrope via Google Fonts. Daarbij kan Google technisch je IP-adres verwerken.",
+          text: "De lettertypen van deze website worden vanaf onze eigen server geladen. Daarbij worden geen gegevens met een externe lettertypedienst gedeeld.",
         },
       ],
     },
@@ -163,7 +163,7 @@ export const privacyDoc = {
               html: "<strong>Externe formulierenservice:</strong> voor het verwerken en verzenden van contact- en offerteformulieren maken wij gebruik van een externe formulierenservice. Deze dienst verwerkt uitsluitend de gegevens die nodig zijn om jouw aanvraag correct af te handelen.",
             },
             {
-              html: "<strong>Google (Fonts, en optioneel Analytics):</strong> Google Fonts voor lettertypen; Google Analytics 4 alleen na toestemming voor Statistieken.",
+              html: "<strong>Google (optioneel Analytics):</strong> Google Analytics 4 alleen na toestemming voor Statistieken.",
             },
             {
               html: "<strong>Microsoft Clarity:</strong> alleen na toestemming voor Statistieken, voor gebruiks- en sessie-inzichten (inclusief sessie-opnamen).",

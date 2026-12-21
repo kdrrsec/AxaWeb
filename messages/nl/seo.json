@@ -1,73 +1,29 @@
 {
   "siteName": "AxaWeb",
-  "defaultOgImageAlt": "AxaWeb: premium berglandschap als visuele identiteit",
+  "defaultOgImageAlt": "AxaWeb: websites voor ondernemers",
   "organization": {
     "name": "AxaWeb",
     "legalName": "AxaWeb",
-    "description": "AxaWeb is een digitale partner voor ondernemers. Professionele websites, webshops, hosting, onderhoud en technische ondersteuning.",
+    "description": "AxaWeb ontwerpt en bouwt websites voor ondernemers: een website abonnement of een website op maat.",
     "email": "info@axaweb.nl",
     "areaServed": "Nederland"
   },
   "pages": {
     "home": {
-      "title": "AxaWeb | Professionele Websites & Digitale Oplossingen",
-      "description": "Laat je website of webshop maken door AxaWeb. Maatwerk websites, hosting en onderhoud voor ondernemers. Vraag vrijblijvend advies of een offerte aan."
-    },
-    "diensten": {
-      "title": "Diensten | Websites, Webshops, Hosting & Onderhoud | AxaWeb",
-      "description": "Ontdek de diensten van AxaWeb: website laten maken, webshop op maat, hosting en website onderhoud. Eén digitale partner voor jouw online groei."
-    },
-    "websites": {
-      "title": "Website Laten Maken | Websites op Maat | AxaWeb",
-      "description": "Website laten maken door AxaWeb? Professionele websites op maat met SEO-basis, snelle laadtijd en vaste vanafprijzen. Bekijk pakketten en cases."
-    },
-    "webshops": {
-      "title": "Webshop Laten Maken | Conversiegerichte Shops | AxaWeb",
-      "description": "Webshop laten maken door AxaWeb. Conversiegerichte webshops met betalingen, voorraadbeheer en schaalbare structuur. Vraag een vrijblijvende offerte aan."
-    },
-    "hosting": {
-      "title": "Hosting | Snelle & Veilige Website Hosting | AxaWeb",
-      "description": "Betrouwbare website hosting bij AxaWeb: SSL, back-ups, monitoring en persoonlijke support. Stabiele hosting vanaf een vaste jaarprijs. Meer weten?"
-    },
-    "onderhoud": {
-      "title": "Website Onderhoud | Updates, Monitoring & Support | AxaWeb",
-      "description": "Website onderhoud door AxaWeb: updates, monitoring, security en support. Houd je site veilig en actueel met een duidelijk maandabonnement. Meer info."
+      "title": "AxaWeb | Website laten maken vanaf {subscriptionMonthly} per maand",
+      "description": "Website laten maken door AxaWeb. Website abonnement vanaf {subscriptionMonthly} per maand of een website op maat vanaf {customOneTime}. Persoonlijk en duidelijk geprijsd."
     },
     "pakketten": {
-      "title": "Pakketten & Prijzen | Websites en Abonnementen | AxaWeb",
-      "description": "Bekijk AxaWeb-pakketten voor websites, Website as a Service, hosting en onderhoud. Duidelijke prijzen, geen verrassingen. Vraag vrijblijvend advies."
+      "title": "Prijzen | Website abonnement of website op maat | AxaWeb",
+      "description": "Bekijk de prijzen van AxaWeb: een website abonnement vanaf {subscriptionMonthly} per maand of een website op maat vanaf {customOneTime}. Alle prijzen zijn exclusief btw."
     },
     "projecten": {
-      "title": "Projecten | Bekijk Ons Werk | AxaWeb",
-      "description": "Bekijk ons werk: live websites van AxaWeb zoals Bandendepot, Axanet en ViralOn. Projecten met focus op structuur, uitstraling en technische kwaliteit."
+      "title": "Werk | Websites voor ondernemers | AxaWeb",
+      "description": "Bekijk websites die AxaWeb heeft ontworpen en gebouwd voor ondernemers, van kappers en rijscholen tot zakelijke dienstverleners. Allemaal live."
     },
     "contact": {
-      "title": "Contact | Vraag Een Offerte Aan | AxaWeb",
-      "description": "Neem contact op met AxaWeb voor een website, webshop, hosting of onderhoud. Persoonlijke reactie binnen één werkdag. Plan vandaag nog een kennismaking."
-    },
-    "offerte": {
-      "title": "Offerte Aanvragen | Website of Webshop | AxaWeb",
-      "description": "Vraag een vrijblijvende offerte aan bij AxaWeb voor je website of webshop. Duidelijke vanafprijzen, persoonlijk advies en snelle, heldere opvolging."
-    },
-    "privacy": {
-      "title": "Privacyverklaring | AxaWeb",
-      "description": "Privacyverklaring van AxaWeb: welke gegevens we verwerken via formulieren, cookies, Analytics en Clarity, en welke rechten je hebt."
-    },
-    "terms": {
-      "title": "Algemene Voorwaarden | AxaWeb",
-      "description": "Algemene voorwaarden van AxaWeb voor websites, webshops, hosting, onderhoud en Website as a Service. Heldere afspraken over samenwerking."
-    },
-    "cookies": {
-      "title": "Cookiebeleid | AxaWeb",
-      "description": "Cookiebeleid van AxaWeb: welke cookiecategorieën we gebruiken, Google Analytics, Microsoft Clarity en hoe je toestemming wijzigt."
-    },
-    "disclaimer": {
-      "title": "Disclaimer | AxaWeb",
-      "description": "Disclaimer van AxaWeb over juistheid van informatie, externe links, aansprakelijkheid, intellectueel eigendom en sitewijzigingen."
-    },
-    "notFound": {
-      "title": "Pagina Niet Gevonden | AxaWeb",
-      "description": "Deze pagina bestaat niet (meer). Ga terug naar de homepage of bekijk onze diensten, projecten of neem contact op met AxaWeb voor snelle hulp."
+      "title": "Contact | Plan een kennismaking | AxaWeb",
+      "description": "Neem contact op met AxaWeb voor een website abonnement of een website op maat. Stuur een bericht en je krijgt binnen één werkdag antwoord."
     }
   },
   "services": {

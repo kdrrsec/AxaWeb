@@ -9,8 +9,7 @@
     "company": "Company name",
     "email": "Email address",
     "phone": "Phone number",
-    "projectType": "Type of enquiry",
-    "budget": "Budget indication",
+    "projectType": "What are you interested in?",
     "message": "Message",
     "privacy": "I agree to the {privacyLink}.",
     "privacyLink": "privacy policy",
@@ -19,7 +18,7 @@
   },
   "placeholders": {
     "select": "Select an option",
-    "message": "Tell us about your project, requirements, or questions…"
+    "message": "Tell us briefly about your business and what you need."
   },
   "actions": {
     "submit": "Send message",
@@ -43,7 +42,6 @@
     "phoneInvalid": "Please enter a valid phone number (at least 10 digits).",
     "projectRequired": "Please select a type of enquiry.",
     "projectInvalid": "Please select a valid type of enquiry.",
-    "budgetInvalid": "Please select a valid budget indication.",
     "messageRequired": "Please enter a message.",
     "messageTooShort": "Please tell us a bit more about your enquiry (at least 20 characters).",
     "messageTooLong": "Your message is too long (maximum 5,000 characters).",
@@ -52,58 +50,20 @@
   "options": {
     "projectTypes": [
       {
-        "value": "website",
-        "label": "Website"
+        "value": "abonnement",
+        "label": "Website subscription"
       },
       {
-        "value": "webshop",
-        "label": "Web shop"
+        "value": "op-maat",
+        "label": "Custom website"
       },
       {
-        "value": "website-as-a-service",
-        "label": "Website as a Service"
-      },
-      {
-        "value": "hosting",
-        "label": "Hosting"
-      },
-      {
-        "value": "onderhoud",
-        "label": "Maintenance"
-      },
-      {
-        "value": "maatwerk",
-        "label": "Custom solution"
+        "value": "hosting-onderhoud",
+        "label": "Hosting and maintenance"
       },
       {
         "value": "anders",
-        "label": "Other"
-      }
-    ],
-    "budget": [
-      {
-        "value": "under-1000",
-        "label": "Less than €1,000"
-      },
-      {
-        "value": "1000-2500",
-        "label": "€1,000 - €2,500"
-      },
-      {
-        "value": "2500-5000",
-        "label": "€2,500 - €5,000"
-      },
-      {
-        "value": "5000-10000",
-        "label": "€5,000 - €10,000"
-      },
-      {
-        "value": "over-10000",
-        "label": "More than €10,000"
-      },
-      {
-        "value": "to-discuss",
-        "label": "To be discussed"
+        "label": "Something else"
       }
     ]
   },
@@ -119,7 +79,7 @@
       "company": "Company name",
       "email": "Email address",
       "phone": "Phone number",
-      "projectType": "Type of enquiry",
+      "projectType": "Interest",
       "budget": "Budget",
       "message": "Message",
       "submittedAt": "Date and time",

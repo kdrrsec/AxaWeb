@@ -50,9 +50,6 @@ export function buildContactEmail(data) {
   const identity = data.company || data.name;
   const subject = messages.email.subject.replace("{identity}", identity);
   const projectLabel = labelFor(messages.options.projectTypes, data.projectType, data.projectType);
-  const budgetLabel = data.budget
-    ? labelFor(messages.options.budget, data.budget, data.budget)
-    : notProvided;
 
   const rows = [
     [messages.email.fields.name, data.name],
@@ -60,7 +57,7 @@ export function buildContactEmail(data) {
     [messages.email.fields.email, data.email],
     [messages.email.fields.phone, data.phone || notProvided],
     [messages.email.fields.projectType, projectLabel],
-    [messages.email.fields.budget, budgetLabel],
+    ...(data.budget ? [[messages.email.fields.budget, data.budget]] : []),
     [messages.email.fields.message, data.message],
     [messages.email.fields.submittedAt, formatDateTime(data.submittedAt)],
     [messages.email.fields.sourcePage, data.sourcePage],

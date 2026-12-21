@@ -47,10 +47,10 @@ export const siteUrl = "https://axaweb.nl";
 export const siteName = "AxaWeb";
 
 /** Één professionele social preview voor alle pagina's (tenzij override) */
-export const defaultOgImage = `${siteUrl}/images/background.jpg`;
-export const defaultOgImageAlt = "AxaWeb: premium berglandschap als visuele identiteit";
-export const defaultOgImageWidth = 1920;
-export const defaultOgImageHeight = 1280;
+export const defaultOgImage = `${siteUrl}/images/og-axaweb.jpg`;
+export const defaultOgImageAlt = "AxaWeb: websites voor ondernemers";
+export const defaultOgImageWidth = 1200;
+export const defaultOgImageHeight = 630;
 
 export const organizationEmail = "info@axaweb.nl";
 
@@ -60,20 +60,33 @@ export const organizationEmail = "info@axaweb.nl";
  */
 export const routePaths = {
   home: { nl: "/", en: "/" },
-  diensten: { nl: "/diensten", en: "/services" },
-  websites: { nl: "/websites", en: "/websites" },
-  webshops: { nl: "/webshops", en: "/webshops" },
-  hosting: { nl: "/hosting", en: "/hosting" },
-  onderhoud: { nl: "/onderhoud", en: "/maintenance" },
   pakketten: { nl: "/pakketten", en: "/packages" },
   projecten: { nl: "/projecten", en: "/projects" },
   contact: { nl: "/contact", en: "/contact" },
-  offerte: { nl: "/offerte", en: "/quote" },
   privacy: { nl: "/privacy", en: "/privacy" },
   cookies: { nl: "/cookies", en: "/cookies" },
   terms: { nl: "/algemene-voorwaarden", en: "/terms" },
   disclaimer: { nl: "/disclaimer", en: "/disclaimer" },
 };
+
+/**
+ * Pagina's die bij de redesign zijn opgegaan in andere pagina's.
+ * vercel.json stuurt deze permanent (301) door; zie ook scripts/test-seo.js.
+ */
+export const retiredRoutes = [
+  { from: "/diensten", to: "/pakketten" },
+  { from: "/websites", to: "/pakketten" },
+  { from: "/webshops", to: "/pakketten" },
+  { from: "/hosting", to: "/pakketten" },
+  { from: "/onderhoud", to: "/pakketten" },
+  { from: "/offerte", to: "/contact" },
+  { from: "/en/services", to: "/en/packages" },
+  { from: "/en/websites", to: "/en/packages" },
+  { from: "/en/webshops", to: "/en/packages" },
+  { from: "/en/hosting", to: "/en/packages" },
+  { from: "/en/maintenance", to: "/en/packages" },
+  { from: "/en/quote", to: "/en/contact" },
+];
 
 export function isLocale(value) {
   return locales.includes(value);
