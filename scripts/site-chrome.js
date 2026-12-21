@@ -162,6 +162,7 @@ export function createChrome(locale) {
         <div class="site-footer__contact">
           <p class="site-footer__label">${escapeHtml(t("footer.contactTitle"))}</p>
           <a class="site-footer__email" href="mailto:info@axaweb.nl">info@axaweb.nl</a>
+          <p class="site-footer__kvk">${escapeHtml(t("footer.kvk"))}</p>
         </div>
       </div>
       <div class="site-footer__bottom">

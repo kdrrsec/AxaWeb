@@ -27,7 +27,7 @@
     "home": "Home"
   },
   "footer": {
-    "note": "Websites voor ondernemers. Ontworpen en gebouwd in Nederland.",
+    "note": "Webdesign en websites voor ondernemers.",
     "navTitle": "Menu",
     "legalTitle": "Juridisch",
     "contactTitle": "Contact",
@@ -37,7 +37,8 @@
     "disclaimer": "Disclaimer",
     "cookieSettings": "Cookievoorkeuren",
     "rights": "Alle rechten voorbehouden.",
-    "vatNote": "Alle prijzen zijn exclusief btw."
+    "vatNote": "Alle prijzen zijn exclusief btw.",
+    "kvk": "KvK 42034869"
   },
   "legal": {
     "relatedTitle": "Gerelateerde documenten"

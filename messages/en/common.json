@@ -27,7 +27,7 @@
     "home": "Home"
   },
   "footer": {
-    "note": "Websites for business owners. Designed and built in the Netherlands.",
+    "note": "Web design and websites for business owners.",
     "navTitle": "Menu",
     "legalTitle": "Legal",
     "contactTitle": "Contact",
@@ -37,7 +37,8 @@
     "disclaimer": "Disclaimer",
     "cookieSettings": "Cookie preferences",
     "rights": "All rights reserved.",
-    "vatNote": "All prices exclude VAT."
+    "vatNote": "All prices exclude VAT.",
+    "kvk": "Chamber of Commerce (KvK) 42034869"
   },
   "legal": {
     "relatedTitle": "Related documents"
