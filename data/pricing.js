@@ -22,10 +22,12 @@ export const pricing = {
     terms: ["12", "monthly"],
     /** Geen eenmalige ontwikkelkosten voor standaardwebsites in een abonnement */
     setupFee: 0,
+    /** Maandelijks opzegbaar kost per maand dit bedrag meer dan 12 maanden vast */
+    monthlySurcharge: 5.95,
     plans: [
       {
         id: "start",
-        prices: { "12": 24.95, monthly: 39.95 },
+        prices: { "12": 24.95 },
         pages: 1,
         seo: "basic",
         /** 0 = niet inbegrepen, als uitbreiding te kiezen */
@@ -36,7 +38,7 @@ export const pricing = {
       {
         id: "business",
         recommended: true,
-        prices: { "12": 34.95, monthly: 49.95 },
+        prices: { "12": 34.95 },
         pages: 5,
         seo: "basic",
         mailboxes: 3,
@@ -45,7 +47,7 @@ export const pricing = {
       },
       {
         id: "premium",
-        prices: { "12": 49.95, monthly: 64.95 },
+        prices: { "12": 49.95 },
         pages: 10,
         seo: "extended",
         mailboxes: 8,
@@ -99,6 +101,12 @@ export const pricing = {
     { id: "managed", billing: "onRequest" },
   ],
 };
+
+/* Maandelijks opzegbaar = 12 maanden vast + toeslag (in centen gerekend) */
+for (const plan of pricing.subscription.plans) {
+  plan.prices.monthly =
+    (Math.round(plan.prices["12"] * 100) + Math.round(pricing.subscription.monthlySurcharge * 100)) / 100;
+}
 
 export function getSubscriptionPlan(id) {
   return pricing.subscription.plans.find((plan) => plan.id === id);
