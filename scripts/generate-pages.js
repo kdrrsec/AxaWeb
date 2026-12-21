@@ -293,15 +293,6 @@ ${offersBlock({ index: "03" })}
         <div class="route__cta">
           ${ctaButton({ href: pathFor(process.cta.href), label: process.cta.label })}
         </div>
-        <div class="process-terms reveal">
-          <div class="process-terms__intro">
-            <h3 class="process-terms__title">${escapeHtml(process.terms.title)}</h3>
-            <p class="process-terms__text">${escapeHtml(process.terms.text)}</p>
-          </div>
-          <div>
-            <ul class="process-terms__list">${process.terms.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
-            <p class="process-terms__note">${escapeHtml(process.terms.note)}</p>
-          </div>
         </div>
       </div>
     </section>
