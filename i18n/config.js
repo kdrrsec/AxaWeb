@@ -62,6 +62,7 @@ export const routePaths = {
   home: { nl: "/", en: "/" },
   pakketten: { nl: "/pakketten", en: "/packages" },
   projecten: { nl: "/projecten", en: "/projects" },
+  offerte: { nl: "/offerte", en: "/quote" },
   contact: { nl: "/contact", en: "/contact" },
   privacy: { nl: "/privacy", en: "/privacy" },
   cookies: { nl: "/cookies", en: "/cookies" },
@@ -79,13 +80,11 @@ export const retiredRoutes = [
   { from: "/webshops", to: "/pakketten" },
   { from: "/hosting", to: "/pakketten" },
   { from: "/onderhoud", to: "/pakketten" },
-  { from: "/offerte", to: "/contact" },
   { from: "/en/services", to: "/en/packages" },
   { from: "/en/websites", to: "/en/packages" },
   { from: "/en/webshops", to: "/en/packages" },
   { from: "/en/hosting", to: "/en/packages" },
   { from: "/en/maintenance", to: "/en/packages" },
-  { from: "/en/quote", to: "/en/contact" },
 ];
 
 export function isLocale(value) {

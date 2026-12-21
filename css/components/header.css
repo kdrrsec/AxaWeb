@@ -44,12 +44,31 @@
   color: #fff;
 }
 
-.site-nav a[aria-current="page"]::after {
+.site-nav a::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease);
+}
+
+.site-nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.site-nav a[aria-current="page"]::after {
   height: 2px;
   background: var(--blue-bright);
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav a::after {
+    transition: none;
+  }
 }
 
 .site-header__actions {
@@ -94,7 +113,7 @@
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid var(--navy-line);
-  border-radius: 999px;
+  border-radius: 6px;
   background: transparent;
   color: #fff;
 }
@@ -179,6 +198,8 @@
 
 .mobile-nav .btn {
   align-self: stretch;
+  --btn-h: 3.5rem;
+  font-size: 1rem;
 }
 
 @media (min-width: 960px) {

@@ -125,7 +125,7 @@ function renderLegalPage(doc, locale) {
 
   const cookieSettingsBlock =
     doc.showCookieSettingsButton === true
-      ? `<p class="legal__actions"><button type="button" class="btn btn--outline" data-open-cookie-settings>${escapeHtml(t("footer.cookieSettings"))}</button></p>`
+      ? `<p class="legal__actions"><button type="button" class="btn btn--secondary" data-open-cookie-settings>${escapeHtml(t("footer.cookieSettings"))}</button></p>`
       : "";
 
   const related = renderRelated(doc.related || [], t, locale);

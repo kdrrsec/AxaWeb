@@ -82,10 +82,19 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://axaweb.nl/projecten/viralon" />
   </url>
   <url>
-    <loc>https://axaweb.nl/contact</loc>
+    <loc>https://axaweb.nl/offerte</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://axaweb.nl/offerte" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://axaweb.nl/en/quote" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axaweb.nl/offerte" />
+  </url>
+  <url>
+    <loc>https://axaweb.nl/contact</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="nl-NL" href="https://axaweb.nl/contact" />
     <xhtml:link rel="alternate" hreflang="en" href="https://axaweb.nl/en/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://axaweb.nl/contact" />
@@ -208,10 +217,19 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://axaweb.nl/projecten/viralon" />
   </url>
   <url>
-    <loc>https://axaweb.nl/en/contact</loc>
+    <loc>https://axaweb.nl/en/quote</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://axaweb.nl/offerte" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://axaweb.nl/en/quote" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axaweb.nl/offerte" />
+  </url>
+  <url>
+    <loc>https://axaweb.nl/en/contact</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="nl-NL" href="https://axaweb.nl/contact" />
     <xhtml:link rel="alternate" hreflang="en" href="https://axaweb.nl/en/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://axaweb.nl/contact" />

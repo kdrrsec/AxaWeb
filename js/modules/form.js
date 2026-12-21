@@ -148,7 +148,7 @@ function applyClientFieldChecks(fields, errors) {
 function prefillProjectType(form) {
   const select = form.querySelector("#projectType");
   const type = new URLSearchParams(window.location.search).get("type");
-  if (!select || !type) return;
+  if (!select || select.tagName !== "SELECT" || !type) return;
   if ([...select.options].some((option) => option.value === type)) select.value = type;
 }
 

@@ -23,6 +23,52 @@ export function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
+/* ---------- Knoppen (zie css/components/buttons.css) ---------- */
+
+/** Lucide-iconen (ISC-licentie), inline zodat er geen extra verzoek nodig is. */
+const lucidePaths = {
+  "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  "arrow-up-right": '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+};
+
+export function lucide(name, className = "") {
+  return `<svg class="lucide lucide-${name}${className ? ` ${className}` : ""}" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${lucidePaths[name]}</svg>`;
+}
+
+function toneClass(tone) {
+  return tone ? ` btn--on-${tone}` : "";
+}
+
+/**
+ * Primaire knop: tekstblok plus los pijlblok.
+ * @param {{ href?: string, label: string, tone?: "dark"|"blue", size?: "sm", className?: string,
+ *   type?: "button"|"submit", attrs?: string, icon?: string, iconHtml?: string }} options
+ */
+export function ctaButton({ href, label, tone, size, className = "", type, attrs = "", icon = "arrow-right", iconHtml }) {
+  const classes = `btn btn--primary${toneClass(tone)}${size === "sm" ? " btn--sm" : ""}${className ? ` ${className}` : ""}`;
+  const inner = `<span class="btn__label"${type === "submit" ? " data-submit-label" : ""}>${escapeHtml(label)}</span><span class="btn__icon" aria-hidden="true">${
+    iconHtml || `${lucide(icon, "btn__arrow")}${lucide(icon, "btn__arrow btn__arrow--in")}`
+  }</span>`;
+  return href
+    ? `<a class="${classes}" href="${href}"${attrs ? ` ${attrs}` : ""}>${inner}</a>`
+    : `<button type="${type || "button"}" class="${classes}"${attrs ? ` ${attrs}` : ""}>${inner}</button>`;
+}
+
+/** Secundaire knop: omlijnd, zonder icoon. */
+export function secondaryButton({ href, label, tone, className = "", attrs = "" }) {
+  const classes = `btn btn--secondary${toneClass(tone)}${className ? ` ${className}` : ""}`;
+  return href
+    ? `<a class="${classes}" href="${href}"${attrs ? ` ${attrs}` : ""}>${escapeHtml(label)}</a>`
+    : `<button type="button" class="${classes}"${attrs ? ` ${attrs}` : ""}>${escapeHtml(label)}</button>`;
+}
+
+/** Tertiaire link: tekst met aantrekkende lijn. Externe links krijgen ArrowUpRight. */
+export function textLink({ href, label, tone, external = false, className = "", attrs = "" }) {
+  const classes = `text-link${tone ? ` text-link--on-${tone}` : ""}${className ? ` ${className}` : ""}`;
+  const ext = external ? ' target="_blank" rel="noopener noreferrer"' : "";
+  return `<a class="${classes}" href="${href}"${ext}${attrs ? ` ${attrs}` : ""}>${escapeHtml(label)}${external ? lucide("arrow-up-right") : ""}</a>`;
+}
+
 const LOGO = `<img src="/logo.png?v=5" srcset="/logo.png?v=5 1x, /logo@2x.png?v=5 2x" alt="AxaWeb" width="320" height="59" decoding="async" />`;
 
 export function createChrome(locale) {
@@ -78,7 +124,7 @@ export function createChrome(locale) {
       <nav class="site-nav" aria-label="${escapeHtml(t("nav.ariaLabel"))}">${navLinks(navKey)}</nav>
       <div class="site-header__actions">
         ${languageSwitcher(pathname)}
-        <a class="btn btn--primary btn--sm site-header__cta" href="${pathFor("/contact")}">${escapeHtml(t("cta.requestQuote"))}</a>
+        ${ctaButton({ href: pathFor("/offerte"), label: t("cta.requestQuote"), tone: "dark", size: "sm", className: "site-header__cta" })}
         <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="${escapeHtml(t("nav.menuOpen"))}">
           <span class="menu-toggle__bars" aria-hidden="true"></span>
         </button>
@@ -86,7 +132,7 @@ export function createChrome(locale) {
     </div>
     <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="${escapeHtml(t("nav.mobileAriaLabel"))}" hidden>
       <div class="mobile-nav__links">${navLinks(navKey)}</div>
-      <a class="btn btn--primary" href="${pathFor("/contact")}">${escapeHtml(t("cta.requestQuote"))}</a>
+      ${ctaButton({ href: pathFor("/offerte"), label: t("cta.requestQuote") })}
     </nav>
   </header>`;
   }

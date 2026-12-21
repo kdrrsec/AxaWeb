@@ -10,7 +10,7 @@
   },
   "pages": {
     "home": {
-      "title": "AxaWeb | Professional websites from {subscriptionMonthly} per month",
+      "title": "A website for your business | AxaWeb",
       "description": "Get a website built by AxaWeb. A website subscription from {subscriptionMonthly} per month or a custom website from {customOneTime}. Personal service and clear pricing."
     },
     "pakketten": {
@@ -20,6 +20,10 @@
     "projecten": {
       "title": "Work | Websites for businesses | AxaWeb",
       "description": "See websites AxaWeb designed and built for business owners, from hair salons and driving schools to professional service firms. All of them live."
+    },
+    "offerte": {
+      "title": "Request a quote | Put your website together | AxaWeb",
+      "description": "Request a quote from AxaWeb in four short steps. Website subscription from {subscriptionMonthly} per month or a custom website from {customOneTime}."
     },
     "contact": {
       "title": "Contact | Schedule an intro call | AxaWeb",

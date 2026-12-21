@@ -27,7 +27,7 @@ export const offers = {
       unit: "per month, excl. VAT",
       text: "A professional website for a fixed, low monthly fee. The affordable way to look good online.",
       note: "Need a bigger website, extra features or integrations? We'll price that separately.",
-      cta: { label: "Choose the subscription", href: "/contact?type=abonnement" },
+      cta: { label: "Start your website", href: "/offerte?type=abonnement" },
     },
     {
       id: "op-maat",
@@ -41,7 +41,7 @@ export const offers = {
         price: price.hostingMonthly,
         unit: "per month, excl. VAT",
       },
-      cta: { label: "Request a quote", href: "/contact?type=op-maat" },
+      cta: { label: "Request a quote", href: "/offerte?type=op-maat" },
     },
   ],
 };
@@ -54,8 +54,8 @@ export const home = {
     priceFrom: "from",
     price: price.subscriptionMonthly,
     priceUnit: "per month, excl. VAT",
-    primary: { label: "Schedule an intro call", href: "/contact" },
-    secondary: { label: "See our work", href: "/projecten" },
+    primary: { label: "Request a quote", href: "/offerte" },
+    secondary: { label: "Our projects", href: "/projecten" },
   },
   work: {
     label: "Work",
@@ -87,8 +87,8 @@ export const home = {
   },
   contact: {
     title: "Ready for a new website?",
-    text: "Send us a message. You'll hear back within one business day.",
-    button: { label: "Send a message", href: "/contact" },
+    text: "Put your website together in four short steps. You'll hear back within one business day.",
+    button: { label: "Start your website", href: "/offerte" },
   },
 };
 
@@ -134,7 +134,104 @@ export const contactPage = {
     emailLabel: "Email",
     responseLabel: "Response time",
     responseValue: "Within one business day",
-    pricesText: "Want to see the prices first?",
-    pricesLink: { label: "View pricing", href: "/pakketten" },
+    pricesText: "Want a quote right away?",
+    pricesLink: { label: "Put your website together", href: "/offerte" },
   },
+};
+
+/**
+ * Quote wizard (/en/quote). Prices only come from the central pricing config;
+ * extra features get no amount of their own but a price in the quote.
+ */
+export const quotePage = {
+  label: "Quote",
+  title: "Put your website together.",
+  text: "Four short questions. You'll get a personal quote within one business day.",
+  progress: "Step {current} of {total}",
+  next: "Next",
+  back: "Back",
+  steps: [
+    { key: "keuze", short: "Choice", title: "What are you looking for?" },
+    { key: "wensen", short: "Needs", title: "What should your website do?" },
+    { key: "planning", short: "Plans", title: "Tell us about your plans." },
+    { key: "gegevens", short: "Details", title: "Where should we send the quote?" },
+  ],
+  choices: [
+    {
+      value: "abonnement",
+      name: "Website subscription",
+      price: `From ${price.subscriptionMonthly}`,
+      unit: "per month",
+      text: "A professional website for a fixed monthly fee.",
+    },
+    {
+      value: "op-maat",
+      name: "Custom website",
+      price: `From ${price.customOneTime}`,
+      unit: "one-time",
+      text: "Designed and built entirely for your business.",
+      extra: `hosting and maintenance ${price.hostingMonthly} per month`,
+    },
+    {
+      value: "anders",
+      name: "Help me choose",
+      text: "Not sure yet? We'll think along and advise what fits.",
+    },
+  ],
+  pages: {
+    label: "Roughly how many pages?",
+    options: [
+      { value: "1", label: "1 page" },
+      { value: "2-5", label: "2 to 5" },
+      { value: "6-10", label: "6 to 10" },
+      { value: "10+", label: "More than 10", extra: true },
+      { value: "?", label: "Not sure yet" },
+    ],
+  },
+  features: {
+    label: "What do you need?",
+    hint: "Pick whatever applies.",
+    options: [
+      { value: "contactformulier", label: "Contact form" },
+      { value: "afspraken", label: "Online booking", extra: true },
+      { value: "webshop", label: "Online shop", extra: true },
+      { value: "meertalig", label: "Multiple languages", extra: true },
+      { value: "blog", label: "Blog or news" },
+      { value: "galerij", label: "Photos or portfolio" },
+    ],
+  },
+  currentSite: {
+    label: "Do you already have a website?",
+    placeholder: "www.yourbusiness.com",
+    hint: "Leave empty if you don't have one yet.",
+  },
+  timing: {
+    label: "When would you like to start?",
+    options: [
+      { value: "asap", label: "As soon as possible" },
+      { value: "1-3", label: "Within 1 to 3 months" },
+      { value: "orientatie", label: "Just exploring" },
+    ],
+  },
+  note: {
+    label: "Anything else we should know?",
+    placeholder: "For example what kind of business you run or which websites you like.",
+  },
+  summary: {
+    title: "Your request",
+    choice: "Choice",
+    price: "Starting price",
+    pages: "Pages",
+    features: "Features",
+    timing: "Start",
+    currentSite: "Current website",
+    note: "Notes",
+    empty: "Not chosen yet",
+    priceAdvice: "Included in the quote",
+    extraNote:
+      "A bigger website, online booking, an online shop or multiple languages are priced separately. You'll see the price up front in the quote.",
+    vat: `All prices exclude ${price.vatRate} VAT.`,
+  },
+  messageTitle: "Quote request via the website wizard",
+  submit: "Send request",
 };

@@ -22,13 +22,14 @@ const cssFiles = [
   "css/components/home.css",
   "css/components/pages.css",
   "css/components/form.css",
+  "css/components/quote.css",
   "css/components/cookie-consent.css",
   "css/components/legal.css",
 ];
 
 /** NL-pagina's (naast index en 404) en hun EN-tegenhangers */
-const pageSlugs = ["pakketten", "projecten", "contact"];
-const enPageSlugs = ["packages", "projects", "contact"];
+const pageSlugs = ["pakketten", "projecten", "offerte", "contact"];
+const enPageSlugs = ["packages", "projects", "quote", "contact"];
 const legalSlugs = ["privacy", "cookies", "algemene-voorwaarden", "disclaimer"];
 const enLegalSlugs = ["privacy", "cookies", "terms", "disclaimer"];
 

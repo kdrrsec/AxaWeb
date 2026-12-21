@@ -51,11 +51,6 @@
       "permanent": true
     },
     {
-      "source": "/offerte",
-      "destination": "/contact",
-      "permanent": true
-    },
-    {
       "source": "/en/services",
       "destination": "/en/packages",
       "permanent": true
@@ -78,11 +73,6 @@
     {
       "source": "/en/maintenance",
       "destination": "/en/packages",
-      "permanent": true
-    },
-    {
-      "source": "/en/quote",
-      "destination": "/en/contact",
       "permanent": true
     }
   ],

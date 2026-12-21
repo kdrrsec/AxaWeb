@@ -10,7 +10,7 @@
   },
   "pages": {
     "home": {
-      "title": "AxaWeb | Website laten maken vanaf {subscriptionMonthly} per maand",
+      "title": "Website laten maken voor jouw bedrijf | AxaWeb",
       "description": "Website laten maken door AxaWeb. Website abonnement vanaf {subscriptionMonthly} per maand of een website op maat vanaf {customOneTime}. Persoonlijk en duidelijk geprijsd."
     },
     "pakketten": {
@@ -20,6 +20,10 @@
     "projecten": {
       "title": "Werk | Websites voor ondernemers | AxaWeb",
       "description": "Bekijk websites die AxaWeb heeft ontworpen en gebouwd voor ondernemers, van kappers en rijscholen tot zakelijke dienstverleners. Allemaal live."
+    },
+    "offerte": {
+      "title": "Offerte aanvragen | Stel je website samen | AxaWeb",
+      "description": "Vraag in vier korte stappen een offerte aan bij AxaWeb. Website abonnement vanaf {subscriptionMonthly} per maand of een website op maat vanaf {customOneTime}."
     },
     "contact": {
       "title": "Contact | Plan een kennismaking | AxaWeb",
