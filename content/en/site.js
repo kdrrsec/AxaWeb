@@ -7,6 +7,7 @@ import { priceLabels, pricing, formatEuro, getExtra } from "../../data/pricing.j
 
 const price = priceLabels("en");
 const extraPage = formatEuro(getExtra("extraPage").price, "en");
+const maintenance = formatEuro(getExtra("maintenance").price, "en");
 const hostingFrom = formatEuro(Math.min(...pricing.hosting.filter((h) => h.price).map((h) => h.price)), "en");
 
 export const nav = [
@@ -82,6 +83,18 @@ export const home = {
         text: "Your website goes online. Questions afterwards? You know where to find us.",
       },
     ],
+    terms: {
+      title: "No vague surprises.",
+      text: "A clear approach, so you know exactly where you stand.",
+      items: [
+        "50% deposit at the start of the project",
+        "50% after delivery and your approval",
+        `Maintenance and updates optional: ${maintenance} per month`,
+        "One-off changes outside maintenance are discussed up front and priced separately",
+        "Delivery time depends on the plan and the content of your project",
+      ],
+      note: "With a website subscription there is no deposit: you pay a fixed monthly amount, with maintenance included.",
+    },
   },
   contact: {
     title: "Ready for a new website?",

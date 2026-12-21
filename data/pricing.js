@@ -89,7 +89,7 @@ export const pricing = {
   extras: [
     { id: "email", price: 7.5, billing: "oneTime", appliesTo: { model: "abonnement", plans: ["start"] } },
     { id: "booking", price: 7.5, billing: "monthly", appliesTo: { model: "abonnement", plans: ["start"] } },
-    { id: "maintenance", price: 70, billing: "monthly" },
+    { id: "maintenance", price: 25, billing: "monthly" },
     { id: "extraPage", price: 25, billing: "oneTime" },
     { id: "whatsapp", billing: "onRequest" },
   ],

@@ -86,7 +86,7 @@ export default {
   extras: {
     email: "Zakelijke e-mail bij Start",
     booking: "Online boekingssysteem bij Start",
-    maintenance: "Uitgebreid websiteonderhoud",
+    maintenance: "Onderhoud en updates",
     extraPage: "Extra websitepagina",
     whatsapp: "WhatsApp-integratie en automatiseringen",
   },
@@ -101,7 +101,7 @@ export default {
     booking: "Online boekingssysteem",
     whatsapp: "WhatsApp-integratie",
     hosting: "Hosting",
-    maintenance: "Uitgebreid onderhoud",
+    maintenance: "Onderhoud en updates",
     other: "Overige functionaliteiten",
   },
 };

@@ -85,7 +85,7 @@ export default {
   extras: {
     email: "Business email with Start",
     booking: "Online booking system with Start",
-    maintenance: "Extended website maintenance",
+    maintenance: "Maintenance and updates",
     extraPage: "Extra website page",
     whatsapp: "WhatsApp integration and automations",
   },
@@ -99,7 +99,7 @@ export default {
     booking: "Online booking system",
     whatsapp: "WhatsApp integration",
     hosting: "Hosting",
-    maintenance: "Extended maintenance",
+    maintenance: "Maintenance and updates",
     other: "Other features",
   },
 };

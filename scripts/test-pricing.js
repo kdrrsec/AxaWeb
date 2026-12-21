@@ -48,7 +48,7 @@ assert.deepEqual(
   [
     ["email", 7.5, "oneTime"],
     ["booking", 7.5, "monthly"],
-    ["maintenance", 70, "monthly"],
+    ["maintenance", 25, "monthly"],
     ["extraPage", 25, "oneTime"],
     ["whatsapp", null, "onRequest"],
   ]
@@ -93,7 +93,7 @@ for (const id of ["start", "business", "premium"]) {
 }
 assert.deepEqual(addonState("hosting", "eenmalig", "_"), { price: 89, billing: "yearly" });
 assert.deepEqual(addonState("email", "eenmalig", "_"), { price: null }, "E-mail bij een gekochte website: prijs in offerte");
-assert.deepEqual(addonState("maintenance", "eenmalig", "_"), { price: 70, billing: "monthly" });
+assert.deepEqual(addonState("maintenance", "eenmalig", "_"), { price: 25, billing: "monthly" });
 
 /* ---------- Content gebruikt de config, niet eigen bedragen ---------- */
 

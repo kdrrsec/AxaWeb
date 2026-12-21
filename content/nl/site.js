@@ -7,6 +7,7 @@ import { priceLabels, pricing, formatEuro, getExtra } from "../../data/pricing.j
 
 const price = priceLabels("nl");
 const extraPage = formatEuro(getExtra("extraPage").price, "nl");
+const maintenance = formatEuro(getExtra("maintenance").price, "nl");
 const hostingFrom = formatEuro(Math.min(...pricing.hosting.filter((h) => h.price).map((h) => h.price)), "nl");
 
 export const nav = [
@@ -82,6 +83,18 @@ export const home = {
         text: "Je website gaat live. Heb je daarna een vraag, dan weet je ons te vinden.",
       },
     ],
+    terms: {
+      title: "Geen onduidelijk gedoe.",
+      text: "Gewoon een heldere aanpak, zodat je precies weet waar je aan toe bent.",
+      items: [
+        "50% aanbetaling bij de start van het project",
+        "50% na oplevering en jouw goedkeuring",
+        `Onderhoud en updates optioneel: ${maintenance} per maand`,
+        "Losse aanpassingen buiten het onderhoud bespreken we vooraf en prijzen we apart",
+        "Levertijd hangt af van het pakket en de inhoud van je project",
+      ],
+      note: "Bij een websiteabonnement is er geen aanbetaling: je betaalt een vast bedrag per maand, met onderhoud erbij.",
+    },
   },
   contact: {
     title: "Klaar voor een nieuwe website?",
