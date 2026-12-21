@@ -1,6 +1,7 @@
 import { initHeader } from "./modules/header.js";
 import { initContactForm } from "./modules/form.js";
 import { initQuote } from "./modules/quote.js";
+import { initPricing } from "./modules/pricing.js";
 import { initAnimations } from "./modules/animations.js";
 import { initLanguageSwitcher } from "./modules/language-switcher.js";
 import { initCookieConsent } from "./modules/cookie-consent.js";
@@ -21,6 +22,7 @@ function initMobileLinkDelay() {
 function init() {
   initHeader();
   initLanguageSwitcher();
+  initPricing();
   initQuote();
   initContactForm();
   initAnimations();

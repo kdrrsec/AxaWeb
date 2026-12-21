@@ -23,6 +23,7 @@ import {
 } from "../i18n/seo.js";
 import { getProjects, getNextProject } from "../js/data/projects.js";
 import { pricing } from "../data/pricing.js";
+import { pricingView } from "../content/pricing-view.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -74,6 +75,7 @@ export function renderSite(locale) {
   const { t, tf, content, pathFor, seoFor, renderDocument, messages } = chrome;
   const seoMessages = messages.seo || {};
   const projects = orderedProjects(locale);
+  const view = pricingView(locale);
   const out = [];
 
   const baseNodes = () => [buildOrganizationNode(seoMessages, locale), buildWebSiteNode(seoMessages, locale)];
@@ -283,7 +285,6 @@ ${ctaBand()}`;
   function offerNodes() {
     const url = canonicalUrl("/pakketten", locale);
     const provider = { "@id": `${siteUrl}/#organization` };
-    const [subscription, custom] = content.offers.items;
     const spec = (price, unitText) => ({
       "@type": "UnitPriceSpecification",
       price,
@@ -291,38 +292,84 @@ ${ctaBand()}`;
       valueAddedTaxIncluded: false,
       ...(unitText ? { unitText } : {}),
     });
+    const terms = view.text.terms;
     return [
       {
         "@type": "Service",
-        name: subscription.name,
-        description: subscription.text,
-        url: `${url}#${subscription.id}`,
+        name: view.subscription.name,
+        description: view.subscription.text,
+        url: `${url}#abonnement`,
         provider,
-        offers: {
-          "@type": "Offer",
-          priceSpecification: spec(pricing.subscription.monthlyFrom, "MONTH"),
-        },
+        offers: view.subscription.plans.flatMap((plan) =>
+          ["12", "monthly"].map((term) => ({
+            "@type": "Offer",
+            name: `${plan.name} (${terms[term].label})`,
+            priceSpecification: spec(plan.amounts[term], "MONTH"),
+          }))
+        ),
       },
       {
         "@type": "Service",
-        name: custom.name,
-        description: custom.text,
-        url: `${url}#${custom.id}`,
+        name: view.oneTime.name,
+        description: view.oneTime.text,
+        url: `${url}#kopen`,
         provider,
-        offers: [
-          { "@type": "Offer", priceSpecification: spec(pricing.custom.oneTimeFrom) },
-          {
-            "@type": "Offer",
-            name: custom.extra.label,
-            priceSpecification: spec(pricing.hostingMaintenance.monthly, "MONTH"),
-          },
-        ],
+        offers: view.oneTime.plans.map((plan) => ({
+          "@type": "Offer",
+          name: plan.name,
+          priceSpecification: spec(plan.amount),
+        })),
       },
     ];
   }
 
+  function planCard(plan, { model, term }) {
+    const page = content.pricingPage;
+    const isSub = model === "abonnement";
+    const href = (t) => pathFor(`/offerte?model=${model}&pakket=${plan.id}${isSub ? `&looptijd=${t}` : ""}`);
+    const amount = isSub
+      ? `<strong class="plan__amount" data-term-text data-12="${escapeHtml(plan.prices["12"])}" data-monthly="${escapeHtml(plan.prices.monthly)}">${escapeHtml(plan.prices[term])}</strong>`
+      : `<strong class="plan__amount">${escapeHtml(plan.price)}</strong>`;
+    const termNote = isSub
+      ? `<p class="plan__term" data-term-text data-12="${escapeHtml(view.text.terms["12"].note)}" data-monthly="${escapeHtml(view.text.terms.monthly.note)}">${escapeHtml(view.text.terms[term].note)}</p>`
+      : "";
+    const ctaOptions = {
+      href: href(term),
+      label: page.planCta.replace("{plan}", plan.name),
+      className: "plan__cta",
+      attrs: isSub ? `data-term-href data-12="${href("12")}" data-monthly="${href("monthly")}"` : "",
+    };
+    return `
+            <article class="plan${plan.recommended ? " plan--recommended" : ""}" data-pricing-card>
+              <div class="plan__head">
+                <h3 class="plan__name">${escapeHtml(plan.name)}</h3>
+                ${plan.recommended ? `<span class="plan__flag">${escapeHtml(view.text.recommended)}</span>` : ""}
+              </div>
+              <p class="plan__price">
+                <span class="plan__from">${escapeHtml(view.text.From)}</span>
+                ${amount}
+                <span class="plan__unit">${escapeHtml(isSub ? view.text.billing.monthly : view.text.billing.oneTime)}</span>
+              </p>
+              ${termNote}
+              <ul class="plan__features">${plan.features.map((feature) => `<li>${escapeHtml(feature)}</li>`).join("")}</ul>
+              ${(plan.recommended ? ctaButton : secondaryButton)(ctaOptions)}
+            </article>`;
+  }
+
+  function priceList(items) {
+    return `<dl class="price-list">${items
+      .map(
+        (item) => `
+              <div class="price-list__row"><dt>${escapeHtml(item.label)}</dt><dd>${escapeHtml(item.price)}</dd></div>`
+      )
+      .join("")}
+            </dl>`;
+  }
+
   function pricingPage() {
     const page = content.pricingPage;
+    const term = view.subscription.defaultTerm;
+    const t = view.text;
     const facts = page.facts.items
       .map(
         (item) => `
@@ -333,9 +380,76 @@ ${ctaBand()}`;
       )
       .join("");
 
+    const termSwitch = `
+            <fieldset class="term-switch" data-term-switch>
+              <legend class="visually-hidden">${escapeHtml(t.terms.legend)}</legend>
+              ${["12", "monthly"]
+                .map(
+                  (id) =>
+                    `<label class="term-switch__option"><input type="radio" name="term" value="${id}"${id === term ? " checked" : ""} /><span>${escapeHtml(t.terms[id].label)}</span></label>`
+                )
+                .join("")}
+            </fieldset>`;
+
     const main = `${pageHead({ label: page.label, title: page.title, text: page.text })}
 
-${offersBlock({ withHeader: false })}
+    <section class="section section--tight pricing" aria-label="${escapeHtml(page.label)}" data-pricing>
+      <div class="container">
+        <div class="model-switch" role="tablist" aria-label="${escapeHtml(page.switchLabel)}">
+          <a class="model-switch__option" href="#abonnement" id="tab-abonnement" role="tab" aria-controls="abonnement" aria-selected="true" data-model-tab="abonnement">
+            <span class="model-switch__name">${escapeHtml(view.subscription.name)}</span>
+            <span class="model-switch__price">${escapeHtml(t.from)} <strong>${escapeHtml(view.subscription.from)}</strong> ${escapeHtml(t.billing.monthly)}</span>
+          </a>
+          <a class="model-switch__option" href="#kopen" id="tab-kopen" role="tab" aria-controls="kopen" aria-selected="false" data-model-tab="kopen">
+            <span class="model-switch__name">${escapeHtml(view.oneTime.name)}</span>
+            <span class="model-switch__price">${escapeHtml(t.from)} <strong>${escapeHtml(view.oneTime.from)}</strong> ${escapeHtml(t.billing.oneTime)}</span>
+          </a>
+        </div>
+
+        <div class="model-panel is-active" id="abonnement" role="tabpanel" aria-labelledby="tab-abonnement" data-model-panel="abonnement">
+          <div class="model-panel__head">
+            <div>
+              <h2 class="model-panel__title">${escapeHtml(view.subscription.name)}</h2>
+              <p class="model-panel__text">${escapeHtml(view.subscription.text)}</p>
+            </div>
+            ${termSwitch}
+          </div>
+          <p class="model-panel__explain">${escapeHtml(t.terms.explain)}</p>
+          <div class="plans">${view.subscription.plans.map((plan) => planCard(plan, { model: "abonnement", term })).join("")}
+          </div>
+          <p class="plans__note">${escapeHtml(t.noSetup)} ${escapeHtml(view.vat)}</p>
+        </div>
+
+        <div class="model-panel" id="kopen" role="tabpanel" aria-labelledby="tab-kopen" data-model-panel="kopen">
+          <div class="model-panel__head">
+            <div>
+              <h2 class="model-panel__title">${escapeHtml(view.oneTime.name)}</h2>
+              <p class="model-panel__text">${escapeHtml(view.oneTime.text)}</p>
+            </div>
+          </div>
+          <div class="plans">${view.oneTime.plans.map((plan) => planCard(plan, { model: "eenmalig" })).join("")}
+          </div>
+          <p class="plans__note">${escapeHtml(t.oneTimeNote)} ${escapeHtml(view.vat)}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="${escapeHtml(page.extrasSection.title)}">
+      <div class="container price-lists">
+        <div class="price-lists__col">
+          <h2 class="price-lists__title">${escapeHtml(page.requestSection.title)}</h2>
+          <p class="price-lists__text">${escapeHtml(page.requestSection.text)}</p>
+          ${priceList(view.requestItems)}
+          ${ctaButton({ href: pathFor(page.requestSection.cta.href), label: page.requestSection.cta.label })}
+        </div>
+        <div class="price-lists__col">
+          <h2 class="price-lists__title">${escapeHtml(page.extrasSection.title)}</h2>
+          <p class="price-lists__text">${escapeHtml(page.extrasSection.text)}</p>
+          ${priceList(view.extras)}
+          <p class="plans__note">${escapeHtml(view.vat)}</p>
+        </div>
+      </div>
+    </section>
 
     <section class="section" aria-labelledby="facts-title">
       <div class="container">
@@ -502,19 +616,56 @@ ${ctaBand()}`;
         )
         .join("");
 
-    const choices = page.choices
+    const quoteView = view.quote;
+    const t = view.text;
+    const choicePrice = {
+      abonnement: `${t.From} ${view.subscription.from} ${t.billing.monthly}`,
+      eenmalig: `${t.From} ${view.oneTime.from} ${t.billing.oneTime}`,
+      webshop: t.onRequest,
+      maatwerk: t.onRequest,
+    };
+    const choices = Object.entries(quoteView.models)
       .map(
-        (choice) => `
+        ([id, model]) => `
               <label class="choice">
-                <input class="choice__input" type="radio" name="quoteChoice" value="${choice.value}" />
+                <input class="choice__input" type="radio" name="quoteModel" value="${id}" />
                 <span class="choice__body">
-                  <span class="choice__name">${escapeHtml(choice.name)}</span>
-                  ${choice.price ? `<span class="choice__price"><strong>${escapeHtml(choice.price)}</strong> ${escapeHtml(choice.unit)}</span>` : ""}
-                  <span class="choice__text">${escapeHtml(choice.text)}</span>
-                  ${choice.extra ? `<span class="choice__extra">+ ${escapeHtml(choice.extra)}</span>` : ""}
+                  <span class="choice__name">${escapeHtml(model.name)}</span>
+                  ${choicePrice[id] ? `<span class="choice__price">${escapeHtml(choicePrice[id])}</span>` : ""}
+                  <span class="choice__text">${escapeHtml(t.models[id].text)}</span>
                 </span>
                 <span class="choice__check" aria-hidden="true"></span>
               </label>`
+      )
+      .join("");
+
+    const defaultTerm = view.subscription.defaultTerm;
+    const planChoices = view.subscription.plans
+      .map(
+        (plan) => `
+              <label class="choice choice--plan">
+                <input class="choice__input" type="radio" name="quotePlan" value="${plan.id}" />
+                <span class="choice__body">
+                  <span class="choice__name">${escapeHtml(plan.name)}</span>
+                  <span class="choice__price"><strong data-plan-price="${plan.id}">${escapeHtml(plan.prices[defaultTerm])}</strong> <span data-plan-unit>${escapeHtml(t.billing.monthly)}</span></span>
+                  <span class="choice__text" data-plan-summary="${plan.id}">${escapeHtml(quoteView.plans.abonnement[plan.id].summary)}</span>
+                </span>
+                <span class="choice__check" aria-hidden="true"></span>
+              </label>`
+      )
+      .join("");
+
+    const termChips = ["12", "monthly"]
+      .map(
+        (id) => `
+                <label class="chip"><input type="radio" name="quoteTerm" value="${id}"${id === defaultTerm ? " checked" : ""} /><span>${escapeHtml(t.terms[id].label)}</span></label>`
+      )
+      .join("");
+
+    const addonChips = Object.entries(quoteView.addons)
+      .map(
+        ([id, label]) => `
+                <label class="chip chip--addon" data-addon="${id}"><input type="checkbox" name="quoteAddons" value="${id}" /><span>${escapeHtml(label)}<small class="chip__note" data-addon-note></small></span></label>`
       )
       .join("");
 
@@ -535,7 +686,7 @@ ${ctaBand()}`;
       )
       .join("");
 
-    const summaryRows = ["choice", "price", "pages", "features", "timing"]
+    const summaryRows = ["model", "plan", "term", "addons", "timing"]
       .map(
         (key) => `
               <div><dt>${escapeHtml(page.summary[key])}</dt><dd data-summary="${key}">${escapeHtml(page.summary.empty)}</dd></div>`
@@ -543,17 +694,9 @@ ${ctaBand()}`;
       .join("");
 
     const clientData = {
-      choices: Object.fromEntries(
-        page.choices.map((choice) => [
-          choice.value,
-          {
-            name: choice.name,
-            price: choice.price ? `${choice.price} ${choice.unit}` : "",
-            extra: choice.extra || "",
-          },
-        ])
-      ),
+      ...quoteView,
       summary: page.summary,
+      planError: page.planError,
       messageTitle: page.messageTitle,
     };
 
@@ -580,17 +723,24 @@ ${ctaBand()}`;
           </fieldset>
 
           <fieldset class="quote-step" data-quote-step="1" aria-labelledby="quote-step-2">${stepHead(1)}
-            <div class="quote-group" role="group" aria-labelledby="quote-pages-label">
-              <p class="quote-group__label" id="quote-pages-label">${escapeHtml(page.pages.label)}</p>
-              <div class="chips">${chips("quotePages", "radio", page.pages.options)}
+            <div class="quote-group" role="group" aria-labelledby="quote-plan-label" data-plan-group>
+              <p class="quote-group__label" id="quote-plan-label">${escapeHtml(page.planLabel)}</p>
+              <div class="choices choices--plans">${planChoices}
               </div>
+              <p class="field__error" id="quotePlanError" role="alert" hidden></p>
             </div>
-            <div class="quote-group" role="group" aria-labelledby="quote-features-label">
-              <p class="quote-group__label" id="quote-features-label">${escapeHtml(page.features.label)} <span class="opt">${escapeHtml(page.features.hint)}</span></p>
-              <div class="chips">${chips("quoteFeatures", "checkbox", page.features.options)}
+            <p class="quote-extra-note" data-no-plans hidden>${escapeHtml(page.noPlans)}</p>
+            <div class="quote-group" role="group" aria-labelledby="quote-term-label" data-term-group>
+              <p class="quote-group__label" id="quote-term-label">${escapeHtml(t.terms.legend)}</p>
+              <div class="chips">${termChips}
               </div>
+              <p class="field__hint">${escapeHtml(t.terms.explain)}</p>
             </div>
-            <p class="quote-extra-note" data-quote-extra hidden>${escapeHtml(page.summary.extraNote)}</p>${nav(1)}
+            <div class="quote-group" role="group" aria-labelledby="quote-addons-label">
+              <p class="quote-group__label" id="quote-addons-label">${escapeHtml(page.addonsLabel)} <span class="opt">${escapeHtml(page.addonsHint)}</span></p>
+              <div class="chips">${addonChips}
+              </div>
+            </div>${nav(1)}
           </fieldset>
 
           <fieldset class="quote-step" data-quote-step="2" aria-labelledby="quote-step-3">${stepHead(2)}
@@ -607,10 +757,6 @@ ${ctaBand()}`;
             <div class="field" data-domain-field>
               <label for="domainName">${escapeHtml(page.domain.nameLabel)} ${opt}</label>
               <input class="field__control" type="text" id="domainName" name="domainName" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="${escapeHtml(page.domain.placeholder)}" />
-            </div>
-            <div class="field">
-              <label for="quoteNote">${escapeHtml(page.note.label)} ${opt}</label>
-              <textarea class="field__control" id="quoteNote" name="quoteNote" rows="4" maxlength="3000" placeholder="${escapeHtml(page.note.placeholder)}"></textarea>
             </div>${nav(2)}
           </fieldset>
 
@@ -639,6 +785,10 @@ ${ctaBand()}`;
               </div>
             </div>
             <div class="field">
+              <label for="quoteNote">${escapeHtml(page.note.label)} ${opt}</label>
+              <textarea class="field__control" id="quoteNote" name="quoteNote" rows="4" maxlength="3000" placeholder="${escapeHtml(page.note.placeholder)}"></textarea>
+            </div>
+            <div class="field">
               <label class="checkbox" for="privacy">
                 <input type="checkbox" id="privacy" name="privacy" required aria-required="true" aria-describedby="privacyError" />
                 <span>${privacyHtml}</span>
@@ -658,7 +808,11 @@ ${ctaBand()}`;
           <h2 class="quote-summary__title" id="quote-summary-title">${escapeHtml(page.summary.title)}</h2>
           <dl class="quote-summary__list">${summaryRows}
           </dl>
-          <p class="quote-summary__extra" data-summary-extra hidden></p>
+          <div class="quote-summary__estimate" data-estimate hidden>
+            <p class="quote-summary__label">${escapeHtml(page.summary.estimate)}</p>
+            <dl class="quote-summary__totals" data-estimate-lines></dl>
+            <p class="quote-summary__disclaimer">${escapeHtml(page.summary.disclaimer)}</p>
+          </div>
           <p class="quote-summary__vat">${escapeHtml(page.summary.vat)}</p>
         </aside>
       </div>

@@ -54,12 +54,24 @@
         "label": "Website abonnement"
       },
       {
-        "value": "op-maat",
-        "label": "Website op maat"
+        "value": "eenmalig",
+        "label": "Website kopen"
+      },
+      {
+        "value": "webshop",
+        "label": "Webshop"
+      },
+      {
+        "value": "maatwerk",
+        "label": "Maatwerk"
       },
       {
         "value": "hosting-onderhoud",
-        "label": "Hosting en onderhoud"
+        "label": "Hosting of onderhoud"
+      },
+      {
+        "value": "advies",
+        "label": "Ik ontvang graag advies"
       },
       {
         "value": "anders",

@@ -1,10 +1,14 @@
 /**
- * Keuzehulp op /offerte: vier stappen in één formulier.
+ * Offertepagina (/offerte): vier stappen in één formulier.
  *
  * Zonder JavaScript staan alle stappen onder elkaar. Met JavaScript toont dit
- * script één stap tegelijk, houdt het de samenvatting bij en zet het de
- * antwoorden in de verborgen velden projectType en message. Het verzenden zelf
- * doet form.js, net als op de contactpagina.
+ * script één stap tegelijk, laat het alleen de pakketten en uitbreidingen zien
+ * die bij het gekozen aankoopmodel horen, houdt het de samenvatting en de
+ * prijsindicatie bij, en zet het de antwoorden in de verborgen velden
+ * projectType en message. Het verzenden zelf doet form.js.
+ *
+ * Prijzen komen uit #quote-data, dat bij de build uit data/pricing.js wordt
+ * gevuld. Hier staan geen bedragen.
  */
 import { t } from "./i18n.js";
 
@@ -17,7 +21,16 @@ function readData() {
 }
 
 function checkedLabel(input) {
-  return input.closest("label")?.textContent.trim() || input.value;
+  const label = input.closest("label");
+  if (!label) return input.value;
+  const clone = label.cloneNode(true);
+  clone.querySelectorAll("[data-addon-note]").forEach((note) => note.remove());
+  return clone.textContent.trim();
+}
+
+/** Optellen in centen, zodat er geen afrondingsfouten ontstaan. */
+function sum(amounts) {
+  return amounts.reduce((total, amount) => total + Math.round(amount * 100), 0) / 100;
 }
 
 export function initQuote() {
@@ -25,101 +38,192 @@ export function initQuote() {
   if (!form) return;
 
   const data = readData();
-  const summaryText = data.summary || {};
+  const s = data.summary || {};
+  const labels = data.labels || {};
+  const locale = data.locale === "en" ? "en-GB" : "nl-NL";
+
+  const euro = (amount) => {
+    const digits = Number.isInteger(amount) ? 0 : 2;
+    return `€${amount.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+  };
+
   const steps = [...form.querySelectorAll("[data-quote-step]")];
   const progressItems = [...form.querySelectorAll("[data-quote-progress]")];
   const projectType = form.querySelector("#projectType");
   const message = form.querySelector("#message");
-  const choiceError = form.querySelector("#projectTypeError");
-  const extraNote = form.querySelector("[data-quote-extra]");
+  const modelError = form.querySelector("#projectTypeError");
+  const planError = form.querySelector("#quotePlanError");
+  const planGroup = form.querySelector("[data-plan-group]");
+  const termGroup = form.querySelector("[data-term-group]");
+  const noPlans = form.querySelector("[data-no-plans]");
+  const domainField = form.querySelector("[data-domain-field]");
+  const addonLabels = [...form.querySelectorAll("[data-addon]")];
   const summary = document.querySelector(".quote-summary");
-  const summaryExtra = summary?.querySelector("[data-summary-extra]");
+  const estimate = summary?.querySelector("[data-estimate]");
+  const estimateLines = summary?.querySelector("[data-estimate-lines]");
   let current = 0;
 
   form.dataset.enhanced = "true";
 
-  const domainField = form.querySelector("[data-domain-field]");
+  const checked = (name) => form.querySelector(`input[name="${name}"]:checked`);
 
-  /** De domeinnaam zelf, of anders het gekozen antwoord ("Ja", "Nee, nog niet"). */
-  function domainAnswer() {
-    const choice = form.querySelector('input[name="quoteDomain"]:checked');
-    if (!choice) return "";
-    const label = checkedLabel(choice);
-    const name = form.querySelector("#domainName")?.value.trim() || "";
-    return choice.value === "ja" && name ? name : label;
+  function state() {
+    const model = checked("quoteModel")?.value || "";
+    const modelInfo = data.models?.[model];
+    const plan = modelInfo?.hasPlans ? checked("quotePlan")?.value || "" : "";
+    const term = modelInfo?.hasTerm ? checked("quoteTerm")?.value || "12" : "";
+    const addonStates = data.addonStates?.[model]?.[plan || "_"] || data.addonStates?.[model]?._ || {};
+    const addons = [...form.querySelectorAll('input[name="quoteAddons"]:checked')]
+      .filter((input) => !addonStates[input.value]?.included)
+      .map((input) => input.value);
+    return { model, modelInfo, plan, term, addonStates, addons };
   }
 
-  function answers() {
-    const choice = form.querySelector('input[name="quoteChoice"]:checked');
-    const pages = form.querySelector('input[name="quotePages"]:checked');
-    const timing = form.querySelector('input[name="quoteTiming"]:checked');
-    const features = [...form.querySelectorAll('input[name="quoteFeatures"]:checked')];
-    const extra = Boolean(pages?.hasAttribute("data-extra") || features.some((f) => f.hasAttribute("data-extra")));
-    const choiceData = choice ? data.choices?.[choice.value] : null;
+  /** Prijsindicatie: per maand, eenmalig, per jaar en wat op aanvraag is. */
+  function estimateFor(st) {
+    const monthly = [];
+    const oneTime = [];
+    const yearly = [];
+    const onRequest = [];
+
+    if (st.model === "abonnement" && st.plan) {
+      monthly.push(data.plans.abonnement[st.plan].amounts[st.term]);
+    } else if (st.model === "eenmalig" && st.plan) {
+      oneTime.push(data.plans.eenmalig[st.plan].amount);
+    } else if (st.model === "webshop" || st.model === "maatwerk") {
+      onRequest.push(st.modelInfo?.name || "");
+    }
+
+    st.addons.forEach((id) => {
+      const addon = st.addonStates[id] || {};
+      const name = data.addons?.[id] || id;
+      if (addon.price === null || addon.price === undefined) onRequest.push(name);
+      else if (addon.billing === "monthly") monthly.push(addon.price);
+      else if (addon.billing === "yearly") yearly.push(addon.price);
+      else oneTime.push(addon.price);
+    });
+
+    const lines = [];
+    if (monthly.length) lines.push([s.perMonth, `${labels.from} ${euro(sum(monthly))}`]);
+    if (oneTime.length) lines.push([s.oneTime, `${labels.from} ${euro(sum(oneTime))}`]);
+    if (yearly.length) lines.push([s.perYear, `${labels.from} ${euro(sum(yearly))}`]);
+    if (onRequest.length) lines.push([s.onRequest, onRequest.join(", ")]);
+    return lines;
+  }
+
+  function answers(st) {
+    const timing = checked("quoteTiming");
+    const domainChoice = checked("quoteDomain");
+    const domainName = form.querySelector("#domainName")?.value.trim() || "";
     return {
-      choice: choice?.value || "",
-      choiceName: choiceData?.name || "",
-      price: choiceData?.price || "",
-      priceExtra: choiceData?.extra ? `+ ${choiceData.extra}` : "",
-      pages: pages ? checkedLabel(pages) : "",
-      features: features.map(checkedLabel),
+      model: st.modelInfo?.name || "",
+      plan: st.plan ? data.plans?.[st.model]?.[st.plan]?.name || "" : "",
+      term: st.term ? labels.terms?.[st.term] || "" : "",
+      addons: st.addons.map((id) => data.addons?.[id] || id).join(", "),
       timing: timing ? checkedLabel(timing) : "",
-      domain: domainAnswer(),
+      domain: domainChoice
+        ? domainChoice.value === "ja" && domainName
+          ? domainName
+          : checkedLabel(domainChoice)
+        : "",
       note: form.querySelector("#quoteNote")?.value.trim() || "",
-      extra,
     };
   }
 
-  function composeMessage(a) {
-    const s = summaryText;
-    const lines = [
-      [s.choice, a.choiceName],
-      [s.price, [a.price, a.priceExtra].filter(Boolean).join(" ") || (a.choice ? s.priceAdvice : "")],
-      [s.pages, a.pages],
-      [s.features, a.features.join(", ")],
+  function composeMessage(a, lines) {
+    const rows = [
+      [s.model, a.model],
+      [s.plan, a.plan],
+      [s.term, a.term],
+      [s.addons, a.addons],
       [s.timing, a.timing],
       [s.domain, a.domain],
     ]
       .filter(([, value]) => value)
       .map(([label, value]) => `${label}: ${value}`);
-    if (a.note) lines.push("", `${s.note}:`, a.note);
-    return [data.messageTitle, ...lines].join("\n");
+    if (lines.length) {
+      rows.push("", `${s.estimate} (${s.vat})`, ...lines.map(([label, value]) => `${label}: ${value}`));
+    }
+    if (a.note) rows.push("", `${s.note}:`, a.note);
+    return [data.messageTitle, ...rows].join("\n");
   }
 
-  function setSummary(key, value) {
+  function setSummary(key, value, { hideWhenEmpty = false } = {}) {
     const el = summary?.querySelector(`[data-summary="${key}"]`);
     if (!el) return;
-    el.textContent = value || summaryText.empty || "";
+    el.textContent = value || s.empty || "";
     el.classList.toggle("is-empty", !value);
+    el.parentElement.hidden = hideWhenEmpty && !value;
+  }
+
+  /** Toon alleen de pakketten, looptijd en uitbreidingen die bij het model horen. */
+  function updateOptions(st) {
+    const hasPlans = Boolean(st.modelInfo?.hasPlans);
+    if (planGroup) planGroup.hidden = !hasPlans;
+    if (noPlans) noPlans.hidden = hasPlans || !st.model;
+    if (termGroup) termGroup.hidden = !st.modelInfo?.hasTerm;
+
+    if (hasPlans) {
+      Object.entries(data.plans[st.model]).forEach(([id, plan]) => {
+        const price = form.querySelector(`[data-plan-price="${id}"]`);
+        const unit = price?.parentElement.querySelector("[data-plan-unit]");
+        const text = form.querySelector(`[data-plan-summary="${id}"]`);
+        const amount = st.model === "abonnement" ? plan.amounts[st.term || "12"] : plan.amount;
+        if (price) price.textContent = euro(amount);
+        if (unit) unit.textContent = st.model === "abonnement" ? labels.billing.monthly : labels.billing.oneTime;
+        if (text) text.textContent = plan.summary;
+      });
+    }
+
+    addonLabels.forEach((label) => {
+      const id = label.dataset.addon;
+      const input = label.querySelector("input");
+      const note = label.querySelector("[data-addon-note]");
+      const addon = st.addonStates[id] || {};
+      const included = Boolean(addon.included);
+      input.disabled = included;
+      if (included) input.checked = false;
+      label.classList.toggle("is-included", included);
+      if (!note) return;
+      if (included) note.textContent = labels.included;
+      else if (addon.price !== null && addon.price !== undefined) {
+        note.textContent = `${labels.from} ${euro(addon.price)} ${labels.billing[addon.billing] || ""}`.trim();
+      } else note.textContent = addon.billing === "onRequest" ? labels.billing.onRequest : "";
+    });
   }
 
   function sync() {
-    const a = answers();
-    projectType.value = a.choice;
-    message.value = a.choice ? composeMessage(a) : "";
+    updateOptions(state());
+    const st = state();
+    const a = answers(st);
+    const lines = estimateFor(st);
+    const hasModel = Boolean(st.model);
 
-    setSummary("choice", a.choiceName);
-    setSummary("price", a.price || (a.choice ? summaryText.priceAdvice : ""));
-    const priceEl = summary?.querySelector('[data-summary="price"]');
-    if (priceEl && a.priceExtra) {
-      const sub = document.createElement("span");
-      sub.className = "quote-summary__sub";
-      sub.textContent = a.priceExtra;
-      priceEl.append(sub);
-    }
-    setSummary("pages", a.pages);
-    setSummary("features", a.features.join(", "));
+    projectType.value = st.model;
+    message.value = hasModel ? composeMessage(a, lines) : "";
+
+    setSummary("model", a.model);
+    setSummary("plan", a.plan, { hideWhenEmpty: hasModel && !st.modelInfo?.hasPlans });
+    setSummary("term", a.term, { hideWhenEmpty: hasModel && !st.modelInfo?.hasTerm });
+    setSummary("addons", a.addons);
     setSummary("timing", a.timing);
 
-    if (domainField) {
-      domainField.hidden = form.querySelector('input[name="quoteDomain"]:checked')?.value !== "ja";
+    if (estimate && estimateLines) {
+      estimate.hidden = !lines.length;
+      estimateLines.replaceChildren(
+        ...lines.map(([label, value]) => {
+          const row = document.createElement("div");
+          const dt = document.createElement("dt");
+          const dd = document.createElement("dd");
+          dt.textContent = label;
+          dd.textContent = value;
+          row.append(dt, dd);
+          return row;
+        })
+      );
     }
 
-    if (extraNote) extraNote.hidden = !a.extra;
-    if (summaryExtra) {
-      summaryExtra.hidden = !a.extra;
-      summaryExtra.textContent = a.extra ? summaryText.extraNote || "" : "";
-    }
+    if (domainField) domainField.hidden = checked("quoteDomain")?.value !== "ja";
   }
 
   function showStep(index, { focus = true } = {}) {
@@ -142,16 +246,27 @@ export function initQuote() {
     }
   }
 
+  function showError(el, text, show) {
+    if (!el) return;
+    el.textContent = show ? text : "";
+    el.hidden = !show;
+  }
+
   function validateStep(index) {
-    if (index !== 0) return true;
-    const ok = Boolean(form.querySelector('input[name="quoteChoice"]:checked'));
-    if (choiceError) {
-      const text = t("form.errors.projectRequired");
-      choiceError.textContent = ok ? "" : text;
-      choiceError.hidden = ok;
+    const st = state();
+    if (index === 0) {
+      const ok = Boolean(st.model);
+      showError(modelError, t("form.errors.projectRequired"), !ok);
+      if (!ok) form.querySelector('input[name="quoteModel"]')?.focus();
+      return ok;
     }
-    if (!ok) form.querySelector('input[name="quoteChoice"]')?.focus();
-    return ok;
+    if (index === 1 && st.modelInfo?.hasPlans) {
+      const ok = Boolean(st.plan);
+      showError(planError, data.planError || "", !ok);
+      if (!ok) form.querySelector('input[name="quotePlan"]')?.focus();
+      return ok;
+    }
+    return true;
   }
 
   function next() {
@@ -165,10 +280,8 @@ export function initQuote() {
   });
 
   form.addEventListener("change", (event) => {
-    if (event.target.name === "quoteChoice" && choiceError) {
-      choiceError.hidden = true;
-      choiceError.textContent = "";
-    }
+    if (event.target.name === "quoteModel") showError(modelError, "", false);
+    if (event.target.name === "quotePlan") showError(planError, "", false);
     sync();
   });
   form.addEventListener("input", sync);
@@ -190,11 +303,20 @@ export function initQuote() {
   // Na succesvol verzenden zet form.js het formulier terug; samenvatting mee.
   form.addEventListener("reset", () => window.setTimeout(sync, 0));
 
-  // Voorkeuze vanaf de prijzen: /offerte?type=op-maat
-  const type = new URLSearchParams(window.location.search).get("type");
-  const preset = [...form.querySelectorAll('input[name="quoteChoice"]')].find((input) => input.value === type);
-  if (preset) preset.checked = true;
+  /*
+   * Voorkeuze vanaf een pakketkaart:
+   * /offerte?model=abonnement&pakket=business&looptijd=monthly
+   */
+  const params = new URLSearchParams(window.location.search);
+  const pick = (name, value) => {
+    const input = [...form.querySelectorAll(`input[name="${name}"]`)].find((el) => el.value === value);
+    if (input) input.checked = true;
+    return Boolean(input);
+  };
+  const modelPicked = pick("quoteModel", params.get("model") || params.get("type") || "");
+  const planPicked = modelPicked && pick("quotePlan", params.get("pakket") || "");
+  if (modelPicked) pick("quoteTerm", params.get("looptijd") || "");
 
   sync();
-  showStep(0, { focus: false });
+  showStep(planPicked ? 1 : 0, { focus: false });
 }

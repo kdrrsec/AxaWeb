@@ -4,18 +4,18 @@
   "organization": {
     "name": "AxaWeb",
     "legalName": "AxaWeb",
-    "description": "AxaWeb ontwerpt en bouwt websites voor ondernemers: een website abonnement of een website op maat.",
+    "description": "AxaWeb ontwerpt en bouwt websites voor ondernemers: een website abonnement of een website kopen.",
     "email": "info@axaweb.nl",
     "areaServed": "Nederland"
   },
   "pages": {
     "home": {
       "title": "Website laten maken voor jouw bedrijf | AxaWeb",
-      "description": "Website laten maken door AxaWeb. Website abonnement vanaf {subscriptionMonthly} per maand of een website op maat vanaf {customOneTime}. Persoonlijk en duidelijk geprijsd."
+      "description": "Website laten maken door AxaWeb. Website abonnement vanaf {subscriptionMonthly} per maand of een website kopen vanaf {oneTimeFrom} eenmalig. Prijzen excl. btw."
     },
     "pakketten": {
-      "title": "Prijzen | Website abonnement of website op maat | AxaWeb",
-      "description": "Bekijk de prijzen van AxaWeb: een website abonnement vanaf {subscriptionMonthly} per maand of een website op maat vanaf {customOneTime}. Alle prijzen zijn exclusief btw."
+      "title": "Prijzen | Website abonnement of website kopen | AxaWeb",
+      "description": "Website abonnement vanaf {subscriptionMonthly} per maand bij 12 maanden vast, of maandelijks opzegbaar. Website kopen vanaf {oneTimeFrom} eenmalig. Prijzen excl. 21% btw."
     },
     "projecten": {
       "title": "Projecten | Websites voor ondernemers | AxaWeb",
@@ -23,11 +23,11 @@
     },
     "offerte": {
       "title": "Offerte aanvragen | Stel je website samen | AxaWeb",
-      "description": "Vraag in vier korte stappen een offerte aan bij AxaWeb. Website abonnement vanaf {subscriptionMonthly} per maand of een website op maat vanaf {customOneTime}."
+      "description": "Vraag een offerte aan bij AxaWeb: website abonnement vanaf {subscriptionMonthly} per maand, website kopen vanaf {oneTimeFrom}, webshop of maatwerk. Prijzen excl. btw."
     },
     "contact": {
       "title": "Contact | Plan een kennismaking | AxaWeb",
-      "description": "Neem contact op met AxaWeb voor een website abonnement of een website op maat. Stuur een bericht en je krijgt binnen één werkdag antwoord."
+      "description": "Neem contact op met AxaWeb voor een website abonnement of een website kopen. Stuur een bericht en je krijgt binnen één werkdag antwoord."
     }
   },
   "services": {

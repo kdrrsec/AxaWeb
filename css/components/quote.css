@@ -416,3 +416,99 @@
   font-size: 0.875rem;
   font-weight: 400;
 }
+
+/* Aankoopmodel en pakketten */
+@media (min-width: 720px) {
+  .choices:not(.choices--plans) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .choices:not(.choices--plans) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.choice__price {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.choice__price strong {
+  display: inline;
+  font-size: 1.5rem;
+}
+
+/* Uitbreidingen: inbegrepen = niet te kiezen */
+.chip__note {
+  margin-left: 0.5rem;
+  color: var(--subtle);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.chip input:checked + span .chip__note {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.chip.is-included {
+  cursor: default;
+}
+
+.chip.is-included span {
+  border-style: dashed;
+  background: var(--mist);
+  color: var(--muted);
+}
+
+.chip.is-included:hover span {
+  border-color: var(--line-strong);
+}
+
+/* Prijsindicatie */
+.quote-summary__estimate {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--navy-line);
+}
+
+.quote-summary__label {
+  color: var(--on-navy-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.quote-summary__totals {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.quote-summary__totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.quote-summary__totals dt {
+  flex: none;
+  color: var(--on-navy);
+  white-space: nowrap;
+}
+
+.quote-summary__totals dd {
+  margin: 0;
+  color: var(--blue-bright);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.quote-summary__disclaimer {
+  color: var(--on-navy-muted);
+  font-size: 0.8125rem;
+}

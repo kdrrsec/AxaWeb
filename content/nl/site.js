@@ -1,11 +1,12 @@
 /*
- * Paginateksten (NL). Kort en concreet. Bedragen komen uit data/pricing.js.
- * Niet toevoegen zonder akkoord: looptijden, opzegtermijnen, eigendom en
- * inbegrepen diensten.
+ * Paginateksten (NL). Kort en concreet. Bedragen en pakketinhoud komen uit
+ * data/pricing.js (via content/pricing-view.js). Niet toevoegen zonder
+ * akkoord: opzegtermijnen, eigendom en andere contractvoorwaarden.
  */
-import { priceLabels } from "../../data/pricing.js";
+import { priceLabels, pricing, formatEuro } from "../../data/pricing.js";
 
 const price = priceLabels("nl");
+const hostingFrom = formatEuro(Math.min(...pricing.hosting.filter((h) => h.price).map((h) => h.price)), "nl");
 
 export const nav = [
   { key: "werk", href: "/projecten" },
@@ -17,31 +18,26 @@ export const nav = [
 export const offers = {
   label: "Prijzen",
   title: "Twee manieren om te starten.",
-  vatNote: `Alle prijzen zijn exclusief ${price.vatRate} btw.`,
+  vatNote: `Alle prijzen zijn vanafprijzen, exclusief ${price.vatRate} btw.`,
   items: [
     {
       id: "abonnement",
       name: "Website abonnement",
       from: "Vanaf",
       price: price.subscriptionMonthly,
-      unit: "per maand, excl. btw",
-      text: "Een professionele website voor een vast, laag bedrag per maand. De betaalbare manier om goed online te staan.",
-      note: "Een grotere website, extra functies of koppelingen? Daar maken we een prijs op maat voor.",
-      cta: { label: "Start jouw website", href: "/offerte?type=abonnement" },
+      unit: "per maand, bij 12 maanden vast",
+      text: "Een professionele website voor een vast bedrag per maand. Hosting, SSL en onderhoud zitten erbij.",
+      note: "Geen eenmalige ontwikkelkosten voor een standaardwebsite.",
+      cta: { label: "Bekijk de abonnementen", href: "/pakketten#abonnement" },
     },
     {
-      id: "op-maat",
-      name: "Website op maat",
+      id: "eenmalig",
+      name: "Website kopen",
       from: "Vanaf",
-      price: price.customOneTime,
-      unit: "eenmalig, excl. btw",
-      text: "Een website die we helemaal voor jouw bedrijf ontwerpen en bouwen. Je betaalt één keer voor de ontwikkeling.",
-      extra: {
-        label: "Hosting en onderhoud",
-        price: price.hostingMonthly,
-        unit: "per maand, excl. btw",
-      },
-      cta: { label: "Vraag een offerte aan", href: "/offerte?type=op-maat" },
+      price: price.oneTimeFrom,
+      unit: "eenmalig",
+      text: "Je betaalt één keer voor je website. Hosting, e-mail en onderhoud kies je er los bij.",
+      cta: { label: "Bekijk de pakketten", href: "/pakketten#kopen" },
     },
   ],
 };
@@ -87,34 +83,50 @@ export const home = {
   },
   contact: {
     title: "Klaar voor een nieuwe website?",
-    text: "Stel je website samen in vier korte stappen. Je krijgt binnen één werkdag antwoord.",
+    text: "Vraag in een paar korte stappen een offerte aan. Je krijgt binnen één werkdag antwoord.",
     button: { label: "Start jouw website", href: "/offerte" },
   },
 };
 
 export const pricingPage = {
   label: "Prijzen",
-  title: "Duidelijke prijzen.",
-  text: `Kies een website abonnement of laat een website op maat bouwen. Alle bedragen zijn exclusief ${price.vatRate} btw.`,
+  title: "Kies hoe je wilt starten.",
+  text: "Neem je website als abonnement of koop hem in één keer. Daarna kies je het pakket dat past.",
+  switchLabel: "Kies een aankoopmodel",
+  planCta: "Kies {plan}",
+  requestSection: {
+    title: "Webshop of maatwerk",
+    text: "Iets groters nodig? Daar maken we een prijs op maat voor.",
+    cta: { label: "Vraag een offerte aan", href: "/offerte?model=maatwerk" },
+  },
+  extrasSection: {
+    title: "Extra diensten",
+    text: "Los te kiezen bij je website.",
+  },
   facts: {
     title: "Goed om te weten",
     items: [
       {
         question: "Zijn de prijzen inclusief btw?",
-        answer: `Nee. Op alle bedragen komt ${price.vatRate} btw.`,
+        answer: `Nee. Alle prijzen zijn vanafprijzen, exclusief ${price.vatRate} btw.`,
+      },
+      {
+        question: "Wat is het verschil tussen 12 maanden vast en maandelijks opzegbaar?",
+        answer:
+          "Bij 12 maanden vast loopt je abonnement minimaal een jaar en betaal je het laagste maandbedrag. Maandelijks opzegbaar kost meer per maand, maar je zit niet een jaar vast. In beide gevallen is de prijs een bedrag per maand.",
+      },
+      {
+        question: "Zijn er opstartkosten bij een abonnement?",
+        answer: "Nee. Voor een standaardwebsite binnen een abonnement betaal je geen eenmalige ontwikkelkosten.",
+      },
+      {
+        question: "Zit hosting bij een gekochte website?",
+        answer: `Nee. Hosting, zakelijke e-mail en onderhoud bieden we los aan. Hosting kan vanaf ${hostingFrom} per jaar.`,
       },
       {
         question: "Wat als ik meer nodig heb?",
         answer:
-          "Een grotere website, extra functies of uitgebreide koppelingen prijzen we apart. Je krijgt vooraf een duidelijke offerte.",
-      },
-      {
-        question: "Zit hosting in de prijs van een website op maat?",
-        answer: `Nee. Hosting en onderhoud kosten ${price.hostingMonthly} per maand. Dat staat los van de eenmalige ontwikkelprijs.`,
-      },
-      {
-        question: "Hoe snel krijg ik antwoord?",
-        answer: "Binnen één werkdag krijg je een persoonlijke reactie op je aanvraag.",
+          "Extra pagina's, een webshop of koppelingen prijzen we apart. Je krijgt vooraf een duidelijke offerte.",
       },
     ],
   },
@@ -135,72 +147,32 @@ export const contactPage = {
     responseLabel: "Reactietijd",
     responseValue: "Binnen één werkdag",
     pricesText: "Wil je meteen een offerte?",
-    pricesLink: { label: "Stel je website samen", href: "/offerte" },
+    pricesLink: { label: "Vraag een offerte aan", href: "/offerte" },
   },
 };
 
 /**
- * Keuzehulp voor een offerte (/offerte). Prijzen alleen uit de centrale
- * prijsconfiguratie; extra functies krijgen geen eigen bedrag maar een
- * prijs in de offerte.
+ * Offertepagina (/offerte). Pakketten, prijzen en uitbreidingen komen uit
+ * content/pricing-view.js; hier staan alleen de vragen en vaste teksten.
  */
 export const quotePage = {
   label: "Offerte",
-  title: "Stel je website samen.",
-  text: "Vier korte vragen. Daarna krijg je binnen één werkdag een persoonlijke offerte.",
+  title: "Vraag een offerte aan.",
+  text: "Een paar korte vragen. Daarna krijg je binnen één werkdag een persoonlijke offerte.",
   progress: "Stap {current} van {total}",
   next: "Volgende",
   back: "Vorige",
   steps: [
     { key: "keuze", short: "Keuze", title: "Wat zoek je?" },
-    { key: "wensen", short: "Wensen", title: "Wat moet je website kunnen?" },
+    { key: "pakket", short: "Pakket", title: "Wat heb je nodig?" },
     { key: "planning", short: "Planning", title: "Vertel iets over je plannen." },
     { key: "gegevens", short: "Gegevens", title: "Waar sturen we de offerte naartoe?" },
   ],
-  choices: [
-    {
-      value: "abonnement",
-      name: "Website abonnement",
-      price: `Vanaf ${price.subscriptionMonthly}`,
-      unit: "per maand",
-      text: "Een professionele website voor een vast bedrag per maand.",
-    },
-    {
-      value: "op-maat",
-      name: "Website op maat",
-      price: `Vanaf ${price.customOneTime}`,
-      unit: "eenmalig",
-      text: "Helemaal voor jouw bedrijf ontworpen en gebouwd.",
-      extra: `hosting en onderhoud ${price.hostingMonthly} per maand`,
-    },
-    {
-      value: "anders",
-      name: "Help me kiezen",
-      text: "Twijfel je? We denken mee en adviseren wat past.",
-    },
-  ],
-  pages: {
-    label: "Hoeveel pagina's ongeveer?",
-    options: [
-      { value: "1", label: "1 pagina" },
-      { value: "2-5", label: "2 tot 5" },
-      { value: "6-10", label: "6 tot 10" },
-      { value: "10+", label: "Meer dan 10", extra: true },
-      { value: "?", label: "Weet ik nog niet" },
-    ],
-  },
-  features: {
-    label: "Wat heb je nodig?",
-    hint: "Kies wat van toepassing is.",
-    options: [
-      { value: "contactformulier", label: "Contactformulier" },
-      { value: "afspraken", label: "Online afspraken", extra: true },
-      { value: "webshop", label: "Webshop", extra: true },
-      { value: "meertalig", label: "Meerdere talen", extra: true },
-      { value: "blog", label: "Blog of nieuws" },
-      { value: "galerij", label: "Foto's of portfolio" },
-    ],
-  },
+  planLabel: "Pakket",
+  planError: "Kies een pakket.",
+  noPlans: "Hiervoor maken we een prijs op maat. Kies hieronder wat je nodig hebt.",
+  addonsLabel: "Uitbreidingen",
+  addonsHint: "Optioneel",
   domain: {
     label: "Heb je al een domeinnaam?",
     options: [
@@ -219,24 +191,27 @@ export const quotePage = {
     ],
   },
   note: {
-    label: "Nog iets wat we moeten weten?",
-    placeholder: "Bijvoorbeeld wat voor bedrijf je hebt of welke websites je mooi vindt.",
+    label: "Korte projectomschrijving",
+    placeholder: "Bijvoorbeeld wat voor bedrijf je hebt en wat je website moet doen.",
   },
   summary: {
     title: "Jouw aanvraag",
-    choice: "Keuze",
-    price: "Startprijs",
-    pages: "Pagina's",
-    features: "Functies",
+    model: "Keuze",
+    plan: "Pakket",
+    term: "Looptijd",
+    addons: "Uitbreidingen",
     timing: "Start",
     domain: "Domeinnaam",
-    note: "Toelichting",
+    note: "Projectomschrijving",
+    estimate: "Prijsindicatie",
+    perMonth: "Per maand",
+    oneTime: "Eenmalig",
+    perYear: "Per jaar",
+    onRequest: "Op aanvraag",
     empty: "Nog niet gekozen",
-    priceAdvice: "Volgt in de offerte",
-    extraNote:
-      "Een grotere website, online afspraken, een webshop of meerdere talen prijzen we apart. Je ziet de prijs vooraf in de offerte.",
+    disclaimer: "Indicatie op basis van vanafprijzen. De definitieve prijs hangt af van de omvang van je project.",
     vat: `Alle prijzen zijn exclusief ${price.vatRate} btw.`,
   },
-  messageTitle: "Offerte-aanvraag via de keuzehulp",
+  messageTitle: "Offerte-aanvraag via de website",
   submit: "Verstuur aanvraag",
 };

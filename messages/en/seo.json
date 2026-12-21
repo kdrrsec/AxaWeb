@@ -4,18 +4,18 @@
   "organization": {
     "name": "AxaWeb",
     "legalName": "AxaWeb",
-    "description": "AxaWeb designs and builds websites for business owners: a website subscription or a custom website.",
+    "description": "AxaWeb designs and builds websites for business owners: a website subscription or a website you buy outright.",
     "email": "info@axaweb.nl",
     "areaServed": "Netherlands"
   },
   "pages": {
     "home": {
       "title": "A website for your business | AxaWeb",
-      "description": "Get a website built by AxaWeb. A website subscription from {subscriptionMonthly} per month or a custom website from {customOneTime}. Personal service and clear pricing."
+      "description": "Get a website built by AxaWeb. A website subscription from {subscriptionMonthly} per month or buy a website from {oneTimeFrom} one-time. Prices excl. VAT."
     },
     "pakketten": {
-      "title": "Pricing | Website subscription or custom website | AxaWeb",
-      "description": "AxaWeb pricing: a website subscription from {subscriptionMonthly} per month or a custom website from {customOneTime} one-time. All prices exclude VAT. Clear and simple."
+      "title": "Pricing | Website subscription or buy a website | AxaWeb",
+      "description": "Website subscription from {subscriptionMonthly} per month with a 12-month contract, or cancel monthly. Buy a website from {oneTimeFrom} one-time. Prices excl. 21% VAT."
     },
     "projecten": {
       "title": "Projects | Websites for businesses | AxaWeb",
@@ -23,11 +23,11 @@
     },
     "offerte": {
       "title": "Request a quote | Put your website together | AxaWeb",
-      "description": "Request a quote from AxaWeb in four short steps. Website subscription from {subscriptionMonthly} per month or a custom website from {customOneTime}."
+      "description": "Request a quote from AxaWeb: website subscription from {subscriptionMonthly} per month, buy a website from {oneTimeFrom}, online shop or custom build. Prices excl. VAT."
     },
     "contact": {
       "title": "Contact | Schedule an intro call | AxaWeb",
-      "description": "Contact AxaWeb about a website subscription or a custom website. Send us a message and you will hear back from us within one business day."
+      "description": "Contact AxaWeb about a website subscription or a website you buy outright. Send us a message and you will hear back from us within one business day."
     }
   },
   "services": {

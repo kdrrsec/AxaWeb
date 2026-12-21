@@ -54,12 +54,24 @@
         "label": "Website subscription"
       },
       {
-        "value": "op-maat",
-        "label": "Custom website"
+        "value": "eenmalig",
+        "label": "Buy a website"
+      },
+      {
+        "value": "webshop",
+        "label": "Online shop"
+      },
+      {
+        "value": "maatwerk",
+        "label": "Custom build"
       },
       {
         "value": "hosting-onderhoud",
-        "label": "Hosting and maintenance"
+        "label": "Hosting or maintenance"
+      },
+      {
+        "value": "advies",
+        "label": "I'd like some advice"
       },
       {
         "value": "anders",

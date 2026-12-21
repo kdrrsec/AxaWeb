@@ -292,3 +292,320 @@
 .not-found .btn {
   margin-top: 2.5rem;
 }
+
+/* ---------- Prijzen: aankoopmodel, looptijd en pakketten ---------- */
+.model-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.model-switch__option {
+  display: grid;
+  gap: 0.375rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  transition:
+    border-color 180ms var(--ease),
+    background-color 180ms var(--ease);
+}
+
+.model-switch__option:hover {
+  border-color: var(--line-strong);
+}
+
+.model-switch__option[aria-selected="true"] {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+}
+
+.model-switch__option:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.model-switch__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 2.4vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.model-switch__price {
+  color: var(--muted);
+  font-size: clamp(0.875rem, 1.6vw, 1rem);
+}
+
+.model-switch__price strong {
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-size: 1.25em;
+  font-weight: 600;
+}
+
+.model-switch__option[aria-selected="true"] .model-switch__price {
+  color: var(--on-navy-muted);
+}
+
+.model-switch__option[aria-selected="true"] .model-switch__price strong {
+  color: var(--blue-bright);
+}
+
+/* Zonder JavaScript staan beide modellen onder elkaar */
+.pricing:not([data-enhanced]) .model-panel + .model-panel {
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+.model-panel__head {
+  display: grid;
+  gap: 1.5rem;
+  align-items: end;
+}
+
+@media (min-width: 900px) {
+  .model-panel__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.model-panel__title {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+}
+
+.model-panel__text {
+  max-width: 34rem;
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.model-panel__explain {
+  margin-top: 1rem;
+  color: var(--subtle);
+  font-size: 0.875rem;
+}
+
+.term-switch {
+  display: inline-flex;
+  justify-self: start;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mist);
+}
+
+.term-switch__option {
+  position: relative;
+  cursor: pointer;
+}
+
+.term-switch__option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.term-switch__option span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 1.125rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 180ms var(--ease),
+    color 180ms var(--ease);
+}
+
+.term-switch__option input:checked + span {
+  background: var(--navy);
+  color: #fff;
+}
+
+.term-switch__option input:focus-visible + span {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.plans {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+@media (min-width: 900px) {
+  .plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #fff;
+}
+
+.plan--recommended {
+  border: 2px solid var(--navy);
+}
+
+.plan__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.plan__name {
+  font-size: 1.5rem;
+}
+
+.plan__flag {
+  color: var(--blue);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.plan__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+}
+
+.plan__from {
+  width: 100%;
+  color: var(--subtle);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.plan__amount {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan__unit {
+  color: var(--muted);
+}
+
+.plan__term {
+  margin-top: -0.5rem;
+  color: var(--subtle);
+  font-size: 0.875rem;
+}
+
+.plan__features {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+.plan__features li {
+  position: relative;
+  padding-left: 1.375rem;
+}
+
+.plan__features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 0.625rem;
+  height: 1.5px;
+  background: var(--blue);
+}
+
+.plan__cta {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.plans__note {
+  margin-top: 1.25rem;
+  color: var(--subtle);
+  font-size: 0.875rem;
+}
+
+/* ---------- Webshop, maatwerk en extra diensten ---------- */
+.price-lists {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 900px) {
+  .price-lists {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem;
+  }
+}
+
+.price-lists__col {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.price-lists__title {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.price-lists__text {
+  color: var(--muted);
+}
+
+.price-list {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  border-top: 1px solid var(--ink);
+}
+
+.price-list__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.price-list__row dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 479px) {
+  .price-list__row {
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .price-list__row dd {
+    text-align: left;
+  }
+}

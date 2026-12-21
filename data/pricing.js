@@ -1,12 +1,13 @@
 /**
  * Centrale prijsconfiguratie van AxaWeb.
  *
- * Alle bedragen en prijsgerelateerde feiten staan alleen hier. Pagina's,
- * gestructureerde data en het contactformulier lezen uit dit bestand.
- * Bedragen zijn in euro, exclusief btw.
+ * Alle pakketten, bedragen en inbegrepen onderdelen staan alleen hier.
+ * Pagina's, gestructureerde data en de offertepagina lezen uit dit bestand.
+ * Bedragen zijn vanafprijzen in euro, exclusief btw.
  *
- * Bewust NIET opgenomen (nog niet goedgekeurd): looptijden, opzegtermijnen,
- * eigendomsvoorwaarden en vaste inbegrepen diensten.
+ * Looptijden: uitsluitend 12 maanden vast of maandelijks opzegbaar. De
+ * looptijd zegt hoe lang een abonnement minimaal loopt; de prijs blijft een
+ * bedrag per maand.
  */
 
 export const pricing = {
@@ -14,26 +15,117 @@ export const pricing = {
   vatRate: 21,
   pricesExcludeVat: true,
 
-  /** Website abonnement: instapoptie, vast bedrag per maand */
+  /** Website abonnement (WaaS): maandbedrag per looptijd */
   subscription: {
     id: "abonnement",
-    monthlyFrom: 22.5,
+    defaultTerm: "12",
+    terms: ["12", "monthly"],
+    /** Geen eenmalige ontwikkelkosten voor standaardwebsites in een abonnement */
+    setupFee: 0,
+    plans: [
+      {
+        id: "start",
+        prices: { "12": 24.95, monthly: 39.95 },
+        pages: 1,
+        seo: "basic",
+        /** 0 = niet inbegrepen, als uitbreiding te kiezen */
+        mailboxes: 0,
+        booking: false,
+        support: "standard",
+      },
+      {
+        id: "business",
+        recommended: true,
+        prices: { "12": 34.95, monthly: 49.95 },
+        pages: 5,
+        seo: "basic",
+        mailboxes: 3,
+        booking: true,
+        support: "standard",
+      },
+      {
+        id: "premium",
+        prices: { "12": 49.95, monthly: 64.95 },
+        pages: 10,
+        seo: "extended",
+        mailboxes: 8,
+        booking: true,
+        support: "priority",
+      },
+    ],
+    /** Bij elk abonnement inbegrepen */
+    included: ["design", "hosting", "ssl", "maintenance", "responsive", "contactForm"],
   },
 
-  /** Website op maat: eenmalige ontwikkeling */
-  custom: {
-    id: "op-maat",
-    /** Voorlopige vanafprijs; hier centraal aan te passen */
-    oneTimeFrom: 499,
-    provisional: true,
+  /** Website kopen: eenmalige ontwikkeling */
+  oneTime: {
+    id: "eenmalig",
+    plans: [
+      { id: "start", price: 295, features: ["onepage", "responsive", "contactForm", "basicSeo"] },
+      {
+        id: "business",
+        recommended: true,
+        price: 495,
+        features: ["upToFivePages", "design", "responsive", "basicSeo", "contactForm"],
+      },
+      {
+        id: "premium",
+        price: 795,
+        features: ["upToTenPages", "extendedDesign", "extendedSeo", "extraFeatures"],
+      },
+    ],
   },
 
-  /** Hosting en onderhoud bij een website op maat, los van de ontwikkelprijs */
-  hostingMaintenance: {
-    id: "hosting-onderhoud",
-    monthly: 70,
-  },
+  /** Prijs op aanvraag */
+  onRequest: ["webshop", "maatwerk", "integraties"],
+
+  /**
+   * Losse diensten en uitbreidingen.
+   * billing: "oneTime" | "monthly" | "yearly" | "onRequest".
+   * appliesTo beperkt een prijs tot een model en pakket (bijv. alleen Start-abonnement).
+   */
+  extras: [
+    { id: "email", price: 7.5, billing: "oneTime", appliesTo: { model: "abonnement", plans: ["start"] } },
+    { id: "booking", price: 7.5, billing: "monthly", appliesTo: { model: "abonnement", plans: ["start"] } },
+    { id: "maintenance", price: 70, billing: "monthly" },
+    { id: "extraPage", price: 75, billing: "oneTime" },
+    { id: "whatsapp", billing: "onRequest" },
+  ],
+
+  /** Zelfstandige hosting, ongewijzigd: jaarbedragen */
+  hosting: [
+    { id: "essential", price: 89, billing: "yearly" },
+    { id: "business", price: 179, billing: "yearly" },
+    { id: "managed", billing: "onRequest" },
+  ],
 };
+
+export function getSubscriptionPlan(id) {
+  return pricing.subscription.plans.find((plan) => plan.id === id);
+}
+
+export function getOneTimePlan(id) {
+  return pricing.oneTime.plans.find((plan) => plan.id === id);
+}
+
+export function getExtra(id) {
+  return pricing.extras.find((extra) => extra.id === id);
+}
+
+/** Laagste maandprijs bij 12 maanden vast */
+export function subscriptionFrom() {
+  return Math.min(...pricing.subscription.plans.map((plan) => plan.prices["12"]));
+}
+
+/** Laagste eenmalige prijs */
+export function oneTimeFrom() {
+  return Math.min(...pricing.oneTime.plans.map((plan) => plan.price));
+}
+
+/** Optellen in centen, zodat €24,95 + €7,50 precies €32,45 blijft. */
+export function addAmounts(...amounts) {
+  return amounts.reduce((sum, amount) => sum + Math.round(Number(amount || 0) * 100), 0) / 100;
+}
 
 const numberLocales = {
   nl: "nl-NL",
@@ -41,7 +133,7 @@ const numberLocales = {
 };
 
 /**
- * Notatie zonder overbodige decimalen: €499, €22,50 (nl) of €22.50 (en).
+ * Notatie zonder overbodige decimalen: €295, €24,95 (nl) of €24.95 (en).
  */
 export function formatEuro(amount, locale = "nl") {
   if (amount === null || amount === undefined || Number.isNaN(Number(amount))) return "";
@@ -54,12 +146,11 @@ export function formatEuro(amount, locale = "nl") {
   return `€${formatted}`;
 }
 
-/** Bedragen als tekst, per locale, voor templates en gestructureerde data. */
+/** Vaste bedragen als tekst, per locale, voor templates en SEO-teksten. */
 export function priceLabels(locale = "nl") {
   return {
-    subscriptionMonthly: formatEuro(pricing.subscription.monthlyFrom, locale),
-    customOneTime: formatEuro(pricing.custom.oneTimeFrom, locale),
-    hostingMonthly: formatEuro(pricing.hostingMaintenance.monthly, locale),
+    subscriptionMonthly: formatEuro(subscriptionFrom(), locale),
+    oneTimeFrom: formatEuro(oneTimeFrom(), locale),
     vatRate: `${pricing.vatRate}%`,
   };
 }
