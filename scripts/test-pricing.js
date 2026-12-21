@@ -49,7 +49,7 @@ assert.deepEqual(
     ["email", 7.5, "oneTime"],
     ["booking", 7.5, "monthly"],
     ["maintenance", 70, "monthly"],
-    ["extraPage", 75, "oneTime"],
+    ["extraPage", 25, "oneTime"],
     ["whatsapp", null, "onRequest"],
   ]
 );
