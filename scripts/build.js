@@ -28,8 +28,8 @@ const cssFiles = [
 ];
 
 /** NL-pagina's (naast index en 404) en hun EN-tegenhangers */
-const pageSlugs = ["pakketten", "projecten", "offerte", "contact"];
-const enPageSlugs = ["packages", "projects", "quote", "contact"];
+const pageSlugs = ["pakketten", "projecten", "offerte", "over-ons", "contact"];
+const enPageSlugs = ["packages", "projects", "quote", "about", "contact"];
 const legalSlugs = ["privacy", "cookies", "algemene-voorwaarden", "disclaimer"];
 const enLegalSlugs = ["privacy", "cookies", "terms", "disclaimer"];
 

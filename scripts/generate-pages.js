@@ -837,92 +837,52 @@ ${ctaBand()}`;
 
   /* ---------- Contact ---------- */
 
+  function faqList(items) {
+    return items
+      .map(
+        (item) => `
+          <details class="faq-item reveal" data-accordion>
+            <summary class="faq-item__q"><span>${escapeHtml(item.question)}</span><span class="faq-item__icon" aria-hidden="true"></span></summary>
+            <div class="faq-item__a"><p>${escapeHtml(item.answer)}</p></div>
+          </details>`
+      )
+      .join("");
+  }
+
   function contactPage() {
     const page = content.contactPage;
-    const options = (messages.form.options?.projectTypes || [])
-      .map((item) => `<option value="${escapeHtml(item.value)}">${escapeHtml(item.label)}</option>`)
-      .join("\n                ");
-    const privacyHtml = escapeHtml(tf("labels.privacy")).replace(
-      "{privacyLink}",
-      `<a href="${pathFor("/privacy")}">${escapeHtml(tf("labels.privacyLink"))}</a>`
-    );
-    const req = `<span class="req" aria-hidden="true">${escapeHtml(tf("labels.required"))}</span>`;
-    const opt = `<span class="opt">${escapeHtml(tf("labels.optional"))}</span>`;
+    const options = page.options
+      .map((option) => {
+        const value = option.href
+          ? `<a class="contact-option__value" href="${pathFor(option.href)}">${escapeHtml(option.value)}</a>`
+          : `<p class="contact-option__value">${escapeHtml(option.value)}</p>`;
+        return `
+          <div class="contact-option reveal">
+            <p class="contact-option__label">${escapeHtml(option.label)}</p>
+            ${value}
+            <p class="contact-option__text">${escapeHtml(option.text)}</p>
+          </div>`;
+      })
+      .join("");
 
     const main = `${pageHead({ label: page.label, title: page.title, text: page.text })}
 
-    <section class="section section--tight" aria-label="${escapeHtml(tf("aria.form"))}">
-      <div class="container contact-layout">
-        <aside class="contact-aside" aria-label="${escapeHtml(tf("aria.contactInfo"))}">
-          <dl class="contact-facts">
-            <div><dt>${escapeHtml(page.aside.emailLabel)}</dt><dd><a href="mailto:info@axaweb.nl">info@axaweb.nl</a></dd></div>
-            <div><dt>${escapeHtml(page.aside.responseLabel)}</dt><dd>${escapeHtml(page.aside.responseValue)}</dd></div>
-          </dl>
-          <p class="contact-aside__prices">${escapeHtml(page.aside.pricesText)} ${link(page.aside.pricesLink)}</p>
-        </aside>
-
-        <form class="contact-form" id="contactForm" novalidate data-contact-form data-clarity-mask="True">
-          <input type="hidden" name="formStartedAt" id="formStartedAt" value="" />
-          <input type="hidden" name="sourcePage" id="sourcePage" value="${escapeHtml(localizedPath("/contact", locale))}" />
-          <div class="hp-field" aria-hidden="true">
-            <label for="website">Website</label>
-            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="name">${escapeHtml(tf("labels.name"))} ${req}</label>
-              <input class="field__control" type="text" id="name" name="name" autocomplete="name" required maxlength="120" aria-required="true" aria-describedby="nameError" />
-              <p class="field__error" id="nameError" role="alert" hidden></p>
-            </div>
-            <div class="field">
-              <label for="company">${escapeHtml(tf("labels.company"))} ${opt}</label>
-              <input class="field__control" type="text" id="company" name="company" autocomplete="organization" maxlength="160" />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="email">${escapeHtml(tf("labels.email"))} ${req}</label>
-              <input class="field__control" type="email" id="email" name="email" autocomplete="email" inputmode="email" required maxlength="254" aria-required="true" aria-describedby="emailError" />
-              <p class="field__error" id="emailError" role="alert" hidden></p>
-            </div>
-            <div class="field">
-              <label for="phone">${escapeHtml(tf("labels.phone"))} ${opt}</label>
-              <input class="field__control" type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby="phoneError" />
-              <p class="field__error" id="phoneError" role="alert" hidden></p>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="projectType">${escapeHtml(tf("labels.projectType"))} ${req}</label>
-            <select class="field__control" id="projectType" name="projectType" required aria-required="true" aria-describedby="projectTypeError">
-              <option value="">${escapeHtml(tf("placeholders.select"))}</option>
-                ${options}
-            </select>
-            <p class="field__error" id="projectTypeError" role="alert" hidden></p>
-          </div>
-
-          <div class="field">
-            <label for="message">${escapeHtml(tf("labels.message"))} ${req}</label>
-            <textarea class="field__control" id="message" name="message" rows="5" maxlength="5000" placeholder="${escapeHtml(tf("placeholders.message"))}" required aria-required="true" aria-describedby="messageError"></textarea>
-            <p class="field__error" id="messageError" role="alert" hidden></p>
-          </div>
-
-          <div class="field">
-            <label class="checkbox" for="privacy">
-              <input type="checkbox" id="privacy" name="privacy" required aria-required="true" aria-describedby="privacyError" />
-              <span>${privacyHtml}</span>
-            </label>
-            <p class="field__error" id="privacyError" role="alert" hidden></p>
-          </div>
-
-          ${ctaButton({ type: "submit", label: tf("actions.submit"), className: "send-btn", attrs: `id="submitBtn" data-label-default="${escapeHtml(tf("actions.submit"))}" data-label-loading="${escapeHtml(tf("actions.sending"))}" data-label-sent="${escapeHtml(tf("actions.sent"))}"`, iconHtml: `<svg class="send-btn__plane" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><svg class="send-btn__check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>` })}
-
-          <p class="form-status" id="formStatus" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden></p>
-        </form>
+    <section class="section section--tight" aria-label="${escapeHtml(page.label)}">
+      <div class="container">
+        <div class="contact-options">${options}
+        </div>
       </div>
-    </section>`;
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <h2 id="faq-title" class="section-title">${escapeHtml(page.faq.title)}</h2>
+        <div class="faq">${faqList(page.faq.items)}
+        </div>
+      </div>
+    </section>
+
+${ctaBand()}`;
 
     const seo = seoFor("contact");
     return {
@@ -937,6 +897,75 @@ ${ctaBand()}`;
           ...baseNodes(),
           breadcrumbNode("/contact", [{ label: page.label, href: localizedPath("/contact", locale) }]),
           buildContactPageNode(localizedPath("/contact", locale)),
+          buildFaqPage(page.faq.items),
+        ]),
+      }),
+    };
+  }
+
+  /* ---------- Over ons ---------- */
+
+  function aboutPage() {
+    const page = content.aboutPage;
+    const stats = [
+      [String(projects.length), page.stats.projects],
+      [page.stats.response.value, page.stats.response.label],
+      [view.subscription.from, page.stats.price.label],
+    ]
+      .map(
+        ([value, label]) => `
+          <div class="about-stat reveal"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`
+      )
+      .join("");
+    const values = page.values.items
+      .map(
+        (item, index) => `
+          <li class="step reveal">
+            <span class="step__num">${String(index + 1).padStart(2, "0")}</span>
+            <h3 class="step__title">${escapeHtml(item.title)}</h3>
+            <p class="step__text">${escapeHtml(item.text)}</p>
+          </li>`
+      )
+      .join("");
+
+    const main = `${pageHead({ label: page.label, title: page.title, text: page.text })}
+
+    <section class="section section--tight" aria-labelledby="story-title">
+      <div class="container about-story">
+        <h2 id="story-title" class="section-title">${escapeHtml(page.story.title)}</h2>
+        <div class="about-story__body">${page.story.paragraphs.map((text) => `<p>${escapeHtml(text)}</p>`).join("")}</div>
+      </div>
+      <div class="container">
+        <dl class="about-stats">${stats}
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="values-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="values-title" class="section-title">${escapeHtml(page.values.title)}</h2>
+        </div>
+        <ol class="steps steps--three">${values}
+        </ol>
+        <p class="about-work">${escapeHtml(page.work.text)} ${link(page.work.link)}</p>
+      </div>
+    </section>
+
+${ctaBand()}`;
+
+    const seo = seoFor("overOns");
+    return {
+      file: locale === "en" ? "about.html" : "over-ons.html",
+      html: renderDocument({
+        ...seo,
+        pathname: "/over-ons",
+        navKey: "overOns",
+        pageId: "over-ons",
+        main,
+        jsonLd: buildJsonLdGraph([
+          ...baseNodes(),
+          breadcrumbNode("/over-ons", [{ label: page.label, href: localizedPath("/over-ons", locale) }]),
         ]),
       }),
     };
@@ -967,7 +996,7 @@ ${ctaBand()}`;
     };
   }
 
-  out.push(homePage(), pricingPage(), workPage(), quotePage(), contactPage(), notFoundPage());
+  out.push(homePage(), pricingPage(), workPage(), quotePage(), aboutPage(), contactPage(), notFoundPage());
   projects.forEach((project) => out.push(casePage(project)));
   return out;
 }

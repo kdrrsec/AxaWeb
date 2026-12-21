@@ -25,9 +25,13 @@
       "title": "Offerte aanvragen | Stel je website samen | AxaWeb",
       "description": "Vraag een offerte aan bij AxaWeb: website abonnement vanaf {subscriptionMonthly} per maand, website kopen vanaf {oneTimeFrom}, webshop of maatwerk. Prijzen excl. btw."
     },
+    "overOns": {
+      "title": "Over ons | Wie is AxaWeb | AxaWeb",
+      "description": "AxaWeb ontwerpt en bouwt websites voor ondernemers in Nederland. Persoonlijk, snel en met een duidelijke prijs. Lees kort wie we zijn en hoe we werken."
+    },
     "contact": {
       "title": "Contact | Plan een kennismaking | AxaWeb",
-      "description": "Neem contact op met AxaWeb voor een website abonnement of een website kopen. Stuur een bericht en je krijgt binnen één werkdag antwoord."
+      "description": "Neem contact op met AxaWeb via e-mail of vraag direct een offerte aan. Je krijgt binnen één werkdag antwoord. Met antwoorden op veelgestelde vragen."
     }
   },
   "services": {

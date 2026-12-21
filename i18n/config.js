@@ -63,6 +63,7 @@ export const routePaths = {
   pakketten: { nl: "/pakketten", en: "/packages" },
   projecten: { nl: "/projecten", en: "/projects" },
   offerte: { nl: "/offerte", en: "/quote" },
+  overOns: { nl: "/over-ons", en: "/about" },
   contact: { nl: "/contact", en: "/contact" },
   privacy: { nl: "/privacy", en: "/privacy" },
   cookies: { nl: "/cookies", en: "/cookies" },

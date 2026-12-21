@@ -91,6 +91,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://axaweb.nl/offerte" />
   </url>
   <url>
+    <loc>https://axaweb.nl/over-ons</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://axaweb.nl/over-ons" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://axaweb.nl/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axaweb.nl/over-ons" />
+  </url>
+  <url>
     <loc>https://axaweb.nl/contact</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -224,6 +233,15 @@
     <xhtml:link rel="alternate" hreflang="nl-NL" href="https://axaweb.nl/offerte" />
     <xhtml:link rel="alternate" hreflang="en" href="https://axaweb.nl/en/quote" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://axaweb.nl/offerte" />
+  </url>
+  <url>
+    <loc>https://axaweb.nl/en/about</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://axaweb.nl/over-ons" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://axaweb.nl/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axaweb.nl/over-ons" />
   </url>
   <url>
     <loc>https://axaweb.nl/en/contact</loc>

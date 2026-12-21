@@ -25,9 +25,13 @@
       "title": "Request a quote | Put your website together | AxaWeb",
       "description": "Request a quote from AxaWeb: website subscription from {subscriptionMonthly} per month, buy a website from {oneTimeFrom}, online shop or custom build. Prices excl. VAT."
     },
+    "overOns": {
+      "title": "About us | Who is AxaWeb | AxaWeb",
+      "description": "AxaWeb designs and builds websites for business owners in the Netherlands. Personal, fast and clearly priced. Read briefly who we are and how we work."
+    },
     "contact": {
       "title": "Contact | Schedule an intro call | AxaWeb",
-      "description": "Contact AxaWeb about a website subscription or a website you buy outright. Send us a message and you will hear back from us within one business day."
+      "description": "Contact AxaWeb by email or request a quote straight away. You will hear back within one business day. Including answers to frequently asked questions."
     }
   },
   "services": {

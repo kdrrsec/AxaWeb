@@ -3,15 +3,17 @@
  * data/pricing.js (via content/pricing-view.js). Do not add without
  * approval: notice periods, ownership and other contract terms.
  */
-import { priceLabels, pricing, formatEuro } from "../../data/pricing.js";
+import { priceLabels, pricing, formatEuro, getExtra } from "../../data/pricing.js";
 
 const price = priceLabels("en");
+const extraPage = formatEuro(getExtra("extraPage").price, "en");
 const hostingFrom = formatEuro(Math.min(...pricing.hosting.filter((h) => h.price).map((h) => h.price)), "en");
 
 export const nav = [
   { key: "werk", href: "/projecten" },
   { key: "prijzen", href: "/pakketten" },
   { key: "werkwijze", href: "/#werkwijze" },
+  { key: "overOns", href: "/over-ons" },
   { key: "contact", href: "/contact" },
 ];
 
@@ -140,14 +142,94 @@ export const workPage = {
 
 export const contactPage = {
   label: "Contact",
-  title: "Let's get acquainted.",
-  text: "Tell us briefly what you're looking for. You'll get a personal reply within one business day.",
-  aside: {
-    emailLabel: "Email",
-    responseLabel: "Response time",
-    responseValue: "Within one business day",
-    pricesText: "Want a quote right away?",
-    pricesLink: { label: "Request a quote", href: "/offerte" },
+  title: "Get in touch.",
+  text: "A question or an idea? Email us or request a quote straight away. You'll hear back within one business day.",
+  options: [
+    {
+      key: "email",
+      label: "Email",
+      value: "info@axaweb.nl",
+      href: "mailto:info@axaweb.nl",
+      text: "For questions, ideas or an introduction.",
+    },
+    {
+      key: "offerte",
+      label: "Quote",
+      value: "Request a quote",
+      href: "/offerte",
+      text: "Pick your plan and receive a personal quote.",
+    },
+    {
+      key: "reactie",
+      label: "Response time",
+      value: "Within one business day",
+      text: "We reply personally to every message.",
+    },
+  ],
+  faq: {
+    title: "Frequently asked questions",
+    items: [
+      {
+        question: "What does a website cost?",
+        answer: `A website subscription starts from ${price.subscriptionMonthly} per month, buying a website from ${price.oneTimeFrom} one-time. All prices are starting prices, excluding ${price.vatRate} VAT.`,
+      },
+      {
+        question: "What is the difference between a subscription and buying a website?",
+        answer:
+          "With a subscription you pay a fixed amount per month and hosting, SSL and technical maintenance are included. When you buy a website you pay once and add hosting, email and maintenance separately.",
+      },
+      {
+        question: "What do I need to provide?",
+        answer: "Your texts, photos and logo. We turn them into a website, and then you tell us what should change.",
+      },
+      {
+        question: "Can I add pages or features later?",
+        answer: `Yes. An extra page starts from ${extraPage}. Larger additions, such as an online shop or integrations, are priced separately in a quote.`,
+      },
+      {
+        question: "How quickly will I hear back?",
+        answer: "You'll get a personal reply to your message or request within one business day.",
+      },
+    ],
+  },
+};
+
+export const aboutPage = {
+  label: "About",
+  title: "We are AxaWeb.",
+  text: "We design and build websites for business owners. Personal, fast and clearly priced.",
+  story: {
+    title: "Who we are",
+    paragraphs: [
+      "AxaWeb is a web studio from the Netherlands. We build websites for business owners who want to look good online, without hassle and with a price that is clear up front.",
+      "From hair salons to driving schools: the websites we build are live, for real businesses and their customers.",
+    ],
+  },
+  stats: {
+    projects: "websites live",
+    response: { value: "1 business day", label: "until you hear back" },
+    price: { label: "per month for a website subscription" },
+  },
+  values: {
+    title: "What we stand for",
+    items: [
+      {
+        title: "Personal",
+        text: "We think along about what your business needs and keep you informed, from the first conversation to launch.",
+      },
+      {
+        title: "Fast",
+        text: "A reply within one business day, and a website that loads quickly on every device.",
+      },
+      {
+        title: "Clear",
+        text: "Starting prices on the site and a clear quote up front, so you know where you stand.",
+      },
+    ],
+  },
+  work: {
+    text: "Curious what we make?",
+    link: { label: "See our projects", href: "/projecten" },
   },
 };
 

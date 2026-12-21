@@ -285,6 +285,7 @@ const sitemapSeed = [
   { path: "/projecten/kapsalon-zafer", changefreq: "monthly", priority: "0.65" },
   { path: "/projecten/viralon", changefreq: "monthly", priority: "0.65" },
   { path: "/offerte", changefreq: "monthly", priority: "0.85" },
+  { path: "/over-ons", changefreq: "yearly", priority: "0.6" },
   { path: "/contact", changefreq: "monthly", priority: "0.8" },
   { path: "/privacy", changefreq: "yearly", priority: "0.3" },
   { path: "/cookies", changefreq: "yearly", priority: "0.3" },

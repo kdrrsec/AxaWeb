@@ -3,15 +3,17 @@
  * data/pricing.js (via content/pricing-view.js). Niet toevoegen zonder
  * akkoord: opzegtermijnen, eigendom en andere contractvoorwaarden.
  */
-import { priceLabels, pricing, formatEuro } from "../../data/pricing.js";
+import { priceLabels, pricing, formatEuro, getExtra } from "../../data/pricing.js";
 
 const price = priceLabels("nl");
+const extraPage = formatEuro(getExtra("extraPage").price, "nl");
 const hostingFrom = formatEuro(Math.min(...pricing.hosting.filter((h) => h.price).map((h) => h.price)), "nl");
 
 export const nav = [
   { key: "werk", href: "/projecten" },
   { key: "prijzen", href: "/pakketten" },
   { key: "werkwijze", href: "/#werkwijze" },
+  { key: "overOns", href: "/over-ons" },
   { key: "contact", href: "/contact" },
 ];
 
@@ -140,14 +142,94 @@ export const workPage = {
 
 export const contactPage = {
   label: "Contact",
-  title: "Laten we kennismaken.",
-  text: "Vertel kort wat je zoekt. Je krijgt binnen één werkdag een persoonlijke reactie.",
-  aside: {
-    emailLabel: "E-mail",
-    responseLabel: "Reactietijd",
-    responseValue: "Binnen één werkdag",
-    pricesText: "Wil je meteen een offerte?",
-    pricesLink: { label: "Vraag een offerte aan", href: "/offerte" },
+  title: "Neem contact op.",
+  text: "Een vraag of een idee? Mail ons of vraag direct een offerte aan. Je krijgt binnen één werkdag antwoord.",
+  options: [
+    {
+      key: "email",
+      label: "E-mail",
+      value: "info@axaweb.nl",
+      href: "mailto:info@axaweb.nl",
+      text: "Voor vragen, ideeën of een kennismaking.",
+    },
+    {
+      key: "offerte",
+      label: "Offerte",
+      value: "Vraag een offerte aan",
+      href: "/offerte",
+      text: "Kies je pakket en ontvang een persoonlijke offerte.",
+    },
+    {
+      key: "reactie",
+      label: "Reactietijd",
+      value: "Binnen één werkdag",
+      text: "We reageren persoonlijk op elk bericht.",
+    },
+  ],
+  faq: {
+    title: "Veelgestelde vragen",
+    items: [
+      {
+        question: "Wat kost een website?",
+        answer: `Een website abonnement kan vanaf ${price.subscriptionMonthly} per maand, een website kopen vanaf ${price.oneTimeFrom} eenmalig. Alle prijzen zijn vanafprijzen, exclusief ${price.vatRate} btw.`,
+      },
+      {
+        question: "Wat is het verschil tussen een abonnement en een website kopen?",
+        answer:
+          "Bij een abonnement betaal je een vast bedrag per maand en zitten hosting, SSL en technisch onderhoud erbij. Koop je een website, dan betaal je één keer en kies je hosting, e-mail en onderhoud er los bij.",
+      },
+      {
+        question: "Wat moet ik zelf aanleveren?",
+        answer: "Je teksten, foto's en logo. Wij maken er een website van en daarna geef je aan wat er anders moet.",
+      },
+      {
+        question: "Kan ik later pagina's of functies toevoegen?",
+        answer: `Ja. Een extra pagina kan vanaf ${extraPage}. Grotere uitbreidingen, zoals een webshop of koppelingen, prijzen we apart in een offerte.`,
+      },
+      {
+        question: "Hoe snel krijg ik antwoord?",
+        answer: "Binnen één werkdag krijg je een persoonlijke reactie op je bericht of aanvraag.",
+      },
+    ],
+  },
+};
+
+export const aboutPage = {
+  label: "Over ons",
+  title: "Wij zijn AxaWeb.",
+  text: "We ontwerpen en bouwen websites voor ondernemers. Persoonlijk, snel en met een duidelijke prijs.",
+  story: {
+    title: "Wie we zijn",
+    paragraphs: [
+      "AxaWeb is een webbureau uit Nederland. We maken websites voor ondernemers die er online goed uit willen zien, zonder gedoe en met een prijs die vooraf duidelijk is.",
+      "Van kapsalon tot rijschool: de websites die we bouwen staan live, voor echte ondernemers en hun klanten.",
+    ],
+  },
+  stats: {
+    projects: "websites live",
+    response: { value: "1 werkdag", label: "tot je antwoord hebt" },
+    price: { label: "per maand voor een website abonnement" },
+  },
+  values: {
+    title: "Waar we voor staan",
+    items: [
+      {
+        title: "Persoonlijk",
+        text: "We denken mee over wat jouw bedrijf nodig heeft en houden je op de hoogte, van kennismaking tot livegang.",
+      },
+      {
+        title: "Snel",
+        text: "Binnen één werkdag antwoord op je vraag, en een website die snel laadt op elk apparaat.",
+      },
+      {
+        title: "Duidelijk",
+        text: "Vanafprijzen op de site en vooraf een heldere offerte. Zo weet je waar je aan toe bent.",
+      },
+    ],
+  },
+  work: {
+    text: "Benieuwd wat we maken?",
+    link: { label: "Bekijk onze projecten", href: "/projecten" },
   },
 };
 
