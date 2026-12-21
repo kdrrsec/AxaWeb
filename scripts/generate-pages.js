@@ -198,15 +198,41 @@ export function renderSite(locale) {
     const showDesktop = bySlug.get(heroShowcase.desktop);
     const showMobile = bySlug.get(heroShowcase.mobile);
 
-    const steps = process.steps
+    const { services } = content.home;
+    const serviceCards = services.items
       .map(
-        (step, index) => `
-          <li class="step reveal">
-            <span class="step__num">${String(index + 1).padStart(2, "0")}</span>
-            <h3 class="step__title">${escapeHtml(step.title)}</h3>
-            <p class="step__text">${escapeHtml(step.text)}</p>
-          </li>`
+        (item) => `
+          <article class="service reveal">
+            <span class="service__icon">${lucide(item.icon)}</span>
+            <h3 class="service__title">${escapeHtml(item.title)}</h3>
+            <p class="service__text">${escapeHtml(item.text)}</p>
+          </article>`
       )
+      .join("");
+
+    /*
+     * Werkwijze als cirkel: vijf stappen op een ring (desktop), als tijdlijn
+     * op kleinere schermen. Posities als percentages van het vlak.
+     */
+    const total = process.steps.length;
+    const ring = { cx: 50, cy: 50, rx: 23, ry: 34.5 };
+    const cycleSteps = process.steps
+      .map((step, index) => {
+        const angle = -90 + (360 / total) * index;
+        const rad = (angle * Math.PI) / 180;
+        const x = +(ring.cx + ring.rx * Math.cos(rad)).toFixed(2);
+        const y = +(ring.cy + ring.ry * Math.sin(rad)).toFixed(2);
+        const side = x >= 50 ? "right" : "left";
+        return `
+          <li class="cycle__step cycle__step--${side} reveal" style="--x:${x}%;--y:${y}%">
+            <span class="cycle__node">${lucide(step.icon)}</span>
+            <div class="cycle__card">
+              <span class="cycle__num">${String(index + 1).padStart(2, "0")}</span>
+              <h3 class="cycle__title">${escapeHtml(step.title)}</h3>
+              <p class="cycle__text">${escapeHtml(step.text)}</p>
+            </div>
+          </li>`;
+      })
       .join("");
 
     const main = `    <section class="hero" aria-labelledby="hero-title">
@@ -251,16 +277,39 @@ export function renderSite(locale) {
       </div>
     </section>
 
-${offersBlock()}
+    <section class="section" id="diensten" aria-labelledby="diensten-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          ${sectionLabel(services.label, "02")}
+          <h2 id="diensten-title" class="section-title">${escapeHtml(services.title)}</h2>
+          <div class="section-head__aside">${link(services.link)}</div>
+        </div>
+        <div class="services">${serviceCards}
+        </div>
+      </div>
+    </section>
+
+${offersBlock({ index: "03" })}
 
     <section class="section" id="werkwijze" aria-labelledby="werkwijze-title">
       <div class="container">
         <div class="section-head section-head--split">
-          ${sectionLabel(process.label, "03")}
+          ${sectionLabel(process.label, "04")}
           <h2 id="werkwijze-title" class="section-title">${escapeHtml(process.title)}</h2>
+          <div class="section-head__aside"><p class="section-text">${escapeHtml(process.text)}</p></div>
         </div>
-        <ol class="steps">${steps}
-        </ol>
+        <div class="cycle">
+          <div class="cycle__ring" aria-hidden="true">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><circle class="cycle__track" cx="50" cy="50" r="49" /><circle class="cycle__arc" cx="50" cy="50" r="49" pathLength="100" /></svg>
+          </div>
+          <div class="cycle__center">
+            <p class="cycle__kicker">${escapeHtml(process.center.kicker)}</p>
+            <p class="cycle__big">${escapeHtml(process.center.title)}</p>
+            ${ctaButton({ href: pathFor(process.cta.href), label: process.cta.label, size: "sm" })}
+          </div>
+          <ol class="cycle__steps">${cycleSteps}
+          </ol>
+        </div>
         <div class="process-terms reveal">
           <div class="process-terms__intro">
             <h3 class="process-terms__title">${escapeHtml(process.terms.title)}</h3>

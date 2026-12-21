@@ -62,23 +62,72 @@ export const home = {
     text: "Websites we built recently. All live, for real businesses.",
     link: { label: "All projects", href: "/projecten" },
   },
+  services: {
+    label: "Services",
+    title: "How we help you.",
+    link: { label: "See pricing", href: "/pakketten" },
+    items: [
+      {
+        icon: "box",
+        title: "Web design",
+        text: "A design of your own that fits your business and shows visitors right away what you do.",
+      },
+      {
+        icon: "code-xml",
+        title: "Development",
+        text: "Fast, secure websites that work well on phone, tablet and computer.",
+      },
+      {
+        icon: "circle-dot",
+        title: "Branding",
+        text: "A recognisable look, so your website and your brand form one whole.",
+      },
+      {
+        icon: "calendar",
+        title: "Booking systems",
+        text: "Customers book an appointment online themselves. You keep your calendar organised.",
+      },
+      {
+        icon: "layout-dashboard",
+        title: "Dashboards",
+        text: "Clear dashboards for your planning, customers and internal processes.",
+      },
+      {
+        icon: "chart-line",
+        title: "SEO",
+        text: "A solid technical base and clear structure, so customers find you on Google.",
+      },
+    ],
+  },
   process: {
     label: "Process",
-    title: "How it works.",
+    title: "From idea to online.",
+    text: "No vague process, just five clear steps. You always know where we are.",
+    center: { kicker: "From idea to", title: "online." },
+    cta: { label: "Request a quote", href: "/offerte" },
     steps: [
       {
+        icon: "message-square",
         title: "Get acquainted",
         text: "You tell us about your business and what you need. Together we pick the option that fits.",
       },
       {
-        title: "Design and build",
-        text: "You send your texts, photos and logo. We turn them into a website.",
+        icon: "target",
+        title: "Plan",
+        text: "We decide which pages and features your website gets and what goes on each page.",
       },
       {
-        title: "Feedback",
-        text: "You review the website and tell us what should change. We adjust it.",
+        icon: "pencil",
+        title: "Design",
+        text: "We design your website with your texts, photos and logo. You give feedback, we adjust it.",
       },
       {
+        icon: "code-xml",
+        title: "Build",
+        text: "We build your website fast and secure, and make sure it works well on every device.",
+      },
+      {
+        icon: "sparkle",
         title: "Live",
         text: "Your website goes online. Questions afterwards? You know where to find us.",
       },

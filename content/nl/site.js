@@ -62,23 +62,72 @@ export const home = {
     text: "Websites die we de afgelopen tijd hebben gebouwd. Allemaal live, voor echte ondernemers.",
     link: { label: "Alle projecten", href: "/projecten" },
   },
+  services: {
+    label: "Diensten",
+    title: "Waarmee we je helpen.",
+    link: { label: "Bekijk de prijzen", href: "/pakketten" },
+    items: [
+      {
+        icon: "box",
+        title: "Webdesign",
+        text: "Een eigen ontwerp dat past bij je bedrijf en bezoekers meteen laat zien wat je doet.",
+      },
+      {
+        icon: "code-xml",
+        title: "Development",
+        text: "Snelle, veilige websites die goed werken op telefoon, tablet en computer.",
+      },
+      {
+        icon: "circle-dot",
+        title: "Branding",
+        text: "Een herkenbare uitstraling, zodat je website en je huisstijl één geheel vormen.",
+      },
+      {
+        icon: "calendar",
+        title: "Boekingssystemen",
+        text: "Klanten plannen zelf online een afspraak. Jij houdt je agenda overzichtelijk.",
+      },
+      {
+        icon: "layout-dashboard",
+        title: "Dashboards",
+        text: "Overzichtelijke dashboards voor je planning, klanten en eigen processen.",
+      },
+      {
+        icon: "chart-line",
+        title: "SEO",
+        text: "Een goede technische basis en heldere structuur, zodat klanten je vinden in Google.",
+      },
+    ],
+  },
   process: {
     label: "Werkwijze",
-    title: "Zo werkt het.",
+    title: "Van idee naar online.",
+    text: "Geen vaag traject, maar vijf duidelijke stappen. Je weet steeds waar we staan.",
+    center: { kicker: "Van idee naar", title: "online." },
+    cta: { label: "Vraag een offerte aan", href: "/offerte" },
     steps: [
       {
+        icon: "message-square",
         title: "Kennismaken",
         text: "Je vertelt over je bedrijf en wat je nodig hebt. Samen kiezen we de optie die past.",
       },
       {
-        title: "Ontwerpen en bouwen",
-        text: "Je stuurt je teksten, foto's en logo. Wij maken er een website van.",
+        icon: "target",
+        title: "Plan",
+        text: "We bepalen welke pagina's en functies je website krijgt en wat er op elke pagina komt.",
       },
       {
-        title: "Feedback",
-        text: "Je bekijkt de website en geeft aan wat er anders moet. Wij passen het aan.",
+        icon: "pencil",
+        title: "Ontwerp",
+        text: "We ontwerpen je website met jouw teksten, foto's en logo. Jij geeft feedback, wij passen het aan.",
       },
       {
+        icon: "code-xml",
+        title: "Bouwen",
+        text: "We bouwen je website snel en veilig, en zorgen dat hij goed werkt op elk apparaat.",
+      },
+      {
+        icon: "sparkle",
         title: "Online",
         text: "Je website gaat live. Heb je daarna een vraag, dan weet je ons te vinden.",
       },
