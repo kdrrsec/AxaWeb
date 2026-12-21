@@ -332,6 +332,72 @@
   --b-fg: #fff;
 }
 
+/* Schuine secundaire knop: zelfde vorm als de primaire, omlijnd */
+.btn--secondary.btn--slant {
+  --s-line: var(--navy);
+  --s-fg: var(--navy);
+  --s-bg-hover: #fff;
+  --s-shadow: var(--navy);
+
+  padding: 9px 31px;
+  border: 2px solid var(--s-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: 0 0 0 var(--s-shadow);
+  color: var(--s-fg);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  min-height: 0;
+  transform: skewX(-15deg);
+  transition:
+    box-shadow 1s,
+    background-color 0.5s;
+}
+
+.btn--secondary.btn--slant:hover {
+  background: var(--s-bg-hover);
+  box-shadow: 6px 6px 0 var(--s-shadow);
+  transform: skewX(-15deg);
+  transition:
+    box-shadow 0.5s,
+    background-color 0.5s;
+}
+
+.btn--secondary.btn--slant:active {
+  box-shadow: 3px 3px 0 var(--s-shadow);
+  transform: skewX(-15deg) translate(3px, 3px);
+}
+
+.btn--secondary.btn--slant:focus-visible {
+  outline-offset: 6px;
+}
+
+.btn--secondary.btn--slant .btn__label {
+  display: inline-block;
+  transform: skewX(15deg);
+}
+
+.btn--secondary.btn--slant.btn--on-dark {
+  --s-line: #fff;
+  --s-fg: #fff;
+  --s-bg-hover: var(--navy-2);
+  --s-shadow: #9cc5ff;
+}
+
+@media (max-width: 479px) {
+  .btn--secondary.btn--slant {
+    padding-inline: 22px;
+    font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--secondary.btn--slant {
+    transition: none !important;
+  }
+}
+
 /* ---------- Tertiair: tekst ---------- */
 .text-link,
 .btn--text {

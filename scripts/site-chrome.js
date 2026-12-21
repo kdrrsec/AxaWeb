@@ -57,12 +57,13 @@ export function ctaButton({ href, label, tone, size, className = "", type, attrs
     : `<button type="${type || "button"}" class="${classes}"${attrs ? ` ${attrs}` : ""}>${inner}</button>`;
 }
 
-/** Secundaire knop: omlijnd, zonder icoon. */
+/** Secundaire knop: schuin en omlijnd, zonder pijlen. De schaduw komt bij hover. */
 export function secondaryButton({ href, label, tone, className = "", attrs = "" }) {
-  const classes = `btn btn--secondary${toneClass(tone)}${className ? ` ${className}` : ""}`;
+  const classes = `btn btn--secondary btn--slant${toneClass(tone)}${className ? ` ${className}` : ""}`;
+  const inner = `<span class="btn__label">${escapeHtml(label)}</span>`;
   return href
-    ? `<a class="${classes}" href="${href}"${attrs ? ` ${attrs}` : ""}>${escapeHtml(label)}</a>`
-    : `<button type="button" class="${classes}"${attrs ? ` ${attrs}` : ""}>${escapeHtml(label)}</button>`;
+    ? `<a class="${classes}" href="${href}"${attrs ? ` ${attrs}` : ""}>${inner}</a>`
+    : `<button type="button" class="${classes}"${attrs ? ` ${attrs}` : ""}>${inner}</button>`;
 }
 
 /** Tertiaire link: tekst met aantrekkende lijn. Externe links krijgen ArrowUpRight. */

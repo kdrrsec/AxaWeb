@@ -8,7 +8,7 @@ import { getMessages } from "../i18n/dictionary.js";
 import { defaultLocale, englishLocaleLive, hreflangCode, locales } from "../i18n/config.js";
 import { localizedPath } from "../i18n/routing.js";
 import { canonicalUrl, buildOrganizationNode, buildBreadcrumbList, buildJsonLdGraph } from "../i18n/seo.js";
-import { createChrome, escapeHtml } from "./site-chrome.js";
+import { createChrome, escapeHtml, secondaryButton } from "./site-chrome.js";
 import { privacyDoc as nlPrivacy } from "../content/nl/legal/privacy.js";
 import { termsDoc as nlTerms } from "../content/nl/legal/terms.js";
 import { cookiesDoc as nlCookies } from "../content/nl/legal/cookies.js";
@@ -125,7 +125,7 @@ function renderLegalPage(doc, locale) {
 
   const cookieSettingsBlock =
     doc.showCookieSettingsButton === true
-      ? `<p class="legal__actions"><button type="button" class="btn btn--secondary" data-open-cookie-settings>${escapeHtml(t("footer.cookieSettings"))}</button></p>`
+      ? `<p class="legal__actions">${secondaryButton({ label: t("footer.cookieSettings"), attrs: "data-open-cookie-settings" })}</p>`
       : "";
 
   const related = renderRelated(doc.related || [], t, locale);
