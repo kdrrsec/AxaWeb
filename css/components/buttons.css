@@ -1,9 +1,10 @@
 /*
  * AxaWeb-knoppen.
  *
- * Primair   .btn--primary   Effen vlak, rand van 2px en een harde schaduw
- *                           die 4px verschoven ligt. Bij klikken zakt de knop
- *                           in de schaduw. Markup via ctaButton().
+ * Primair   .btn--primary   Schuin vlak met harde schaduw en drie pijlen die
+ *                           bij hover inschuiven en oplichten. Gebaseerd op
+ *                           Uiverse.io "cold-bat-89" (mobinkakei), in
+ *                           AxaWeb-kleuren en -lettertype. Markup via ctaButton().
  * Secundair .btn--secondary Zelfde vorm, zonder vulling. De schaduw komt pas
  *                           bij hover.
  * Tertiair  .text-link      Tekstlink met een lijn die van links aantrekt.
@@ -109,6 +110,203 @@
 /* Effen knop (cookiemelding): zelfde stijl als primair */
 .btn--solid {
   --btn-shadow: 3px;
+}
+
+/* ---------- Primair: schuine knop met pijlen ---------- */
+.btn--primary {
+  --p-bg: var(--blue);
+  --p-bg-hover: var(--blue);
+  --p-fg: #fff;
+  --p-shadow: var(--navy);
+  --p-accent: #9cc5ff;
+  --p-arrow: #fff;
+  --p-offset: 6px;
+  --p-offset-hover: 10px;
+  --p-pad-y: 11px;
+  --p-pad-x: 33px;
+  --p-gap: 30px;
+  --p-push: 45px;
+  --p-arrows-w: 50px;
+  --p-arrows-h: 20px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--p-pad-y) var(--p-pad-x);
+  border: 0;
+  border-radius: 0;
+  background: var(--p-bg);
+  box-shadow: var(--p-offset) var(--p-offset) 0 var(--p-shadow);
+  color: var(--p-fg);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transform: skewX(-15deg);
+  transition:
+    box-shadow 1s,
+    background-color 0.5s;
+}
+
+.btn--primary:hover {
+  background: var(--p-bg-hover);
+  box-shadow: var(--p-offset-hover) var(--p-offset-hover) 0 var(--p-accent);
+  transition:
+    box-shadow 0.5s,
+    background-color 0.5s;
+}
+
+.btn--primary:active {
+  box-shadow: calc(var(--p-offset) / 2) calc(var(--p-offset) / 2) 0 var(--p-shadow);
+  transform: skewX(-15deg) translate(calc(var(--p-offset) / 2), calc(var(--p-offset) / 2));
+}
+
+.btn--primary:focus-visible {
+  outline: 2px solid var(--b-focus);
+  outline-offset: 6px;
+}
+
+.btn--primary .btn__label {
+  display: inline-block;
+  transform: skewX(15deg);
+}
+
+.btn--primary .btn__icon {
+  position: relative;
+  top: 0.08em;
+  display: inline-flex;
+  flex: none;
+  width: 20px;
+  margin-left: var(--p-gap);
+  margin-right: 0;
+  transition: margin-right 0.5s;
+}
+
+.btn--primary:hover .btn__icon:not(.btn__icon--custom) {
+  margin-right: var(--p-push);
+}
+
+.btn__arrows {
+  flex: none;
+  width: var(--p-arrows-w);
+  height: var(--p-arrows-h);
+  overflow: visible;
+}
+
+.btn__arrow {
+  fill: var(--p-arrow);
+}
+
+.btn__arrow--1 {
+  transform: translateX(-60%);
+  transition: transform 0.4s;
+}
+
+.btn__arrow--2 {
+  transform: translateX(-30%);
+  transition: transform 0.5s;
+}
+
+.btn--primary:hover .btn__arrow--1 {
+  transform: translateX(0%);
+  animation: btn-arrow-flash 1s infinite 0.6s;
+}
+
+.btn--primary:hover .btn__arrow--2 {
+  transform: translateX(0%);
+  animation: btn-arrow-flash 1s infinite 0.4s;
+}
+
+.btn--primary:hover .btn__arrow--3 {
+  animation: btn-arrow-flash 1s infinite 0.2s;
+}
+
+@keyframes btn-arrow-flash {
+  0%,
+  100% {
+    fill: var(--p-arrow);
+  }
+
+  50% {
+    fill: var(--p-accent);
+  }
+}
+
+/* Eigen icoon (verzendknop): rechtop en zonder doorschuiven */
+.btn--primary .btn__icon--custom {
+  width: 1.125rem;
+  margin-left: 1rem;
+  transform: skewX(15deg);
+}
+
+.btn--primary.btn--sm {
+  --p-offset: 4px;
+  --p-offset-hover: 7px;
+  --p-pad-y: 8px;
+  --p-pad-x: 20px;
+  --p-gap: 18px;
+  --p-push: 26px;
+  --p-arrows-w: 34px;
+  --p-arrows-h: 14px;
+  font-size: 0.9375rem;
+}
+
+.btn--primary.btn--sm .btn__icon:not(.btn__icon--custom) {
+  width: 14px;
+}
+
+/* Op navy: witte schaduw */
+.btn--primary.btn--on-dark {
+  --p-shadow: #fff;
+}
+
+/* Op het blauwe vlak: witte knop met navy pijlen */
+.btn--primary.btn--on-blue {
+  --p-bg: #fff;
+  --p-bg-hover: #fff;
+  --p-fg: var(--navy);
+  --p-shadow: var(--navy);
+  --p-accent: var(--navy);
+  --p-arrow: var(--navy);
+}
+
+.btn--primary.btn--on-blue .btn__arrow {
+  --p-accent: var(--blue);
+}
+
+.btn--primary:disabled,
+.btn--primary[aria-disabled="true"] {
+  box-shadow: var(--p-offset) var(--p-offset) 0 var(--p-shadow);
+}
+
+.btn--primary:disabled .btn__icon {
+  margin-right: 0 !important;
+}
+
+.btn--primary:disabled .btn__arrow {
+  animation: none !important;
+}
+
+@media (max-width: 479px) {
+  .btn--primary:not(.btn--sm) {
+    --p-pad-x: 24px;
+    --p-gap: 22px;
+    --p-push: 30px;
+    font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--primary,
+  .btn--primary .btn__icon,
+  .btn__arrow {
+    transition: none !important;
+  }
+
+  .btn--primary:hover .btn__arrow {
+    animation: none !important;
+  }
 }
 
 /* ---------- Secundair ---------- */
