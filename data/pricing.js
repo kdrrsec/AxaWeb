@@ -15,7 +15,7 @@ export const pricing = {
   vatRate: 21,
   pricesExcludeVat: true,
 
-  /** Website abonnement (WaaS): maandbedrag per looptijd */
+  /** Websiteabonnement (WaaS): maandbedrag per looptijd */
   subscription: {
     id: "abonnement",
     defaultTerm: "12",

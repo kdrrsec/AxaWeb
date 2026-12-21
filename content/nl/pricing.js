@@ -18,7 +18,7 @@ export default {
   },
   models: {
     abonnement: {
-      name: "Website abonnement",
+      name: "Websiteabonnement",
       text: "Een professionele website voor een vast bedrag per maand. Hosting, SSL en onderhoud zitten erbij.",
     },
     eenmalig: {

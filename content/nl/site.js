@@ -24,7 +24,7 @@ export const offers = {
   items: [
     {
       id: "abonnement",
-      name: "Website abonnement",
+      name: "Websiteabonnement",
       from: "Vanaf",
       price: price.subscriptionMonthly,
       unit: "per maand, bij 12 maanden vast",
@@ -48,7 +48,7 @@ export const home = {
   hero: {
     title: "Websites die werken voor je bedrijf.",
     text: "We ontwerpen en bouwen websites voor ondernemers. Persoonlijk, snel en met een duidelijke prijs.",
-    priceLabel: "Website abonnement",
+    priceLabel: "Websiteabonnement",
     priceFrom: "vanaf",
     price: price.subscriptionMonthly,
     priceUnit: "per maand, excl. btw",
@@ -171,7 +171,7 @@ export const contactPage = {
     items: [
       {
         question: "Wat kost een website?",
-        answer: `Een website abonnement kan vanaf ${price.subscriptionMonthly} per maand, een website kopen vanaf ${price.oneTimeFrom} eenmalig. Alle prijzen zijn vanafprijzen, exclusief ${price.vatRate} btw.`,
+        answer: `Een websiteabonnement kan vanaf ${price.subscriptionMonthly} per maand, een website kopen vanaf ${price.oneTimeFrom} eenmalig. Alle prijzen zijn vanafprijzen, exclusief ${price.vatRate} btw.`,
       },
       {
         question: "Wat is het verschil tussen een abonnement en een website kopen?",
@@ -208,7 +208,7 @@ export const aboutPage = {
   stats: {
     projects: "websites live",
     response: { value: "1 werkdag", label: "tot je antwoord hebt" },
-    price: { label: "per maand voor een website abonnement" },
+    price: { label: "per maand voor een websiteabonnement" },
   },
   values: {
     title: "Waar we voor staan",

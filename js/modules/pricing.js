@@ -1,5 +1,5 @@
 /**
- * Prijzenpagina: wisselen tussen "Website abonnement" en "Website kopen",
+ * Prijzenpagina: wisselen tussen "Websiteabonnement" en "Website kopen",
  * en tussen 12 maanden vast en maandelijks opzegbaar.
  *
  * Zonder JavaScript staan beide aankoopmodellen onder elkaar met de prijzen
