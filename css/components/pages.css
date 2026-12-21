@@ -602,6 +602,8 @@ a.contact-option__value:focus-visible {
 .term-switch {
   display: inline-flex;
   justify-self: start;
+  min-inline-size: 0;
+  max-width: 100%;
   margin: 0;
   padding: 4px;
   border: 0;
@@ -633,6 +635,23 @@ a.contact-option__value:focus-visible {
   transition:
     background-color 180ms var(--ease),
     color 180ms var(--ease);
+}
+
+@media (max-width: 479px) {
+  .term-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .term-switch__option span {
+    justify-content: center;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    text-align: center;
+    white-space: normal;
+  }
 }
 
 .term-switch__option input:checked + span {
