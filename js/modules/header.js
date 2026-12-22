@@ -47,13 +47,30 @@ export function initHeader() {
   };
 
   let isOpen = false;
+  let closeTimer = 0;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const setOpen = (open, { returnFocus = false } = {}) => {
     const changed = open !== isOpen;
     isOpen = open;
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? labelClose : labelOpen);
-    mobileNav.classList.toggle("is-open", open);
-    mobileNav.hidden = !open;
+    window.clearTimeout(closeTimer);
+    mobileNav.classList.remove("is-closing");
+    if (open) {
+      mobileNav.hidden = false;
+      mobileNav.classList.add("is-open");
+    } else if (changed && !reduceMotion.matches && !mobileNav.hidden) {
+      /* Kort uitfaden voordat het menu verdwijnt */
+      mobileNav.classList.remove("is-open");
+      mobileNav.classList.add("is-closing");
+      closeTimer = window.setTimeout(() => {
+        mobileNav.classList.remove("is-closing");
+        mobileNav.hidden = true;
+      }, 220);
+    } else {
+      mobileNav.classList.remove("is-open");
+      mobileNav.hidden = true;
+    }
     mobileNav.setAttribute("aria-hidden", String(!open));
     document.body.classList.toggle("nav-open", open);
     if (changed) lockScroll(open);

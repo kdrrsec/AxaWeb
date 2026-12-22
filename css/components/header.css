@@ -125,7 +125,10 @@
   width: 1.125rem;
   height: 1.5px;
   background: currentColor;
-  transition: transform var(--fast) var(--ease), background-color var(--fast) var(--ease);
+  transition:
+    transform 300ms var(--ease),
+    top 300ms var(--ease),
+    background-color 200ms var(--ease);
 }
 
 .menu-toggle__bars {
@@ -177,6 +180,49 @@
 
 .mobile-nav[hidden] {
   display: none;
+}
+
+/* Openen: paneel schuift rustig in, daarna komen de links één voor één */
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-nav.is-open {
+    animation: mobile-nav-in 380ms var(--ease) both;
+  }
+
+  .mobile-nav.is-open .mobile-nav__links a,
+  .mobile-nav.is-open > .btn {
+    animation: mobile-link-in 420ms var(--ease) both;
+    animation-delay: calc(140ms + var(--i, 0) * 60ms);
+  }
+
+  .mobile-nav.is-closing {
+    animation: mobile-nav-out 220ms var(--ease) both;
+  }
+}
+
+@keyframes mobile-nav-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes mobile-link-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes mobile-nav-out {
+  to {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
 }
 
 .mobile-nav__links {
