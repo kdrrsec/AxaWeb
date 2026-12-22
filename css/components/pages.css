@@ -539,6 +539,16 @@ a.contact-option__value:focus-visible {
   outline-offset: 3px;
 }
 
+@media (max-width: 559px) {
+  .model-switch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .model-switch__option {
+    padding: 1rem 1.25rem;
+  }
+}
+
 .model-switch__name {
   font-family: var(--font-display);
   font-size: clamp(1.125rem, 2.4vw, 1.625rem);
