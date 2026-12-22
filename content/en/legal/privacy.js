@@ -81,7 +81,7 @@ export const privacyDoc = {
         },
         {
           type: "p",
-          html: `Depending on your cookie consent, technical and statistical data may be processed, such as cookie identifiers, device or browser information, IP address (possibly truncated), page views and interactions. See the <a href="/cookies">cookie policy</a> for details.`,
+          html: `Depending on your cookie consent, technical and statistical data may be processed, such as cookie identifiers, device or browser information, IP address (possibly truncated), page views and interactions. See the <a href="/en/cookies">cookie policy</a> for details.`,
         },
         {
           type: "h3",
@@ -182,7 +182,7 @@ export const privacyDoc = {
       blocks: [
         {
           type: "p",
-          html: `We use a cookie banner with categories: necessary, preferences, statistics and marketing. Optional statistics tools load only after consent. More details are in the <a href="/cookies">cookie policy</a>.`,
+          html: `We use a cookie banner with categories: necessary, preferences, statistics and marketing. Optional statistics tools load only after consent. More details are in the <a href="/en/cookies">cookie policy</a>.`,
         },
         {
           type: "p",

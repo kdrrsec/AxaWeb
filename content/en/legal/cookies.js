@@ -21,7 +21,7 @@ export const cookiesDoc = {
     },
     {
       type: "p",
-      html: `For the processing of personal data, see also the <a href="/privacy">privacy statement</a>.`,
+      html: `For the processing of personal data, see also the <a href="/en/privacy">privacy statement</a>.`,
     },
   ],
   sections: [

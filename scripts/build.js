@@ -6,6 +6,7 @@ import { injectPublicEnv } from "./inject-public-env.js";
 import { generatePages } from "./generate-pages.js";
 import { generateLegalPages } from "./generate-legal-pages.js";
 import { generateSitemap } from "./generate-sitemap.js";
+import { generateLlmsTxt } from "./generate-llms.js";
 import { fetchFonts, fontFamilies } from "./fetch-fonts.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -47,6 +48,7 @@ const requiredFiles = [
   "404.html",
   "robots.txt",
   "sitemap.xml",
+  "llms.txt",
   "site.webmanifest",
   "browserconfig.xml",
   "favicon.png",
@@ -119,6 +121,7 @@ injectPublicEnv();
 generatePages();
 generateLegalPages();
 generateSitemap();
+generateLlmsTxt();
 
 requiredFiles.forEach(assertExists);
 [...pageSlugs, ...legalSlugs].forEach((slug) => assertExists(`${slug}.html`));
@@ -154,6 +157,7 @@ const staticCopies = [
   "404.html",
   "robots.txt",
   "sitemap.xml",
+  "llms.txt",
   "site.webmanifest",
   "browserconfig.xml",
   "favicon.png",

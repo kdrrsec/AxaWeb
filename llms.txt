@@ -1,0 +1,54 @@
+# AxaWeb
+
+> AxaWeb ontwerpt en bouwt websites voor ondernemers in Nederland. Kies een websiteabonnement vanaf €24,95 per maand of koop een website vanaf €295 eenmalig. Alle prijzen zijn vanafprijzen, exclusief 21% btw.
+
+## Diensten
+
+- Webdesign: Een eigen ontwerp dat past bij je bedrijf en bezoekers meteen laat zien wat je doet.
+- Development: Snelle, veilige websites die goed werken op telefoon, tablet en computer.
+- Branding: Een herkenbare uitstraling, zodat je website en je huisstijl één geheel vormen.
+- Boekingssystemen: Klanten plannen zelf online een afspraak. Jij houdt je agenda overzichtelijk.
+- Dashboards: Overzichtelijke dashboards voor je planning, klanten en eigen processen.
+- SEO: Een goede technische basis en heldere structuur, zodat klanten je vinden in Google.
+
+## Prijzen
+
+- Websiteabonnement, 12 maanden vast (per maand): Start €24,95, Business €34,95, Premium €49,95. Hosting, SSL en technisch onderhoud inbegrepen; geen eenmalige ontwikkelkosten voor een standaardwebsite.
+- Websiteabonnement, maandelijks opzegbaar (per maand): Start €30,95, Business €40,95, Premium €55,95.
+- Website kopen (eenmalig): Start €295, Business €495, Premium €795. Hosting, zakelijke e-mail en onderhoud worden los aangeboden.
+- Webshop, maatwerk en complexe integraties: prijs op aanvraag.
+
+### Extra diensten
+
+- Zakelijke e-mail bij Start: vanaf €7,50 eenmalig
+- Online boekingssysteem bij Start: vanaf €7,50 per maand
+- Onderhoud en updates: vanaf €25 per maand
+- Extra websitepagina: vanaf €25 eenmalig
+- WhatsApp-integratie en automatiseringen: Op aanvraag
+- Hosting Essentieel: vanaf €89 per jaar
+- Hosting Zakelijk: vanaf €179 per jaar
+- Hosting volledig beheerd: Op aanvraag
+
+## Belangrijke pagina's
+
+- [Prijzen](https://axaweb.nl/pakketten): websiteabonnement en website kopen, met alle pakketten.
+- [Offerte aanvragen](https://axaweb.nl/offerte): kies aankoopmodel, pakket en uitbreidingen.
+- [Projecten](https://axaweb.nl/projecten): websites die AxaWeb heeft gebouwd.
+- [Over ons](https://axaweb.nl/over-ons): wie AxaWeb is en hoe we werken.
+- [Contact](https://axaweb.nl/contact): contactgegevens en veelgestelde vragen.
+- [English version](https://axaweb.nl/en): the same information in English (prices €24.95 per month and up).
+
+## Projecten
+
+- [Bandendepot](https://axaweb.nl/projecten/bandendepot): Conversiegerichte website voor een online bandenassortiment, met een snelle route naar offerte en advies.
+- [Axanet](https://axaweb.nl/projecten/axanet): Premium B2B-website voor IT-beheer en support, gebouwd rond vertrouwen en een heldere kennismakingsflow.
+- [ViralOn](https://axaweb.nl/projecten/viralon): Donkere marketingwebsite voor short-form content, met sterke CTA's en een duidelijk groeiproces.
+- [Kadir's Hairstyle](https://axaweb.nl/projecten/kadirs-hairstyle): Stijlvolle website voor een herenkapper in Zutphen, met heldere prijzen en een eigen online afsprakensysteem.
+- [Kapsalon Zafer](https://axaweb.nl/projecten/kapsalon-zafer): Rustige, gastvrije website voor een kapsalon in Dieren, met reviews, openingstijden en een directe bel-CTA.
+- [Autorijschool Yorulmaz](https://axaweb.nl/projecten/autorijschool-yorulmaz): Heldere website voor een rijschool in Giesbeek en Doesburg, met transparante tarieven, lespakketten en online aanmelden.
+
+## Contact
+
+- E-mail: info@axaweb.nl
+- KvK: 42034869
+- Reactietijd: binnen één werkdag
