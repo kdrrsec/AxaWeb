@@ -15,9 +15,9 @@ const plan = (id) => pricing.subscription.plans.find((p) => p.id === id);
 assert.deepEqual(
   pricing.subscription.plans.map((p) => [p.id, p.prices["12"], p.prices.monthly]),
   [
-    ["start", 24.95, 30.95],
-    ["business", 34.95, 40.95],
-    ["premium", 49.95, 55.95],
+    ["start", 24.95, 34.95],
+    ["business", 34.95, 44.95],
+    ["premium", 49.95, 59.95],
   ],
   "Abonnementen: 12 maanden vast en maandelijks opzegbaar"
 );
@@ -68,8 +68,8 @@ assert.equal(pricing.pricesExcludeVat, true);
 /* ---------- Berekeningen en notatie ---------- */
 
 assert.equal(addAmounts(24.95, 7.5), 32.45);
-assert.equal(addAmounts(30.95, 7.5), 38.45);
-assert.equal(pricing.subscription.monthlySurcharge, 6, "Maandelijks opzegbaar: €6 per maand extra");
+assert.equal(addAmounts(34.95, 7.5), 42.45);
+assert.equal(pricing.subscription.monthlySurcharge, 10, "Maandelijks opzegbaar: €10 per maand extra");
 assert.equal(addAmounts(0.1, 0.2), 0.3);
 assert.equal(formatEuro(24.95), "€24,95");
 assert.equal(formatEuro(24.95, "en"), "€24.95");
@@ -111,7 +111,7 @@ for (const [locale, site] of Object.entries({ nl: nlSite, en: enSite })) {
   assert.equal(view.oneTime.plans.length, 3);
   assert.deepEqual(
     view.subscription.plans.map((p) => p.prices.monthly),
-    [30.95, 40.95, 55.95].map((amount) => formatEuro(amount, locale))
+    [34.95, 44.95, 59.95].map((amount) => formatEuro(amount, locale))
   );
   for (const [id, model] of Object.entries(view.quote.models)) {
     assert.ok(model.name, `${locale}: naam voor ${id}`);

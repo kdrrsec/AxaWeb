@@ -14,7 +14,7 @@
 ## Prijzen
 
 - Websiteabonnement, 12 maanden vast (per maand): Start €24,95, Business €34,95, Premium €49,95. Hosting, SSL en technisch onderhoud inbegrepen; geen eenmalige ontwikkelkosten voor een standaardwebsite.
-- Websiteabonnement, maandelijks opzegbaar (per maand): Start €30,95, Business €40,95, Premium €55,95.
+- Websiteabonnement, maandelijks opzegbaar (per maand): Start €34,95, Business €44,95, Premium €59,95.
 - Website kopen (eenmalig): Start €295, Business €495, Premium €795. Hosting, zakelijke e-mail en onderhoud worden los aangeboden.
 - Webshop, maatwerk en complexe integraties: prijs op aanvraag.
 

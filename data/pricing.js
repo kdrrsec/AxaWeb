@@ -23,7 +23,7 @@ export const pricing = {
     /** Geen eenmalige ontwikkelkosten voor standaardwebsites in een abonnement */
     setupFee: 0,
     /** Maandelijks opzegbaar kost per maand dit bedrag meer dan 12 maanden vast */
-    monthlySurcharge: 6,
+    monthlySurcharge: 10,
     plans: [
       {
         id: "start",
