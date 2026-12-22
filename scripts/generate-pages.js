@@ -130,7 +130,7 @@ export function renderSite(locale) {
         </article>`;
   }
 
-  function offersBlock({ headingTag = "h2", withHeader = true, id = "prijzen", index = "02" } = {}) {
+  function offersBlock({ headingTag = "h2", withHeader = true, id = "prijzen", index = "" } = {}) {
     const { offers } = content;
     const items = offers.items
       .map((offer) => {
@@ -216,10 +216,9 @@ export function renderSite(locale) {
         (step, index) => `
           <li class="route__step reveal" style="--i:${index}">
             <div class="route__bar">
-              <span class="route__num">${String(index + 1).padStart(2, "0")}</span>
+              <h3 class="route__title">${escapeHtml(step.title)}</h3>
               <span class="route__icon">${lucide(step.icon)}</span>
             </div>
-            <h3 class="route__title">${escapeHtml(step.title)}</h3>
             <p class="route__text">${escapeHtml(step.text)}</p>
           </li>`
       )
@@ -252,7 +251,7 @@ export function renderSite(locale) {
     <section class="section" id="werk" aria-labelledby="werk-title">
       <div class="container">
         <div class="section-head section-head--split">
-          ${sectionLabel(work.label, "01")}
+          ${sectionLabel(work.label)}
           <h2 id="werk-title" class="section-title">${escapeHtml(work.title)}</h2>
           <div class="section-head__aside">
             <p class="section-text">${escapeHtml(work.text)}</p>
@@ -270,7 +269,7 @@ export function renderSite(locale) {
     <section class="section" id="diensten" aria-labelledby="diensten-title">
       <div class="container">
         <div class="section-head section-head--split">
-          ${sectionLabel(services.label, "02")}
+          ${sectionLabel(services.label)}
           <h2 id="diensten-title" class="section-title">${escapeHtml(services.title)}</h2>
           <div class="section-head__aside">${link(services.link)}</div>
         </div>
@@ -279,12 +278,12 @@ export function renderSite(locale) {
       </div>
     </section>
 
-${offersBlock({ index: "03" })}
+${offersBlock()}
 
     <section class="section" id="werkwijze" aria-labelledby="werkwijze-title">
       <div class="container">
         <div class="section-head section-head--split">
-          ${sectionLabel(process.label, "04")}
+          ${sectionLabel(process.label)}
           <h2 id="werkwijze-title" class="section-title">${escapeHtml(process.title)}</h2>
           <div class="section-head__aside"><p class="section-text">${escapeHtml(process.text)}</p></div>
         </div>
