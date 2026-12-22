@@ -35,13 +35,6 @@
   text-transform: uppercase;
 }
 
-.section-label::before {
-  content: "";
-  width: 1.75rem;
-  height: 1px;
-  background: currentColor;
-}
-
 .section-label__index {
   color: var(--blue);
   font-variant-numeric: tabular-nums;
