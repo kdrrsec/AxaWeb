@@ -1,6 +1,6 @@
 # AxaWeb
 
-> AxaWeb ontwerpt en bouwt websites voor ondernemers in Nederland. Kies een websiteabonnement vanaf €24,95 per maand of koop een website vanaf €295 eenmalig. Alle prijzen zijn vanafprijzen, exclusief 21% btw.
+> AxaWeb ontwerpt en bouwt websites voor ondernemers in Nederland. Kies een websiteabonnement vanaf €19,95 per maand of koop een website vanaf €295 eenmalig. Alle prijzen zijn vanafprijzen, exclusief 21% btw.
 
 ## Diensten
 
@@ -13,8 +13,8 @@
 
 ## Prijzen
 
-- Websiteabonnement, 12 maanden vast (per maand): Start €24,95, Business €34,95, Premium €49,95. Hosting, SSL en technisch onderhoud inbegrepen; geen eenmalige ontwikkelkosten voor een standaardwebsite.
-- Websiteabonnement, maandelijks opzegbaar (per maand): Start €34,95, Business €44,95, Premium €59,95.
+- Websiteabonnement, 12 maanden vast (per maand): Start €19,95, Business €29,95, Premium €39,95. Hosting, SSL en technisch onderhoud inbegrepen; geen eenmalige ontwikkelkosten voor een standaardwebsite.
+- Websiteabonnement, maandelijks opzegbaar (per maand): Start €24,95, Business €34,95, Premium €44,95.
 - Website kopen (eenmalig): Start €295, Business €495, Premium €795. Hosting, zakelijke e-mail en onderhoud worden los aangeboden.
 - Webshop, maatwerk en complexe integraties: prijs op aanvraag.
 
@@ -36,7 +36,7 @@
 - [Projecten](https://axaweb.nl/projecten): websites die AxaWeb heeft gebouwd.
 - [Over ons](https://axaweb.nl/over-ons): wie AxaWeb is en hoe we werken.
 - [Contact](https://axaweb.nl/contact): contactgegevens en veelgestelde vragen.
-- [English version](https://axaweb.nl/en): the same information in English (prices €24.95 per month and up).
+- [English version](https://axaweb.nl/en): the same information in English (prices €19.95 per month and up).
 
 ## Projecten
 

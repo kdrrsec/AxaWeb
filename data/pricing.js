@@ -23,11 +23,11 @@ export const pricing = {
     /** Geen eenmalige ontwikkelkosten voor standaardwebsites in een abonnement */
     setupFee: 0,
     /** Maandelijks opzegbaar kost per maand dit bedrag meer dan 12 maanden vast */
-    monthlySurcharge: 10,
+    monthlySurcharge: 5,
     plans: [
       {
         id: "start",
-        prices: { "12": 24.95 },
+        prices: { "12": 19.95 },
         pages: 1,
         seo: "basic",
         /** 0 = niet inbegrepen, als uitbreiding te kiezen */
@@ -38,7 +38,7 @@ export const pricing = {
       {
         id: "business",
         recommended: true,
-        prices: { "12": 34.95 },
+        prices: { "12": 29.95 },
         pages: 5,
         seo: "basic",
         mailboxes: 3,
@@ -47,7 +47,7 @@ export const pricing = {
       },
       {
         id: "premium",
-        prices: { "12": 49.95 },
+        prices: { "12": 39.95 },
         pages: 10,
         seo: "extended",
         mailboxes: 8,

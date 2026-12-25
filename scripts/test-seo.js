@@ -65,7 +65,7 @@ const prices = readFileSync(join(root, "pakketten.html"), "utf8");
 assert.match(prices, /BreadcrumbList/);
 assert.match(prices, /FAQPage/);
 assert.match(prices, /"@type": "Service"/);
-for (const amount of ["24.95", "34.95", "49.95", "34.95", "44.95", "59.95", "295", "495", "795"]) {
+for (const amount of ["19.95", "29.95", "39.95", "24.95", "34.95", "44.95", "295", "495", "795"]) {
   assert.match(prices, new RegExp(`"price": ${amount.replace(".", "\\.")}\\b`), `JSON-LD price ${amount}`);
 }
 assert.doesNotMatch(prices, /"price": (22\.5|499)\b/, "Geen oude prijzen in JSON-LD");
