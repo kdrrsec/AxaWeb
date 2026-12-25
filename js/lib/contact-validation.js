@@ -12,13 +12,14 @@ export const MIN_SUBMIT_MS = 2500;
 export const MAX_FORM_AGE_MS = 24 * 60 * 60 * 1000;
 export const CLOCK_SKEW_MS = 60_000;
 
+/** Moet overeenkomen met messages/{locale}/form.json → options.projectTypes */
 export const PROJECT_TYPE_VALUES = [
-  "website",
+  "abonnement",
+  "eenmalig",
   "webshop",
-  "website-as-a-service",
-  "hosting",
-  "onderhoud",
   "maatwerk",
+  "hosting-onderhoud",
+  "advies",
   "anders",
 ];
 

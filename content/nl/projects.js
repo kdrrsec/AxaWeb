@@ -11,58 +11,58 @@ export const projects = [
     category: "Zakelijke website",
     services: ["Website", "Conversiegericht ontwerp", "Offerteformulier"],
     summary:
-      "Conversiegerichte website voor een online bandenassortiment, met een snelle route naar offerte en advies.",
+      "Conversiegerichte website voor autobanden, met het offerteformulier direct in beeld en een snelle route naar advies.",
     eyebrow: "Case",
-    title: "Bandendepot - online warenhuis voor banden",
+    title: "Bandendepot - autobanden voor een eerlijke prijs",
     intro:
-      "Bandendepot presenteert zich als online warenhuis voor kwaliteitsbanden. De website combineert een duidelijke belofte, een zichtbaar assortimentstraject en een laagdrempelig offerteformulier voor Nederland en België.",
+      "Bandendepot levert nieuwe autobanden door heel Nederland. De vernieuwde website zet de offerteaanvraag centraal: bezoekers geven hun bandenmaat door en ontvangen vrijblijvend een heldere offerte op maat.",
     client: {
       title: "Over de klant",
-      text: "Bandendepot richt zich op particulieren en bedrijven die banden zoeken voor personenauto’s en bedrijfswagens. Op de site staan snelle levering, scherpe prijzen en advies centraal, met een telefoonnummer voor direct contact.",
+      text: "Bandendepot richt zich op automobilisten die nieuwe autobanden zoeken, van A-merk tot budget. Eerlijke prijzen, snelle levering door heel Nederland en persoonlijk advies staan centraal, met telefoon, e-mail en WhatsApp voor direct contact.",
     },
     challenge: {
       title: "Uitdaging",
-      text: "Bezoekers moeten snel begrijpen wat Bandendepot aanbiedt en hoe ze verder kunnen - zonder een complex productcatalogus-traject te forceren. De site moet vertrouwen wekken in een prijsgevoelige markt en de stap naar offerte of telefonisch advies zo kort mogelijk maken.",
+      text: "Bezoekers moeten direct kunnen aangeven welke banden ze zoeken, terwijl de volledige webshop nog in aanbouw is. De site moet vertrouwen wekken in een prijsgevoelige markt en de stap naar een offerte of persoonlijk advies zo kort mogelijk maken.",
     },
     approach: {
       title: "Onze aanpak",
-      text: "We bouwden een overzichtelijke, conversiegerichte landingsstructuur: sterke hero met positionering, duidelijke navigatie naar assortiment en service, en een prominent offerteformulier met relevante velden zoals kenteken en bandenmaat.",
+      text: "We bouwden een conversiegerichte homepage met het offerteformulier direct in de hero. Bezoekers kiezen breedte, hoogte en inchmaat, seizoen en aantal banden, en zien daarna waarom ze voor Bandendepot kiezen en hoe een aanvraag verloopt.",
       points: [
-        "Heldere hiërarchie van belofte → actie",
-        "Formulier afgestemd op bandenadvies",
-        "Directe bel-CTA naast online aanvraag",
-        "Rustige, leesbare secties zonder ruis",
+        "Offerteformulier met bandenmaat direct in de hero",
+        "Topmerken en budgetopties in één oogopslag",
+        "Offerteaanvraag uitgelegd in drie stappen",
+        "Veelgestelde vragen en direct contact via WhatsApp",
       ],
     },
     design: {
       title: "Design",
-      text: "Het ontwerp is licht en commercieel: wit als basis, Inter als lettertype en een geel accent voor primaire acties. Grote typografie en uppercase navigatie geven de site een zakelijke, no-nonsense uitstraling die past bij een product met een praktisch aankoopmoment.",
+      text: "Het ontwerp is krachtig en commercieel: een donkere hero met autofoto, geel als accent voor acties en Manrope als lettertype. Witte en lichtgrijze secties wisselen af met een zwart stappenblok, wat de site een zakelijke, no-nonsense uitstraling geeft.",
     },
     development: {
       title: "Ontwikkeling",
-      text: "De website draait op WordPress en is opgebouwd rond een duidelijke contentstructuur: hero, uitleg, offerteformulier en betrouwbaarheidsargumenten. Formuliervelden ondersteunen een concrete aanvraag (onder meer kenteken, automerk en bandenmaat).",
+      text: "De website is gebouwd met Next.js. Het offerteformulier vraagt precies wat nodig is voor een offerte: bandenmaat, seizoen, aantal, optioneel de auto en de postcode, en contactgegevens.",
     },
     responsive: {
       title: "Responsive optimalisatie",
-      text: "Op mobiel blijft de kernflow intact: belofte, primaire CTA’s en het offerteformulier blijven bereikbaar zonder horizontale scroll. Navigatie en knoppen zijn aangepast aan touchgebruik, zodat bezoekers ook onderweg snel contact kunnen leggen.",
+      text: "Op mobiel blijft de kernflow intact: belofte, voordelen en het offerteformulier staan onder elkaar zonder horizontale scroll. Een hamburgermenu en een zwevende WhatsApp-knop zorgen dat bezoekers ook onderweg snel contact leggen.",
     },
     tech: {
       title: "Technische highlights",
       text: "Wat technisch zichtbaar en aantoonbaar is op de live website:",
       items: [
-        "WordPress als contentplatform",
-        "Viewport-meta en mobielvriendelijke layout",
-        "Gestructureerd offerteformulier met privacyverwijzing",
-        "Duidelijke interne navigatie naar assortiment, service en over ons",
+        "Gebouwd met Next.js",
+        "Mobielvriendelijke, responsive layout",
+        "Offerteformulier met verplichte velden en privacyverwijzing",
+        "Cookiebanner met keuze tussen weigeren en accepteren",
       ],
     },
     hosting: {
       title: "Hosting en onderhoud",
-      text: "De live omgeving draait op WordPress. Content, formulierverwerking en privacyverwijzing zijn onderdeel van de online aanwezigheid; verdere hostingafspraken worden per traject vastgelegd.",
+      text: "De live omgeving draait op Next.js. Content, formulierverwerking en privacyverwijzing zijn onderdeel van de online aanwezigheid; verdere hostingafspraken worden per traject vastgelegd.",
     },
     result: {
       title: "Resultaat",
-      text: "Live staat een complete, begrijpelijke website waarop Bandendepot zich positioneert als online bandenpartner. Bezoekers kunnen het aanbod verkennen, direct bellen of een vrijblijvende offerte aanvragen via een gericht formulier.",
+      text: "Live staat een snelle, overzichtelijke website waarop Bandendepot zich positioneert als specialist in nieuwe autobanden. Bezoekers vragen direct een vrijblijvende offerte aan of nemen contact op via telefoon, e-mail of WhatsApp.",
     },
     images: {
       desktop: "/images/projects/bandendepot/desktop-hero.webp",
@@ -74,12 +74,12 @@ export const projects = [
       og: "https://axaweb.nl/images/projects/bandendepot/desktop-hero.jpg",
       altDesktop: "Desktopweergave van bandendepot.nl",
       altMobile: "Mobiele weergave van bandendepot.nl",
-      altMid: "Offerte-sectie op bandendepot.nl",
+      altMid: "Waarom Bandendepot en de offertestappen op bandendepot.nl",
     },
     meta: {
       title: "Bandendepot | Website Case | AxaWeb Projecten",
       description:
-        "Case: website ontwikkeling voor Bandendepot: online warenhuis voor banden met offerteformulier, duidelijke navigatie en conversiegerichte opbouw.",
+        "Case: website voor Bandendepot, specialist in nieuwe autobanden, met offerteformulier in de hero, duidelijke stappen en een conversiegerichte opbouw.",
     },
   },
   {

@@ -11,58 +11,58 @@ export const projects = [
     category: "Business website",
     services: ["Website", "Conversion-focused design", "Quote form"],
     summary:
-      "A conversion-focused website for an online tyre retailer, with a short path to a quote and advice.",
+      "A conversion-focused website for car tyres, with the quote form front and centre and a short path to advice.",
     eyebrow: "Case",
-    title: "Bandendepot - online warehouse for tyres",
+    title: "Bandendepot - car tyres at a fair price",
     intro:
-      "Bandendepot positions itself as an online warehouse for quality tyres. The website combines a clear promise, a direct route from interest to enquiry, and an accessible quote form for the Netherlands and Belgium.",
+      "Bandendepot supplies new car tyres across the Netherlands. The redesigned website puts the quote request first: visitors enter their tyre size and receive a clear, no-obligation quote.",
     client: {
       title: "About the client",
-      text: "Bandendepot serves individuals and businesses looking for tyres for passenger cars and commercial vehicles. Fast delivery, sharp pricing, and advice are central to the site, with a phone number for direct contact.",
+      text: "Bandendepot serves drivers looking for new car tyres, from premium brands to budget options. Fair prices, fast delivery across the Netherlands, and personal advice are central, with phone, email, and WhatsApp for direct contact.",
     },
     challenge: {
       title: "Challenge",
-      text: "Visitors need to understand quickly what Bandendepot offers and how to take the next step - without a heavy catalogue flow. The site must build trust in a price-sensitive market and keep the path to a quote or telephone advice as short as possible.",
+      text: "Visitors need to say straight away which tyres they need, while the full web shop is still being built. The site must build trust in a price-sensitive market and keep the path to a quote or personal advice as short as possible.",
     },
     approach: {
       title: "Our approach",
-      text: "We built a clear, conversion-focused landing structure: a strong hero with positioning, straightforward navigation to assortment and service, and a prominent quote form with relevant fields such as licence plate and tyre size.",
+      text: "We built a conversion-focused homepage with the quote form right in the hero. Visitors choose width, profile, and rim size, season, and number of tyres, then see why to choose Bandendepot and how a request works.",
       points: [
-        "Clear hierarchy from promise to action",
-        "Form tailored to tyre advice",
-        "Direct call CTA alongside online requests",
-        "Calm, readable sections without clutter",
+        "Quote form with tyre size right in the hero",
+        "Premium brands and budget options at a glance",
+        "Quote request explained in three steps",
+        "FAQ and direct contact via WhatsApp",
       ],
     },
     design: {
       title: "Design",
-      text: "The design is light and commercial: white as the base, Inter as the typeface, and a yellow accent for primary actions. Large typography and uppercase navigation give the site a no-nonsense business feel that fits a product with a practical purchase moment.",
+      text: "The design is bold and commercial: a dark hero with a car photo, yellow as the action accent, and Manrope as the typeface. White and light grey sections alternate with a black steps block, giving the site a no-nonsense business feel.",
     },
     development: {
       title: "Development",
-      text: "The website runs on WordPress and is structured around a clear content flow: hero, explanation, quote form, and trust arguments. Form fields support a concrete request (including licence plate, car brand, and tyre size).",
+      text: "The website is built with Next.js. The quote form asks exactly what a quote needs: tyre size, season, quantity, optionally the car and postcode, and contact details.",
     },
     responsive: {
       title: "Responsive optimisation",
-      text: "On mobile, the core flow stays intact: the promise, primary CTAs, and quote form remain reachable without horizontal scroll. Navigation and buttons are adapted for touch, so visitors can get in touch quickly on the go.",
+      text: "On mobile, the core flow stays intact: the promise, benefits, and quote form stack without horizontal scroll. A hamburger menu and a floating WhatsApp button let visitors get in touch quickly on the go.",
     },
     tech: {
       title: "Technical highlights",
       text: "What is technically visible and verifiable on the live website:",
       items: [
-        "WordPress as the content platform",
-        "Viewport meta and mobile-friendly layout",
-        "Structured quote form with privacy reference",
-        "Clear internal navigation to assortment, service, and about us",
+        "Built with Next.js",
+        "Mobile-friendly, responsive layout",
+        "Quote form with required fields and privacy reference",
+        "Cookie banner with a choice to decline or accept",
       ],
     },
     hosting: {
       title: "Hosting and maintenance",
-      text: "The live environment runs on WordPress. Content, form handling, and privacy references are part of the online presence; further hosting arrangements are set per engagement.",
+      text: "The live environment runs on Next.js. Content, form handling, and privacy references are part of the online presence; further hosting arrangements are set per engagement.",
     },
     result: {
       title: "Result",
-      text: "The result is a complete, easy-to-understand website where Bandendepot positions itself as an online tyre partner. Visitors can explore the offer, call directly, or request a quote through a focused form.",
+      text: "The result is a fast, clear website where Bandendepot positions itself as a specialist in new car tyres. Visitors request a no-obligation quote straight away or get in touch by phone, email, or WhatsApp.",
     },
     images: {
       desktop: "/images/projects/bandendepot/desktop-hero.webp",
@@ -74,12 +74,12 @@ export const projects = [
       og: "https://axaweb.nl/images/projects/bandendepot/desktop-hero.jpg",
       altDesktop: "Desktop view of bandendepot.nl",
       altMobile: "Mobile view of bandendepot.nl",
-      altMid: "Quote section on bandendepot.nl",
+      altMid: "Why Bandendepot and the quote steps on bandendepot.nl",
     },
     meta: {
       title: "Bandendepot | Website Case Study | AxaWeb Projects",
       description:
-        "Case study: website development for Bandendepot - an online tyre warehouse with a quote form, clear navigation, and a conversion-focused structure.",
+        "Case study: website for Bandendepot, a specialist in new car tyres, with a quote form in the hero, clear steps, and a conversion-focused structure.",
       canonical: "https://axaweb.nl/en/projects/bandendepot",
     },
   },

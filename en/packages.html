@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Packages &amp; Pricing | Websites and Subscriptions | AxaWeb</title>
-  <meta name="description" content="AxaWeb packages for websites, Website as a Service, hosting, and maintenance. Clear pricing, no surprises. Request advice with no obligation." />
+  <title>Pricing | Website subscription or buy a website | AxaWeb</title>
+  <meta name="description" content="Website subscription from €19.95 per month with a 12-month contract, or cancel monthly. Buy a website from €295 one-time. Prices excl. 21% VAT." />
   <meta name="robots" content="index, follow" />
   
   <link rel="canonical" href="https://axaweb.nl/en/packages" />
@@ -16,19 +16,19 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="nl_NL" />
   <meta property="og:site_name" content="AxaWeb" />
-  <meta property="og:title" content="Packages &amp; Pricing | Websites and Subscriptions | AxaWeb" />
-  <meta property="og:description" content="AxaWeb packages for websites, Website as a Service, hosting, and maintenance. Clear pricing, no surprises. Request advice with no obligation." />
+  <meta property="og:title" content="Pricing | Website subscription or buy a website | AxaWeb" />
+  <meta property="og:description" content="Website subscription from €19.95 per month with a 12-month contract, or cancel monthly. Buy a website from €295 one-time. Prices excl. 21% VAT." />
   <meta property="og:url" content="https://axaweb.nl/en/packages" />
-  <meta property="og:image" content="https://axaweb.nl/images/background.jpg" />
-  <meta property="og:image:alt" content="AxaWeb: premium mountain landscape as visual identity" />
-  <meta property="og:image:width" content="1920" />
-  <meta property="og:image:height" content="1280" />
+  <meta property="og:image" content="https://axaweb.nl/images/og-axaweb.jpg" />
+  <meta property="og:image:alt" content="AxaWeb: websites for business owners" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Packages &amp; Pricing | Websites and Subscriptions | AxaWeb" />
-  <meta name="twitter:description" content="AxaWeb packages for websites, Website as a Service, hosting, and maintenance. Clear pricing, no surprises. Request advice with no obligation." />
-  <meta name="twitter:image" content="https://axaweb.nl/images/background.jpg" />
-  <meta name="twitter:image:alt" content="AxaWeb: premium mountain landscape as visual identity" />
+  <meta name="twitter:title" content="Pricing | Website subscription or buy a website | AxaWeb" />
+  <meta name="twitter:description" content="Website subscription from €19.95 per month with a 12-month contract, or cancel monthly. Buy a website from €295 one-time. Prices excl. 21% VAT." />
+  <meta name="twitter:image" content="https://axaweb.nl/images/og-axaweb.jpg" />
+  <meta name="twitter:image:alt" content="AxaWeb: websites for business owners" />
 
   <meta name="theme-color" content="#06101D" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=3" />
@@ -37,9 +37,9 @@
   <meta name="msapplication-TileColor" content="#06101D" />
   <meta name="msapplication-config" content="/browserconfig.xml" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/ClashGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  
   <link rel="stylesheet" href="/css/main.css" />
   <script src="/js/consent-default.js" defer></script>
   <script>
@@ -66,8 +66,8 @@
         "width": 386,
         "height": 72
       },
-      "image": "https://axaweb.nl/images/background.jpg",
-      "description": "AxaWeb is a digital partner for ambitious businesses. Custom websites, web shops, hosting, maintenance, and technical support.",
+      "image": "https://axaweb.nl/images/og-axaweb.jpg",
+      "description": "AxaWeb designs and builds websites for business owners: a website subscription or a website you buy outright.",
       "areaServed": {
         "@type": "Country",
         "name": "Netherlands"
@@ -94,673 +94,422 @@
       "publisher": {
         "@id": "https://axaweb.nl/#organization"
       },
-      "description": "AxaWeb is a digital partner for ambitious businesses. Custom websites, web shops, hosting, maintenance, and technical support."
+      "description": "AxaWeb designs and builds websites for business owners: a website subscription or a website you buy outright."
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://axaweb.nl/packages#breadcrumb",
+      "@id": "https://axaweb.nl/en/packages#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://axaweb.nl/"
+          "item": "https://axaweb.nl/en"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Packages",
-          "item": "https://axaweb.nl/packages"
+          "name": "Pricing",
+          "item": "https://axaweb.nl/en/packages"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do prices include VAT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All prices are starting prices, excluding 21% VAT."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a 12-month contract and cancelling monthly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With a 12-month contract your subscription runs for at least a year and you pay the lowest monthly price. Cancelling monthly costs more per month, but you are not tied in for a year. Either way, the price is an amount per month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there setup costs with a subscription?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. For a standard website within a subscription there are no one-time development costs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is hosting included when I buy a website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Hosting, business email and maintenance are offered separately. Hosting starts from €89 per year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I need more?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Extra pages, an online shop or integrations are priced separately. You'll receive a clear quote up front."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Website subscription",
+      "description": "A professional website for a fixed monthly fee. Hosting, SSL and maintenance are included.",
+      "url": "https://axaweb.nl/en/packages#abonnement",
+      "provider": {
+        "@id": "https://axaweb.nl/#organization"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Start (12-month contract)",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 19.95,
+            "priceCurrency": "EUR",
+            "valueAddedTaxIncluded": false,
+            "unitText": "MONTH"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Start (Cancel monthly)",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 24.95,
+            "priceCurrency": "EUR",
+            "valueAddedTaxIncluded": false,
+            "unitText": "MONTH"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Business (12-month contract)",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 29.95,
+            "priceCurrency": "EUR",
+            "valueAddedTaxIncluded": false,
+            "unitText": "MONTH"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Business (Cancel monthly)",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 34.95,
+            "priceCurrency": "EUR",
+            "valueAddedTaxIncluded": false,
+            "unitText": "MONTH"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Premium (12-month contract)",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 39.95,
+            "priceCurrency": "EUR",
+            "valueAddedTaxIncluded": false,
+            "unitText": "MONTH"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Premium (Cancel monthly)",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 44.95,
+            "priceCurrency": "EUR",
+            "valueAddedTaxIncluded": false,
+            "unitText": "MONTH"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Buy a website",
+      "description": "You pay once for your website. Hosting, email and maintenance are added separately.",
+      "url": "https://axaweb.nl/en/packages#kopen",
+      "provider": {
+        "@id": "https://axaweb.nl/#organization"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Start",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 295,
+            "priceCurrency": "EUR",
+            "valueAddedTaxIncluded": false
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Business",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 495,
+            "priceCurrency": "EUR",
+            "valueAddedTaxIncluded": false
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Premium",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 795,
+            "priceCurrency": "EUR",
+            "valueAddedTaxIncluded": false
+          }
         }
       ]
     }
   ]
 }
   </script>
-  <script type="application/json" id="i18n-messages">{"locale":"en","common":{"skipToContent":"Skip to content","nav":{"ariaLabel":"Main navigation","mobileAriaLabel":"Mobile navigation","diensten":"Services","pakketten":"Packages","projecten":"Projects","contact":"Contact","homeAria":"AxaWeb home","menuOpen":"Open menu","menuClose":"Close menu"},"cta":{"requestQuote":"Request a quote","viewServices":"View our services","viewAllServices":"View all services","viewAllPackages":"View all packages","viewAllProjects":"View all projects","viewProject":"View project","startProject":"Start a project","planIntro":"Schedule an intro call","moreInfo":"More information"},"breadcrumb":{"ariaLabel":"Breadcrumb","home":"Home"},"footer":{"note":"Websites, web shops, hosting, and maintenance - managed through one dedicated contact.","servicesTitle":"Services","navTitle":"Navigation","contactTitle":"Contact","websites":"Websites","webshops":"Web shops","hosting":"Hosting","onderhoud":"Maintenance","privacy":"Privacy Policy","terms":"Terms & Conditions","cookiePolicy":"Cookie Policy","disclaimer":"Disclaimer","cookieSettings":"Cookie preferences","relatedTitle":"Related documents","rights":"All rights reserved.","tagline":"Digital partner for ambitious businesses"},"legal":{"relatedTitle":"Related documents"},"languageSwitcher":{"ariaLabel":"Choose language","nl":"NL","en":"EN"},"case":{"category":"Category","live":"Live","client":"Client","context":"Context","approach":"Approach","design":"Design","development":"Development","responsive":"Responsive","tech":"Technology","hosting":"Hosting","result":"Result","screenshots":"Screenshots","screenshotsTitle":"Desktop and mobile, as seen live.","captionDesktop":"Desktop - detail section","captionMobile":"Mobile - homepage","nextProject":"Next project","viewNamed":"View {name}","nextStep":"Next step","ctaTitle":"Want a website built to this standard?","ctaLead":"Tell us about your project. We'll advise on approach, timeline, and investment - with no obligation.","ctaButton":"Request a quote"}},"form":{"aria":{"form":"Contact form","contactInfo":"Contact details","sending":"The form is being submitted"},"labels":{"name":"Name","company":"Company name","email":"Email address","phone":"Phone number","projectType":"Type of enquiry","budget":"Budget indication","message":"Message","privacy":"I agree to the {privacyLink}.","privacyLink":"privacy policy","optional":"(optional)","required":"*"},"placeholders":{"select":"Select an option","message":"Tell us about your project, requirements, or questions…"},"actions":{"submit":"Send message","submitting":"Sending message…","sending":"Sending…","sent":"Sent"},"status":{"sending":"Sending message…","success":"Thank you! Your enquiry has been received. We'll get back to you as soon as possible.","error":"Something went wrong while sending. Check your connection and try again, or email info@axaweb.nl.","rateLimited":"You've just submitted an enquiry. Please try again in a few minutes.","configError":"The contact form is temporarily unavailable. Feel free to email us at info@axaweb.nl.","activationPending":"Almost ready: confirm the FormSubmit activation link in the inbox of info@axaweb.nl (check spam as well). After that, the form works immediately."},"errors":{"nameRequired":"Please enter your name.","nameTooShort":"Please use at least 2 characters for your name.","emailRequired":"Please enter your email address.","emailInvalid":"Please enter a valid email address.","phoneInvalid":"Please enter a valid phone number (at least 10 digits).","projectRequired":"Please select a type of enquiry.","projectInvalid":"Please select a valid type of enquiry.","budgetInvalid":"Please select a valid budget indication.","messageRequired":"Please enter a message.","messageTooShort":"Please tell us a bit more about your enquiry (at least 20 characters).","messageTooLong":"Your message is too long (maximum 5,000 characters).","privacyRequired":"Please confirm that you agree to the privacy policy."},"options":{"projectTypes":[{"value":"website","label":"Website"},{"value":"webshop","label":"Web shop"},{"value":"website-as-a-service","label":"Website as a Service"},{"value":"hosting","label":"Hosting"},{"value":"onderhoud","label":"Maintenance"},{"value":"maatwerk","label":"Custom solution"},{"value":"anders","label":"Other"}],"budget":[{"value":"under-1000","label":"Less than €1,000"},{"value":"1000-2500","label":"€1,000 - €2,500"},{"value":"2500-5000","label":"€2,500 - €5,000"},{"value":"5000-10000","label":"€5,000 - €10,000"},{"value":"over-10000","label":"More than €10,000"},{"value":"to-discuss","label":"To be discussed"}]},"fallbacks":{"notProvided":"Not provided","unknown":"Unknown"},"email":{"subject":"New enquiry via AxaWeb - {identity}","intro":"A new enquiry has been submitted via the contact form on axaweb.nl.","fields":{"name":"Name","company":"Company name","email":"Email address","phone":"Phone number","projectType":"Type of enquiry","budget":"Budget","message":"Message","submittedAt":"Date and time","sourcePage":"Source page"}},"selectPlaceholder":"Select an option","nameRequired":"Please enter your name.","emailRequired":"Please enter your email address.","emailInvalid":"Please enter a valid email address.","phoneInvalid":"Please enter a valid phone number (at least 10 digits).","projectRequired":"Please select a type of enquiry.","messageRequired":"Please enter a message.","privacyRequired":"Please confirm that you agree to the privacy policy.","sending":"Sending message…","success":"Thank you! Your enquiry has been received. We'll get back to you as soon as possible.","error":"Something went wrong while sending. Check your connection and try again, or email info@axaweb.nl."},"home":{"meta":{"title":"AxaWeb | Professional Websites & Digital Solutions","description":"AxaWeb designs and builds custom websites and web shops, with hosting, maintenance, and support for growing businesses. Request advice or a quote.","ogImageAlt":"AxaWeb: premium mountain landscape as visual identity","organizationDescription":"AxaWeb is a digital partner for growing businesses. Custom websites, web shops, hosting, maintenance, and technical support."},"hero":{"title":"Your digital partner for a strong online foundation.","text":"From websites and web shops to hosting, maintenance, and technical support. One partner - from build to ongoing care.","scroll":"Scroll"},"intro":{"eyebrow":"AxaWeb","title":"Digital partner for ambitious businesses.","p1":"AxaWeb designs, builds, hosts, and maintains complete online platforms. We stay involved from the first conversation through launch - and long after.","p2":"Clear agreements. Transparent starting prices. Direct communication. So the process stays predictable from day one.","facts":[{"title":"100% custom-built","text":"No templates. Every website is designed specifically for your business."},{"title":"Dedicated point of contact","text":"From the first conversation to launch and beyond, you'll always work with the same person."},{"title":"Fast response","text":"We aim to respond within one business day - with clear, direct communication."}]},"services":{"eyebrow":"Our services","title":"Everything your online presence needs.","intro":"Four focused services. Strong on their own, stronger together."},"packages":{"eyebrow":"Packages","title":"Clear packages. Honest starting prices.","intro":"Every package has a fixed starting price, so expectations are clear before work begins."},"projects":{"eyebrow":"Selected work","title":"Work built to perform.","intro":"A selection of websites shaped with care for brand, usability, and results."},"cta":{"eyebrow":"Next step","title":"Ready to grow your business online?","text":"Tell us what you need. We'll come back with practical next steps, timing, and options.","button":"Request a quote"},"noscript":{"title":"AxaWeb services","text":"Websites, web shops, hosting, and maintenance for growing businesses. Contact us at info@axaweb.nl."}},"pricing":{"modelToggle":{"ariaLabel":"Choose how you want to build your website","prompt":"Choose how you’d like to build your website","promptText":"Select a one-time investment or a monthly subscription.","hint":"Choose an option","empty":"Packages will appear once you choose a model.","selected":"Selected","oneTime":"One-time website","waas":"Website as a Service"},"labels":{"exclVat":"Excl. 21% VAT","oneTimeInvestment":"One-time investment","from":"From","perMonth":"/ month","perYear":"/ year","onRequest":"On request","saveYear":"Save {amount} per year","saveTerm":"Save {amount} over {months} months","addonOneTime":"+{amount} one-off","addonPerMonth":"+{amount} / month","addonsTitle":"Optional extras","pagesOne":"1 page (One Page)","pagesUpTo":"Up to around {count} pages","mailboxesIncluded":"Up to {count} included","included":"Included","notIncluded":"Not included"},"badges":{"mostChosen":"Most chosen","recommended":"Recommended","bestPrice":"Best value","popular":"Popular"},"terms":{"12":"12 months","ariaLabel":"Choose contract length","monthly":"Flexible monthly","hostingAria":"Choose hosting period","maintenanceAria":"Choose maintenance period"},"highlights":{"appointments":"Online appointment system included","reservations":"Online reservation system included","bookings":"Online booking system included"},"sections":{"websiteHub":{"eyebrow":"Websites","title":"Choose the model that fits.","intro":"One-time development or Website as a Service - you decide how to start."},"oneTime":{"eyebrow":"One-time Website","title":"Websites with a fixed starting price.","intro":"A one-time investment to design and build your website.","note":"All prices exclude 21% VAT. The final price depends on scope, features, and selected services. You always receive a clear quote in advance."},"waas":{"eyebrow":"Website as a Service","title":"Three packages, one fixed monthly fee.","intro":"Website, hosting, and maintenance in one subscription. Choose Start, Business, or Premium.","note":"Prices are per month and exclude 21% VAT. A 12-month term gives you the best rate; flexible monthly costs €15 per month more. Add-ons and exact scope are set out in your quote. Website as a Service has specific terms on ownership, transfer, and termination. See our Terms & Conditions for details."},"hosting":{"eyebrow":"Hosting","title":"Annual hosting without the admin.","intro":"Fast, secure hosting with SSL, backups, and personal support.","note":"Prices are annual amounts on a 12-month term and exclude 21% VAT. You always receive a clear proposal in advance."},"maintenance":{"eyebrow":"Maintenance","title":"Ongoing maintenance on a clear monthly plan.","intro":"Updates, monitoring, and support - handled for you.","note":"Prices are per month and exclude 21% VAT. A 12-month term gives you the best rate; the monthly plan stays flexible under the terms."}},"oneTime":{"start":{"name":"Start","audience":"For startups and small businesses."},"business":{"name":"Business","audience":"For companies that need a broader, more credible web presence."},"premium":{"name":"Premium","audience":"For larger websites, custom features, and growing organisations."}},"waas":{"start":{"name":"Start","audience":"An affordable professional website for founders, freelancers, and small businesses that want a compact but credible presence online."},"business":{"name":"Business","audience":"For companies that need a complete professional website with more pages, business email, and online bookings."},"premium":{"name":"Premium","audience":"For companies that want a larger website with more pages, more mailboxes, broader integrations, and priority support."}},"hosting":{"essential":{"name":"Essential","audience":"For websites that need to stay reliably online."},"business":{"name":"Business","audience":"For companies where the website is central to the business."},"managed":{"name":"Fully managed","audience":"Hosting and maintenance fully handled - including updates and monitoring."}},"maintenance":{"basic":{"name":"Basic","audience":"For websites that need to stay up to date and secure."},"business":{"name":"Business","audience":"For companies that need to rely on their website."},"custom":{"name":"Custom","audience":"For custom platforms and organisations with specific requirements."}},"features":{"onepage":"Professional one-page site","responsive":"Responsive design","contactForm":"Contact form","basicSeo":"Basic SEO","ssl":"SSL certificate","delivery":"Delivery from five business days","upToFivePages":"Up to five pages","customDesign":"Custom design","portfolio":"Portfolio or services overview","maps":"Google Maps integration","performance":"Performance optimisation","allBusiness":"Everything in Business","morePages":"More pages and content","customFeatures":"Custom features","api":"API integrations available","animations":"More advanced animations","priority":"Priority during development","automaticBackups":"Automatic backups","businessEmail":"Business email","ssd":"Fast SSD storage","emailSupport":"Email support","allEssential":"Everything in Essential","moreStorage":"More storage and speed","uptime":"Uptime monitoring","prioritySupport":"Priority support","yearlyCheck":"Annual performance check","allBusinessHosting":"Everything in Business","updatesIncluded":"Updates and maintenance included","proactive":"Proactive monitoring","fixedContact":"Dedicated contact person","sla":"SLA agreements available","cmsUpdates":"Periodic CMS and plugin updates","backupCheck":"Backup verification","healthCheck":"Monthly health check","allBasic":"Everything in Basic","monitoring":"Uptime and error monitoring","incidentPriority":"Priority during outages","smallEdits":"Minor maintenance and edits (1 hour per month)","quarterlyReport":"Quarterly report","allBusinessMaint":"Everything in Business","slaResponse":"Response times via SLA agreement","devHours":"Fixed number of development hours","directAdmin":"Direct contact with your administrator","waasOnePage":"Professional one-page website","waasResponsive":"Responsive on mobile, tablet, and desktop","waasHostingSsl":"Hosting & SSL","waasAutomaticBackups":"Automatic backups","waasTechnicalMaintenance":"Technical maintenance","waasBasicSeo":"Basic technical SEO","waasContactForm":"Contact form","waasBasicSupport":"Basic support","waasUpToFivePages":"Full business website of up to around 5 pages","waasContactQuoteForm":"Contact and quote form","waasMailboxesIncluded":"Up to {count} business mailboxes included","waasBookingIncluded":"Basic online booking system included","waasStandardSupport":"Standard support","waasSmallContentEdits":"Small content changes","waasUpToTenPages":"Larger website of up to around 10 pages","waasAllBusiness":"Everything in Business where relevant","waasExtendedIntegrations":"Extended integration options","waasMoreContentSupport":"Broader content support","waasPrioritySupport":"Priority support","waasMoreCustomisation":"More room for custom work"},"cta":{"requestQuote":"Request a quote","discussWebsite":"Discuss your website","requestCustom":"Request a custom solution","planIntro":"Schedule an intro call","requestEssential":"Request Essential","requestBusiness":"Request Business","discussOptions":"Discuss the options","chooseBasic":"Choose Basic","chooseBusiness":"Choose Business","discussSituation":"Discuss your situation","viewWebsites":"Explore websites","viewHosting":"Explore hosting","viewMaintenance":"Explore maintenance"},"termsInfo":{"title":"Good to know","items":["All listed prices exclude 21% VAT.","One-time websites are a one-time investment; Website as a Service is a monthly subscription.","Recurring services are available flexible monthly or on a 12-month term.","For Website as a Service, flexible monthly costs €15 per month more than the 12-month rate.","The basic online booking system is included with Business and Premium; with Start it is an add-on.","Hosting is billed annually on a 12-month term; maintenance according to the selected contract.","Subscriptions on a 12-month term can be cancelled afterwards according to the terms.","The final price depends on scope, features, and selected services. You always receive a clear quote in advance.","After delivery, you receive a full walkthrough of your website."]},"addons":{"businessEmail":{"name":"Business email"},"booking":{"name":"Online booking system"}},"industries":{"eyebrow":"Industries","title":"Built around your industry.","intro":"Every package is set up for your line of work. The same three packages, tailored to how your customers search and book.","note":"Don't see your industry? We work with a wide range of small and mid-sized businesses. Tell us what you do and we'll advise which package fits.","examplesLabel":"For example","beauty-barber":{"name":"Beauty & Barber","text":"Appointments, services, and team in one place. Online booking system included with Business and Premium.","examples":["Hairdressers","Barbershops","Hair salons","Nail studios","Beauty salons","Brow studios","Lash studios"]},"restaurant":{"name":"Restaurants","text":"Menu, atmosphere, and online reservations in one professional website.","examples":["Restaurants","Bistros","Lunchrooms","Cafés"]},"automotive":{"name":"Automotive","text":"A clear online presence that shows craftsmanship and generates enquiries.","examples":["Car dealers","Garages","Detailers","Tyre specialists"]},"sport-fitness":{"name":"Sport & Fitness","text":"Classes, rates, and sign-ups presented clearly. Online booking from Business upward.","examples":["Gyms","Fitness studios","Personal trainers","Sports studios"]},"professional-services":{"name":"Professional services","text":"Calm, credible, focused on generating enquiries.","examples":["Consultants","Bookkeeping firms","Professional service providers","Other SMEs"]}},"compare":{"eyebrow":"Comparison","title":"Start, Business, or Premium?","intro":"The differences at a glance, so you can see which package fits.","note":"All listed prices exclude 21% VAT. Page counts are indicative; the exact scope is set out in your quote.","ariaLabel":"Comparison of Website as a Service packages","showAll":"Show full comparison ({count} more)","showLess":"Show less","rows":{"price12":"Price on a 12-month term","priceMonthly":"Flexible monthly","pages":"Pages","responsive":"Responsive design","hosting":"Hosting","ssl":"SSL certificate","backups":"Automatic backups","maintenance":"Technical maintenance","seo":"Basic technical SEO","form":"Form","mailboxes":"Business mailboxes","booking":"Online booking system","content":"Content changes","integrations":"Integrations","support":"Support"},"values":{"start":{"form":"Contact form","content":"On request","integrations":"Basic","support":"Basic support"},"business":{"form":"Contact and quote form","content":"Small changes included","integrations":"Standard integrations","support":"Standard support"},"premium":{"form":"Contact and quote form","content":"Broader content support","integrations":"Extended integrations","support":"Priority support"}}}},"cookies":{"banner":{"title":"Cookies and privacy","text":"We use necessary cookies to make the site work. With your consent, we also measure statistics to improve AxaWeb. Marketing cookies are off by default.","acceptAll":"Accept all","rejectAll":"Reject all","customize":"Customize preferences","save":"Save selection","closePreferences":"Close","policyLink":"More about cookies","ariaLabel":"Cookie consent","preferencesTitle":"Cookie preferences","preferencesIntro":"Choose which categories you allow. Necessary cookies are always active."},"categories":{"necessary":{"title":"Necessary","description":"Required for basic functionality, security, and remembering your cookie choice. Always active.","alwaysOn":"Always active"},"preferences":{"title":"Preferences","description":"For optional functional settings that are not strictly necessary."},"statistics":{"title":"Statistics","description":"Helps us understand how the website is used via Google Analytics 4 and Microsoft Clarity. No advertising cookies."},"marketing":{"title":"Marketing","description":"For future marketing tools such as advertising pixels. Currently not loaded."}},"footer":{"cookieSettings":"Cookie preferences","cookiePolicy":"Cookie Policy"},"page":{"title":"Cookie Policy | AxaWeb","description":"Learn how AxaWeb uses cookies and similar technologies, which categories exist, and how you can change your consent.","h1":"Cookie Policy","intro":"This cookie policy explains which cookies and similar technologies AxaWeb may use, why, and how you manage your choice.","sections":{"what":{"title":"What are cookies?","text":"Cookies are small text files that your browser can store. Similar technologies, such as local storage, can serve the same purpose."},"categories":{"title":"Categories","text":"We distinguish between necessary cookies, preferences, statistics, and marketing. We only load optional statistics tools after your consent."},"tools":{"title":"Which tools may be used?","text":"Depending on your consent, the following tools may be loaded:","items":["Necessary: storage of your cookie consent on this device.","Statistics: Google Analytics 4 (usage metrics) and Microsoft Clarity (session insights; form input masked), only after consent for Statistics.","Marketing: reserved for future tools; not loaded without marketing consent.","Preferences: reserved for optional functional settings."]},"manage":{"title":"Managing consent","text":"You can accept, reject, or later change cookies via Cookie preferences in the footer. Without consent for Statistics or Marketing, those scripts are not loaded."},"privacy":{"title":"Privacy","text":"You can read more about the processing of personal data in the privacy policy."}}}}}</script>
+  <script type="application/json" id="i18n-messages">{"locale":"en","common":{"skipToContent":"Skip to content","nav":{"ariaLabel":"Main navigation","mobileAriaLabel":"Mobile navigation","werk":"Projects","prijzen":"Pricing","werkwijze":"Process","overOns":"About","contact":"Contact","homeAria":"AxaWeb, go to the homepage","menuOpen":"Open menu","menuClose":"Close menu"},"cta":{"requestQuote":"Request a quote","planIntro":"Schedule an intro call","sendMessage":"Send a message","viewWork":"See our work","viewPrices":"See pricing","allProjects":"All projects","viewProject":"View project","moreInfo":"More information"},"breadcrumb":{"ariaLabel":"Breadcrumb","home":"Home"},"footer":{"note":"Websites with character, built with care.","navTitle":"Menu","legalTitle":"Legal","contactTitle":"Contact","privacy":"Privacy Policy","terms":"Terms & Conditions","cookiePolicy":"Cookie Policy","disclaimer":"Disclaimer","cookieSettings":"Cookie preferences","rights":"All rights reserved.","vatNote":"All prices exclude VAT.","kvk":"Chamber of Commerce (KvK) 42034869"},"legal":{"relatedTitle":"Related documents"},"languageSwitcher":{"ariaLabel":"Choose language","nl":"NL","en":"EN"},"case":{"category":"Category","live":"Live","services":"Work","client":"The client","challenge":"The brief","approach":"Our approach","result":"Result","nextProject":"Next project","viewSite":"Visit the website","built":"What we built"},"notFound":{"eyebrow":"404","title":"This page doesn't exist.","text":"The page has moved or no longer exists.","button":"Go to the homepage"}},"form":{"aria":{"form":"Contact form","contactInfo":"Contact details","sending":"The form is being submitted"},"labels":{"name":"Name","company":"Company name","email":"Email address","phone":"Phone number","projectType":"What are you interested in?","message":"Message","privacy":"I agree to the {privacyLink}.","privacyLink":"privacy policy","optional":"(optional)","required":"*"},"placeholders":{"select":"Select an option","message":"Tell us briefly about your business and what you need."},"actions":{"submit":"Send message","submitting":"Sending message…","sending":"Sending…","sent":"Sent"},"status":{"sending":"Sending message…","success":"Thank you! Your enquiry has been received. We'll get back to you as soon as possible.","error":"Something went wrong while sending. Check your connection and try again, or email info@axaweb.nl.","rateLimited":"You've just submitted an enquiry. Please try again in a few minutes.","configError":"The contact form is temporarily unavailable. Feel free to email us at info@axaweb.nl.","activationPending":"Almost ready: confirm the FormSubmit activation link in the inbox of info@axaweb.nl (check spam as well). After that, the form works immediately."},"errors":{"nameRequired":"Please enter your name.","nameTooShort":"Please use at least 2 characters for your name.","emailRequired":"Please enter your email address.","emailInvalid":"Please enter a valid email address.","phoneInvalid":"Please enter a valid phone number (at least 10 digits).","projectRequired":"Please select a type of enquiry.","projectInvalid":"Please select a valid type of enquiry.","messageRequired":"Please enter a message.","messageTooShort":"Please tell us a bit more about your enquiry (at least 20 characters).","messageTooLong":"Your message is too long (maximum 5,000 characters).","privacyRequired":"Please confirm that you agree to the privacy policy."},"options":{"projectTypes":[{"value":"abonnement","label":"Website subscription"},{"value":"eenmalig","label":"Buy a website"},{"value":"webshop","label":"Online shop"},{"value":"maatwerk","label":"Custom build"},{"value":"hosting-onderhoud","label":"Hosting or maintenance"},{"value":"advies","label":"I'd like some advice"},{"value":"anders","label":"Something else"}]},"fallbacks":{"notProvided":"Not provided","unknown":"Unknown"},"email":{"subject":"New enquiry via AxaWeb - {identity}","intro":"A new enquiry has been submitted via the contact form on axaweb.nl.","fields":{"name":"Name","company":"Company name","email":"Email address","phone":"Phone number","projectType":"Interest","budget":"Budget","message":"Message","submittedAt":"Date and time","sourcePage":"Source page"}},"selectPlaceholder":"Select an option","nameRequired":"Please enter your name.","emailRequired":"Please enter your email address.","emailInvalid":"Please enter a valid email address.","phoneInvalid":"Please enter a valid phone number (at least 10 digits).","projectRequired":"Please select a type of enquiry.","messageRequired":"Please enter a message.","privacyRequired":"Please confirm that you agree to the privacy policy.","sending":"Sending message…","success":"Thank you! Your enquiry has been received. We'll get back to you as soon as possible.","error":"Something went wrong while sending. Check your connection and try again, or email info@axaweb.nl."},"cookies":{"banner":{"title":"Cookies and privacy","text":"We use necessary cookies to make the site work. With your consent, we also measure statistics to improve AxaWeb. Marketing cookies are off by default.","acceptAll":"Accept all","rejectAll":"Reject all","customize":"Customize preferences","save":"Save selection","closePreferences":"Close","policyLink":"More about cookies","ariaLabel":"Cookie consent","preferencesTitle":"Cookie preferences","preferencesIntro":"Choose which categories you allow. Necessary cookies are always active."},"categories":{"necessary":{"title":"Necessary","description":"Required for basic functionality, security, and remembering your cookie choice. Always active.","alwaysOn":"Always active"},"preferences":{"title":"Preferences","description":"For optional functional settings that are not strictly necessary."},"statistics":{"title":"Statistics","description":"Helps us understand how the website is used via Google Analytics 4 and Microsoft Clarity. No advertising cookies."},"marketing":{"title":"Marketing","description":"For future marketing tools such as advertising pixels. Currently not loaded."}},"footer":{"cookieSettings":"Cookie preferences","cookiePolicy":"Cookie Policy"},"page":{"title":"Cookie Policy | AxaWeb","description":"Learn how AxaWeb uses cookies and similar technologies, which categories exist, and how you can change your consent.","h1":"Cookie Policy","intro":"This cookie policy explains which cookies and similar technologies AxaWeb may use, why, and how you manage your choice.","sections":{"what":{"title":"What are cookies?","text":"Cookies are small text files that your browser can store. Similar technologies, such as local storage, can serve the same purpose."},"categories":{"title":"Categories","text":"We distinguish between necessary cookies, preferences, statistics, and marketing. We only load optional statistics tools after your consent."},"tools":{"title":"Which tools may be used?","text":"Depending on your consent, the following tools may be loaded:","items":["Necessary: storage of your cookie consent on this device.","Statistics: Google Analytics 4 (usage metrics) and Microsoft Clarity (session insights; form input masked), only after consent for Statistics.","Marketing: reserved for future tools; not loaded without marketing consent.","Preferences: reserved for optional functional settings."]},"manage":{"title":"Managing consent","text":"You can accept, reject, or later change cookies via Cookie preferences in the footer. Without consent for Statistics or Marketing, those scripts are not loaded."},"privacy":{"title":"Privacy","text":"You can read more about the processing of personal data in the privacy policy."}}}}}</script>
 </head>
-<body data-page="packages">
+<body data-page="pakketten">
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <div class="app-shell">
   <header class="site-header" data-header>
-    <span class="scroll-progress" data-scroll-progress aria-hidden="true"></span>
     <div class="container site-header__inner">
-      <a class="site-header__logo" href="/en" aria-label="AxaWeb home">
-        <img src="/logo.png?v=5" srcset="/logo.png?v=5 1x, /logo@2x.png?v=5 2x" alt="AxaWeb" width="320" height="59" decoding="async" />
-      </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/en/services">Services</a>
-        <a href="/en/packages" aria-current="page" class="is-active">Packages</a>
-        <a href="/en/projects">Projects</a>
-        <a href="/en/contact">Contact</a>
-      </nav>
+      <a class="site-header__logo" href="/en" aria-label="AxaWeb, go to the homepage"><img src="/logo.png?v=5" srcset="/logo.png?v=5 1x, /logo@2x.png?v=5 2x" alt="AxaWeb" width="320" height="59" decoding="async" /></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/en/projects">Projects</a><a href="/en/packages" aria-current="page">Pricing</a><a href="/en#werkwijze">Process</a><a href="/en/about">About</a><a href="/en/contact">Contact</a></nav>
       <div class="site-header__actions">
-        <div class="language-switcher" data-language-switcher data-enabled="true" aria-hidden="false">
-        <nav aria-label="Choose language">
-          <a href="/pakketten" data-locale="nl" hreflang="nl">NL</a>
-          <span class="language-switcher__sep" aria-hidden="true">|</span>
-          <a href="/en/packages" data-locale="en" hreflang="en" aria-current="true" aria-disabled="false">EN</a>
-        </nav>
-      </div>
-        <a class="btn btn--primary site-header__cta" href="/en/quote">Request a quote</a>
+        <nav class="lang-switch" data-language-switcher data-enabled="true" aria-label="Choose language"><a href="/pakketten" data-locale="nl" hreflang="nl">NL</a><span aria-hidden="true">/</span><a href="/en/packages" data-locale="en" hreflang="en" aria-current="true">EN</a></nav>
+        <a class="btn btn--primary btn--on-dark btn--sm site-header__cta" href="/en/quote"><span class="btn__label">Request a quote</span><span class="btn__icon" aria-hidden="true"><svg class="btn__arrows" width="50" height="20" viewBox="0 0 66 43" aria-hidden="true" focusable="false"><g fill="none" fill-rule="evenodd"><path class="btn__arrow btn__arrow--1" d="M40.1543933,3.89485454 L43.9763149,0.139296592 C44.1708311,-0.0518420739 44.4826329,-0.0518571125 44.6771675,0.139262789 L65.6916134,20.7848311 C66.0855801,21.1718824 66.0911863,21.8050225 65.704135,22.1989893 C65.7000188,22.2031791 65.6958657,22.2073326 65.6916762,22.2114492 L44.677098,42.8607841 C44.4825957,43.0519059 44.1708242,43.0519358 43.9762853,42.8608513 L40.1545186,39.1069479 C39.9575152,38.9134427 39.9546793,38.5968729 40.1481845,38.3998695 C40.1502893,38.3977268 40.1524132,38.395603 40.1545562,38.3934985 L56.9937789,21.8567812 C57.1908028,21.6632968 57.193672,21.3467273 57.0001876,21.1497035 C56.9980647,21.1475418 56.9959223,21.1453995 56.9937605,21.1432767 L40.1545208,4.60825197 C39.9574869,4.41477773 39.9546013,4.09820839 40.1480756,3.90117456 C40.1501626,3.89904911 40.1522686,3.89694235 40.1543933,3.89485454 Z"/><path class="btn__arrow btn__arrow--2" d="M20.1543933,3.89485454 L23.9763149,0.139296592 C24.1708311,-0.0518420739 24.4826329,-0.0518571125 24.6771675,0.139262789 L45.6916134,20.7848311 C46.0855801,21.1718824 46.0911863,21.8050225 45.704135,22.1989893 C45.7000188,22.2031791 45.6958657,22.2073326 45.6916762,22.2114492 L24.677098,42.8607841 C24.4825957,43.0519059 24.1708242,43.0519358 23.9762853,42.8608513 L20.1545186,39.1069479 C19.9575152,38.9134427 19.9546793,38.5968729 20.1481845,38.3998695 C20.1502893,38.3977268 20.1524132,38.395603 20.1545562,38.3934985 L36.9937789,21.8567812 C37.1908028,21.6632968 37.193672,21.3467273 37.0001876,21.1497035 C36.9980647,21.1475418 36.9959223,21.1453995 36.9937605,21.1432767 L20.1545208,4.60825197 C19.9574869,4.41477773 19.9546013,4.09820839 20.1480756,3.90117456 C20.1501626,3.89904911 20.1522686,3.89694235 20.1543933,3.89485454 Z"/><path class="btn__arrow btn__arrow--3" d="M0.154393339,3.89485454 L3.97631488,0.139296592 C4.17083111,-0.0518420739 4.48263286,-0.0518571125 4.67716753,0.139262789 L25.6916134,20.7848311 C26.0855801,21.1718824 26.0911863,21.8050225 25.704135,22.1989893 C25.7000188,22.2031791 25.6958657,22.2073326 25.6916762,22.2114492 L4.67709797,42.8607841 C4.48259567,43.0519059 4.17082418,43.0519358 3.97628526,42.8608513 L0.154518591,39.1069479 C-0.0424848215,38.9134427 -0.0453206733,38.5968729 0.148184538,38.3998695 C0.150289256,38.3977268 0.152413239,38.395603 0.154556228,38.3934985 L16.9937789,21.8567812 C17.1908028,21.6632968 17.193672,21.3467273 17.0001876,21.1497035 C16.9980647,21.1475418 16.9959223,21.1453995 16.9937605,21.1432767 L0.15452076,4.60825197 C-0.0425130651,4.41477773 -0.0453986756,4.09820839 0.148075568,3.90117456 C0.150162624,3.89904911 0.152268631,3.89694235 0.154393339,3.89485454 Z"/></g></svg></span></a>
         <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
           <span class="menu-toggle__bars" aria-hidden="true"></span>
         </button>
       </div>
     </div>
+    <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="Mobile navigation" hidden>
+      <div class="mobile-nav__links"><a href="/en/projects">Projects</a><a href="/en/packages" aria-current="page">Pricing</a><a href="/en#werkwijze">Process</a><a href="/en/about">About</a><a href="/en/contact">Contact</a></div>
+      <a class="btn btn--primary" href="/en/quote"><span class="btn__label">Request a quote</span><span class="btn__icon" aria-hidden="true"><svg class="btn__arrows" width="50" height="20" viewBox="0 0 66 43" aria-hidden="true" focusable="false"><g fill="none" fill-rule="evenodd"><path class="btn__arrow btn__arrow--1" d="M40.1543933,3.89485454 L43.9763149,0.139296592 C44.1708311,-0.0518420739 44.4826329,-0.0518571125 44.6771675,0.139262789 L65.6916134,20.7848311 C66.0855801,21.1718824 66.0911863,21.8050225 65.704135,22.1989893 C65.7000188,22.2031791 65.6958657,22.2073326 65.6916762,22.2114492 L44.677098,42.8607841 C44.4825957,43.0519059 44.1708242,43.0519358 43.9762853,42.8608513 L40.1545186,39.1069479 C39.9575152,38.9134427 39.9546793,38.5968729 40.1481845,38.3998695 C40.1502893,38.3977268 40.1524132,38.395603 40.1545562,38.3934985 L56.9937789,21.8567812 C57.1908028,21.6632968 57.193672,21.3467273 57.0001876,21.1497035 C56.9980647,21.1475418 56.9959223,21.1453995 56.9937605,21.1432767 L40.1545208,4.60825197 C39.9574869,4.41477773 39.9546013,4.09820839 40.1480756,3.90117456 C40.1501626,3.89904911 40.1522686,3.89694235 40.1543933,3.89485454 Z"/><path class="btn__arrow btn__arrow--2" d="M20.1543933,3.89485454 L23.9763149,0.139296592 C24.1708311,-0.0518420739 24.4826329,-0.0518571125 24.6771675,0.139262789 L45.6916134,20.7848311 C46.0855801,21.1718824 46.0911863,21.8050225 45.704135,22.1989893 C45.7000188,22.2031791 45.6958657,22.2073326 45.6916762,22.2114492 L24.677098,42.8607841 C24.4825957,43.0519059 24.1708242,43.0519358 23.9762853,42.8608513 L20.1545186,39.1069479 C19.9575152,38.9134427 19.9546793,38.5968729 20.1481845,38.3998695 C20.1502893,38.3977268 20.1524132,38.395603 20.1545562,38.3934985 L36.9937789,21.8567812 C37.1908028,21.6632968 37.193672,21.3467273 37.0001876,21.1497035 C36.9980647,21.1475418 36.9959223,21.1453995 36.9937605,21.1432767 L20.1545208,4.60825197 C19.9574869,4.41477773 19.9546013,4.09820839 20.1480756,3.90117456 C20.1501626,3.89904911 20.1522686,3.89694235 20.1543933,3.89485454 Z"/><path class="btn__arrow btn__arrow--3" d="M0.154393339,3.89485454 L3.97631488,0.139296592 C4.17083111,-0.0518420739 4.48263286,-0.0518571125 4.67716753,0.139262789 L25.6916134,20.7848311 C26.0855801,21.1718824 26.0911863,21.8050225 25.704135,22.1989893 C25.7000188,22.2031791 25.6958657,22.2073326 25.6916762,22.2114492 L4.67709797,42.8607841 C4.48259567,43.0519059 4.17082418,43.0519358 3.97628526,42.8608513 L0.154518591,39.1069479 C-0.0424848215,38.9134427 -0.0453206733,38.5968729 0.148184538,38.3998695 C0.150289256,38.3977268 0.152413239,38.395603 0.154556228,38.3934985 L16.9937789,21.8567812 C17.1908028,21.6632968 17.193672,21.3467273 17.0001876,21.1497035 C16.9980647,21.1475418 16.9959223,21.1453995 16.9937605,21.1432767 L0.15452076,4.60825197 C-0.0425130651,4.41477773 -0.0453986756,4.09820839 0.148075568,3.90117456 C0.150162624,3.89904911 0.152268631,3.89694235 0.154393339,3.89485454 Z"/></g></svg></span></a>
+    </nav>
   </header>
 
-  <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="Mobile navigation" hidden>
-    <a href="/en/services">Services</a>
-        <a href="/en/packages" aria-current="page" class="is-active">Packages</a>
-        <a href="/en/projects">Projects</a>
-        <a href="/en/contact">Contact</a>
-    <a class="btn btn--primary" href="/en/quote">Request a quote</a>
-  </nav>
-
-  <div class="app-shell__scroll" data-scroll-root>
-
   <main id="main">
-    <section class="page-head page-head--center" aria-labelledby="page-title">
-      <div class="page-head__inner">
-        <nav class="page-head__breadcrumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><span aria-current="page">Packages</span></nav>
-        <p class="section__eyebrow">Packages</p>
-        <h1 id="page-title" class="page-head__title">All packages and prices in one place.</h1>
-        <p class="page-head__text">From a first website to hosting and maintenance: every package has a clear price and scope. Recurring services run monthly or on a 12-month term; all prices exclude 21% VAT.</p>
-      </div>
-    </section>
-
-    <section class="section section--alt" id="websites" aria-labelledby="websites-title" data-pricing-hub>
+    <section class="page-head" aria-labelledby="page-title">
       <div class="container">
-        <header class="section__header section__header--center reveal">
-          <p class="section__eyebrow">Websites</p>
-          <h2 id="websites-title" class="section__title">Choose the model that fits.</h2>
-          <p class="section__intro">One-time development or Website as a Service - you decide how to start.</p>
-        </header>
         
-        <div class="pricing-choice" data-pricing-choice>
-          <div class="pricing-choice__intro reveal">
-            <p class="pricing-choice__prompt" id="pricing-model-prompt">Choose how you’d like to build your website</p>
-            <p class="pricing-choice__text">Select a one-time investment or a monthly subscription.</p>
-            <p class="pricing-choice__hint">Choose an option</p>
-          </div>
-          <div
-            class="pricing-choice__control segmented segmented--choice"
-            role="radiogroup"
-            aria-labelledby="pricing-model-prompt"
-            aria-label="Choose how you want to build your website"
-            data-pricing-model
-          >
-            <button type="button" class="segmented__btn" role="radio" aria-checked="false" data-model="one-time" tabindex="0">
-              <span class="pricing-choice__radio" aria-hidden="true"></span>
-              <span class="segmented__label">One-time website</span>
-            </button>
-            <button type="button" class="segmented__btn" role="radio" aria-checked="false" data-model="waas" tabindex="0">
-              <span class="pricing-choice__radio" aria-hidden="true"></span>
-              <span class="segmented__label">Website as a Service</span>
-              <span class="segmented__badge">Recommended</span>
-            </button>
-          </div>
-          <p class="pricing-choice__empty" data-pricing-empty>Packages will appear once you choose a model.</p>
+        <p class="section-label">Pricing</p>
+        <h1 id="page-title" class="page-head__title">Choose how to get started.</h1>
+        <p class="page-head__text">Take your website as a subscription or buy it outright. Then pick the plan that fits.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight pricing" aria-label="Pricing" data-pricing>
+      <div class="container">
+        <div class="model-switch" role="tablist" aria-label="Choose how to buy">
+          <a class="model-switch__option" href="#abonnement" id="tab-abonnement" role="tab" aria-controls="abonnement" aria-selected="true" data-model-tab="abonnement">
+            <span class="model-switch__name">Website subscription</span>
+            <span class="model-switch__price">from <strong>€19.95</strong> per month</span>
+          </a>
+          <a class="model-switch__option" href="#kopen" id="tab-kopen" role="tab" aria-controls="kopen" aria-selected="false" data-model-tab="kopen">
+            <span class="model-switch__name">Buy a website</span>
+            <span class="model-switch__price">from <strong>€295</strong> one-time</span>
+          </a>
         </div>
 
-        <div class="pricing-panels">
-          <div class="pricing-panel" data-pricing-panel="one-time" hidden>
-            <header class="section__header section__header--center reveal">
-              <p class="section__eyebrow">One-time Website</p>
-              <h3 class="section__title">Websites with a fixed starting price.</h3>
-              <p class="section__intro">A one-time investment to design and build your website.</p>
-            </header>
-            <div class="pricing stagger" data-pricing-grid>
-        <article class="pricing-card reveal">
-          
-          <h3 class="pricing-card__name">Start</h3>
-          <div class="pricing-card__pricing">
-            <p class="pricing-card__price">€495</p>
-            <p class="pricing-card__meta">One-time investment</p>
-            <p class="pricing-card__vat">Excl. 21% VAT</p>
-          </div>
-          <p class="pricing-card__audience">For startups and small businesses.</p>
-          <ul class="pricing-card__list">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Professional one-page site</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Responsive design</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Contact form</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Basic SEO</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>SSL certificate</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Delivery from five business days</span></li>
-          </ul>
-          <a class="btn btn--secondary btn--full" href="/en/quote">Request a quote</a>
-        </article>
-        <article class="pricing-card pricing-card--featured reveal">
-          <span class="pricing-card__badge">Most chosen</span>
-          <h3 class="pricing-card__name">Business</h3>
-          <div class="pricing-card__pricing">
-            <p class="pricing-card__price">€795</p>
-            <p class="pricing-card__meta">One-time investment</p>
-            <p class="pricing-card__vat">Excl. 21% VAT</p>
-          </div>
-          <p class="pricing-card__audience">For companies that need a broader, more credible web presence.</p>
-          <ul class="pricing-card__list">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Up to five pages</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Custom design</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Portfolio or services overview</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Google Maps integration</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Basic SEO</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Performance optimisation</span></li>
-          </ul>
-          <a class="btn btn--primary btn--full" href="/en/quote">Discuss your website</a>
-        </article>
-        <article class="pricing-card reveal">
-          
-          <h3 class="pricing-card__name">Premium</h3>
-          <div class="pricing-card__pricing">
-            <p class="pricing-card__price">€1,595</p>
-            <p class="pricing-card__meta">One-time investment</p>
-            <p class="pricing-card__vat">Excl. 21% VAT</p>
-          </div>
-          <p class="pricing-card__audience">For larger websites, custom features, and growing organisations.</p>
-          <ul class="pricing-card__list">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Everything in Business</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>More pages and content</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Custom features</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>API integrations available</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>More advanced animations</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Priority during development</span></li>
-          </ul>
-          <a class="btn btn--secondary btn--full" href="/en/quote">Request a custom solution</a>
-        </article>
+        <div class="model-panel is-active" id="abonnement" role="tabpanel" aria-labelledby="tab-abonnement" data-model-panel="abonnement">
+          <div class="model-panel__head">
+            <div>
+              <h2 class="model-panel__title">Website subscription</h2>
+              <p class="model-panel__text">A professional website for a fixed monthly fee. Hosting, SSL and maintenance are included.</p>
             </div>
-            <p class="pricing-note reveal">All prices exclude 21% VAT. The final price depends on scope, features, and selected services. You always receive a clear quote in advance.</p>
-            <div class="section__footer reveal">
-              <a class="btn btn--secondary" href="/websites">Explore websites</a>
-            </div>
-          </div>
-
-          <div class="pricing-panel" data-pricing-panel="waas" hidden>
-            <header class="section__header section__header--center reveal">
-              <p class="section__eyebrow">Website as a Service</p>
-              <h3 class="section__title">Three packages, one fixed monthly fee.</h3>
-              <p class="section__intro">Website, hosting, and maintenance in one subscription. Choose Start, Business, or Premium.</p>
-            </header>
-            <div class="pricing-toolbar reveal">
-        <div
-          class="segmented"
-          role="radiogroup"
-          aria-label="Choose contract length"
-          data-pricing-terms
-          data-group="waas"
-          data-default-term="12"
-        >
-          <button
-            type="button"
-            class="segmented__btn"
-            role="radio"
-            aria-checked="false"
-            data-term="monthly"
-            tabindex="-1"
-          >
-            <span class="segmented__label">Flexible monthly</span>
             
-          </button>
-          <button
-            type="button"
-            class="segmented__btn is-active"
-            role="radio"
-            aria-checked="true"
-            data-term="12"
-            tabindex="0"
-          >
-            <span class="segmented__label">12 months</span>
-            <span class="segmented__badge">Best value</span>
-          </button>
-        </div></div>
-            <div class="pricing pricing--waas stagger" data-pricing-grid data-catalog="waas">
-        <article
-          class="pricing-card reveal"
-          data-pricing-card
-          data-catalog="waas"
-          data-plan="start"
-          data-prices='{&quot;12&quot;:39.5,&quot;monthly&quot;:54.5}'
-          data-monthly="54.5"
-        >
-          
-          <div class="pricing-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></svg></div>
-          <h3 class="pricing-card__name">Start</h3>
-          <div class="pricing-card__pricing">
-            <p class="pricing-card__from">From</p>
-            <p class="pricing-card__price">
-              <span data-price-display>€39.50</span>
-              <span class="pricing-card__period">/ month</span>
-            </p>
-            <p class="pricing-card__savings" data-savings >Save €180 per year</p>
-            <p class="pricing-card__vat">Excl. 21% VAT</p>
+            <fieldset class="term-switch" data-term-switch>
+              <legend class="visually-hidden">Contract term</legend>
+              <label class="term-switch__option"><input type="radio" name="term" value="12" checked /><span>12-month contract</span></label><label class="term-switch__option"><input type="radio" name="term" value="monthly" /><span>Cancel monthly</span></label>
+            </fieldset>
           </div>
-          <p class="pricing-card__audience">An affordable professional website for founders, freelancers, and small businesses that want a compact but credible presence online.</p>
-          <ul class="pricing-card__list">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Professional one-page website</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Responsive on mobile, tablet, and desktop</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Hosting &amp; SSL</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Automatic backups</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Technical maintenance</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Basic technical SEO</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Contact form</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Basic support</span></li>
-          </ul>
-          <div class="pricing-card__addons">
-            <p class="pricing-card__addons-title">Optional extras</p>
-            <ul class="pricing-card__addon-list">
-              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> <span>Business email <em>+€7.50 one-off</em></span></li>
-              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> <span>Online booking system <em>+€7.50 / month</em></span></li>
-            </ul>
+          <p class="model-panel__explain">The contract term is the minimum length of your subscription. Either way, the price is an amount per month.</p>
+          <div class="plans">
+            <article class="plan" data-pricing-card>
+              <div class="plan__head">
+                <h3 class="plan__name">Start</h3>
+                
+              </div>
+              <p class="plan__price">
+                <span class="plan__from">From</span>
+                <strong class="plan__amount" data-term-text data-12="€19.95" data-monthly="€24.95">€19.95</strong>
+                <span class="plan__unit">per month</span>
+              </p>
+              <p class="plan__term" data-term-text data-12="with a 12-month contract" data-monthly="cancel monthly">with a 12-month contract</p>
+              <ul class="plan__features"><li>1 page</li><li>Professional web design</li><li>Hosting, SSL and technical maintenance</li><li>Responsive design</li><li>Contact form</li><li>Basic SEO</li><li>Business email optional</li><li>Booking system optional</li><li>Standard support</li></ul>
+              <a class="btn btn--secondary btn--slant plan__cta" href="/en/quote?model=abonnement&pakket=start&looptijd=12" data-term-href data-12="/en/quote?model=abonnement&pakket=start&looptijd=12" data-monthly="/en/quote?model=abonnement&pakket=start&looptijd=monthly"><span class="btn__label">Choose Start</span></a>
+            </article>
+            <article class="plan plan--recommended" data-pricing-card>
+              <div class="plan__head">
+                <h3 class="plan__name">Business</h3>
+                <span class="plan__flag">Recommended</span>
+              </div>
+              <p class="plan__price">
+                <span class="plan__from">From</span>
+                <strong class="plan__amount" data-term-text data-12="€29.95" data-monthly="€34.95">€29.95</strong>
+                <span class="plan__unit">per month</span>
+              </p>
+              <p class="plan__term" data-term-text data-12="with a 12-month contract" data-monthly="cancel monthly">with a 12-month contract</p>
+              <ul class="plan__features"><li>Up to 5 pages</li><li>Professional web design</li><li>Hosting, SSL and technical maintenance</li><li>Responsive design</li><li>Contact form</li><li>Basic SEO</li><li>Up to 3 mailboxes</li><li>Booking system included</li><li>Standard support</li></ul>
+              <a class="btn btn--primary plan__cta" href="/en/quote?model=abonnement&pakket=business&looptijd=12" data-term-href data-12="/en/quote?model=abonnement&pakket=business&looptijd=12" data-monthly="/en/quote?model=abonnement&pakket=business&looptijd=monthly"><span class="btn__label">Choose Business</span><span class="btn__icon" aria-hidden="true"><svg class="btn__arrows" width="50" height="20" viewBox="0 0 66 43" aria-hidden="true" focusable="false"><g fill="none" fill-rule="evenodd"><path class="btn__arrow btn__arrow--1" d="M40.1543933,3.89485454 L43.9763149,0.139296592 C44.1708311,-0.0518420739 44.4826329,-0.0518571125 44.6771675,0.139262789 L65.6916134,20.7848311 C66.0855801,21.1718824 66.0911863,21.8050225 65.704135,22.1989893 C65.7000188,22.2031791 65.6958657,22.2073326 65.6916762,22.2114492 L44.677098,42.8607841 C44.4825957,43.0519059 44.1708242,43.0519358 43.9762853,42.8608513 L40.1545186,39.1069479 C39.9575152,38.9134427 39.9546793,38.5968729 40.1481845,38.3998695 C40.1502893,38.3977268 40.1524132,38.395603 40.1545562,38.3934985 L56.9937789,21.8567812 C57.1908028,21.6632968 57.193672,21.3467273 57.0001876,21.1497035 C56.9980647,21.1475418 56.9959223,21.1453995 56.9937605,21.1432767 L40.1545208,4.60825197 C39.9574869,4.41477773 39.9546013,4.09820839 40.1480756,3.90117456 C40.1501626,3.89904911 40.1522686,3.89694235 40.1543933,3.89485454 Z"/><path class="btn__arrow btn__arrow--2" d="M20.1543933,3.89485454 L23.9763149,0.139296592 C24.1708311,-0.0518420739 24.4826329,-0.0518571125 24.6771675,0.139262789 L45.6916134,20.7848311 C46.0855801,21.1718824 46.0911863,21.8050225 45.704135,22.1989893 C45.7000188,22.2031791 45.6958657,22.2073326 45.6916762,22.2114492 L24.677098,42.8607841 C24.4825957,43.0519059 24.1708242,43.0519358 23.9762853,42.8608513 L20.1545186,39.1069479 C19.9575152,38.9134427 19.9546793,38.5968729 20.1481845,38.3998695 C20.1502893,38.3977268 20.1524132,38.395603 20.1545562,38.3934985 L36.9937789,21.8567812 C37.1908028,21.6632968 37.193672,21.3467273 37.0001876,21.1497035 C36.9980647,21.1475418 36.9959223,21.1453995 36.9937605,21.1432767 L20.1545208,4.60825197 C19.9574869,4.41477773 19.9546013,4.09820839 20.1480756,3.90117456 C20.1501626,3.89904911 20.1522686,3.89694235 20.1543933,3.89485454 Z"/><path class="btn__arrow btn__arrow--3" d="M0.154393339,3.89485454 L3.97631488,0.139296592 C4.17083111,-0.0518420739 4.48263286,-0.0518571125 4.67716753,0.139262789 L25.6916134,20.7848311 C26.0855801,21.1718824 26.0911863,21.8050225 25.704135,22.1989893 C25.7000188,22.2031791 25.6958657,22.2073326 25.6916762,22.2114492 L4.67709797,42.8607841 C4.48259567,43.0519059 4.17082418,43.0519358 3.97628526,42.8608513 L0.154518591,39.1069479 C-0.0424848215,38.9134427 -0.0453206733,38.5968729 0.148184538,38.3998695 C0.150289256,38.3977268 0.152413239,38.395603 0.154556228,38.3934985 L16.9937789,21.8567812 C17.1908028,21.6632968 17.193672,21.3467273 17.0001876,21.1497035 C16.9980647,21.1475418 16.9959223,21.1453995 16.9937605,21.1432767 L0.15452076,4.60825197 C-0.0425130651,4.41477773 -0.0453986756,4.09820839 0.148075568,3.90117456 C0.150162624,3.89904911 0.152268631,3.89694235 0.154393339,3.89485454 Z"/></g></svg></span></a>
+            </article>
+            <article class="plan" data-pricing-card>
+              <div class="plan__head">
+                <h3 class="plan__name">Premium</h3>
+                
+              </div>
+              <p class="plan__price">
+                <span class="plan__from">From</span>
+                <strong class="plan__amount" data-term-text data-12="€39.95" data-monthly="€44.95">€39.95</strong>
+                <span class="plan__unit">per month</span>
+              </p>
+              <p class="plan__term" data-term-text data-12="with a 12-month contract" data-monthly="cancel monthly">with a 12-month contract</p>
+              <ul class="plan__features"><li>Up to 10 pages</li><li>Professional web design</li><li>Hosting, SSL and technical maintenance</li><li>Responsive design</li><li>Contact form</li><li>Extended SEO</li><li>Up to 8 mailboxes</li><li>Booking system included</li><li>Priority support</li></ul>
+              <a class="btn btn--secondary btn--slant plan__cta" href="/en/quote?model=abonnement&pakket=premium&looptijd=12" data-term-href data-12="/en/quote?model=abonnement&pakket=premium&looptijd=12" data-monthly="/en/quote?model=abonnement&pakket=premium&looptijd=monthly"><span class="btn__label">Choose Premium</span></a>
+            </article>
           </div>
-          <a class="btn btn--secondary btn--full" href="/en/contact">Schedule an intro call</a>
-        </article>
-        <article
-          class="pricing-card pricing-card--featured reveal"
-          data-pricing-card
-          data-catalog="waas"
-          data-plan="business"
-          data-prices='{&quot;12&quot;:59,&quot;monthly&quot;:74}'
-          data-monthly="74"
-        >
-          <span class="pricing-card__badge">Most chosen</span>
-          <div class="pricing-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></div>
-          <h3 class="pricing-card__name">Business</h3>
-          <div class="pricing-card__pricing">
-            <p class="pricing-card__from">From</p>
-            <p class="pricing-card__price">
-              <span data-price-display>€59</span>
-              <span class="pricing-card__period">/ month</span>
-            </p>
-            <p class="pricing-card__savings" data-savings >Save €180 per year</p>
-            <p class="pricing-card__vat">Excl. 21% VAT</p>
-          </div>
-          <p class="pricing-card__audience">For companies that need a complete professional website with more pages, business email, and online bookings.</p>
-          <ul class="pricing-card__list">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Full business website of up to around 5 pages</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Responsive on mobile, tablet, and desktop</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Hosting &amp; SSL</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Automatic backups</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Technical maintenance</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Basic technical SEO</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Contact and quote form</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Up to 3 business mailboxes included</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Basic online booking system included</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Standard support</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Small content changes</span></li>
-          </ul>
-          <a class="btn btn--primary btn--full" href="/en/contact">Schedule an intro call</a>
-        </article>
-        <article
-          class="pricing-card reveal"
-          data-pricing-card
-          data-catalog="waas"
-          data-plan="premium"
-          data-prices='{&quot;12&quot;:79,&quot;monthly&quot;:94}'
-          data-monthly="94"
-        >
-          
-          <div class="pricing-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></div>
-          <h3 class="pricing-card__name">Premium</h3>
-          <div class="pricing-card__pricing">
-            <p class="pricing-card__from">From</p>
-            <p class="pricing-card__price">
-              <span data-price-display>€79</span>
-              <span class="pricing-card__period">/ month</span>
-            </p>
-            <p class="pricing-card__savings" data-savings >Save €180 per year</p>
-            <p class="pricing-card__vat">Excl. 21% VAT</p>
-          </div>
-          <p class="pricing-card__audience">For companies that want a larger website with more pages, more mailboxes, broader integrations, and priority support.</p>
-          <ul class="pricing-card__list">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Larger website of up to around 10 pages</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Everything in Business where relevant</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Up to 8 business mailboxes included</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Basic online booking system included</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Extended integration options</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Broader content support</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Priority support</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>More room for custom work</span></li>
-          </ul>
-          <a class="btn btn--secondary btn--full" href="/en/contact">Schedule an intro call</a>
-        </article>
+          <p class="plans__note">No one-time development costs for a standard website. All prices are starting prices, excluding 21% VAT.</p>
+        </div>
+
+        <div class="model-panel" id="kopen" role="tabpanel" aria-labelledby="tab-kopen" data-model-panel="kopen">
+          <div class="model-panel__head">
+            <div>
+              <h2 class="model-panel__title">Buy a website</h2>
+              <p class="model-panel__text">You pay once for your website. Hosting, email and maintenance are added separately.</p>
             </div>
-            <p class="pricing-note reveal">Prices are per month and exclude 21% VAT. A 12-month term gives you the best rate; flexible monthly costs €15 per month more. Add-ons and exact scope are set out in your quote. Website as a Service has specific terms on ownership, transfer, and termination. See our Terms &amp; Conditions for details.</p>
           </div>
+          <div class="plans">
+            <article class="plan" data-pricing-card>
+              <div class="plan__head">
+                <h3 class="plan__name">Start</h3>
+                
+              </div>
+              <p class="plan__price">
+                <span class="plan__from">From</span>
+                <strong class="plan__amount">€295</strong>
+                <span class="plan__unit">one-time</span>
+              </p>
+              
+              <ul class="plan__features"><li>Professional one-page website</li><li>Responsive design</li><li>Contact form</li><li>Basic SEO</li></ul>
+              <a class="btn btn--secondary btn--slant plan__cta" href="/en/quote?model=eenmalig&pakket=start"><span class="btn__label">Choose Start</span></a>
+            </article>
+            <article class="plan plan--recommended" data-pricing-card>
+              <div class="plan__head">
+                <h3 class="plan__name">Business</h3>
+                <span class="plan__flag">Recommended</span>
+              </div>
+              <p class="plan__price">
+                <span class="plan__from">From</span>
+                <strong class="plan__amount">€495</strong>
+                <span class="plan__unit">one-time</span>
+              </p>
+              
+              <ul class="plan__features"><li>Business website up to 5 pages</li><li>Professional web design</li><li>Responsive design</li><li>Basic SEO</li><li>Contact form</li></ul>
+              <a class="btn btn--primary plan__cta" href="/en/quote?model=eenmalig&pakket=business"><span class="btn__label">Choose Business</span><span class="btn__icon" aria-hidden="true"><svg class="btn__arrows" width="50" height="20" viewBox="0 0 66 43" aria-hidden="true" focusable="false"><g fill="none" fill-rule="evenodd"><path class="btn__arrow btn__arrow--1" d="M40.1543933,3.89485454 L43.9763149,0.139296592 C44.1708311,-0.0518420739 44.4826329,-0.0518571125 44.6771675,0.139262789 L65.6916134,20.7848311 C66.0855801,21.1718824 66.0911863,21.8050225 65.704135,22.1989893 C65.7000188,22.2031791 65.6958657,22.2073326 65.6916762,22.2114492 L44.677098,42.8607841 C44.4825957,43.0519059 44.1708242,43.0519358 43.9762853,42.8608513 L40.1545186,39.1069479 C39.9575152,38.9134427 39.9546793,38.5968729 40.1481845,38.3998695 C40.1502893,38.3977268 40.1524132,38.395603 40.1545562,38.3934985 L56.9937789,21.8567812 C57.1908028,21.6632968 57.193672,21.3467273 57.0001876,21.1497035 C56.9980647,21.1475418 56.9959223,21.1453995 56.9937605,21.1432767 L40.1545208,4.60825197 C39.9574869,4.41477773 39.9546013,4.09820839 40.1480756,3.90117456 C40.1501626,3.89904911 40.1522686,3.89694235 40.1543933,3.89485454 Z"/><path class="btn__arrow btn__arrow--2" d="M20.1543933,3.89485454 L23.9763149,0.139296592 C24.1708311,-0.0518420739 24.4826329,-0.0518571125 24.6771675,0.139262789 L45.6916134,20.7848311 C46.0855801,21.1718824 46.0911863,21.8050225 45.704135,22.1989893 C45.7000188,22.2031791 45.6958657,22.2073326 45.6916762,22.2114492 L24.677098,42.8607841 C24.4825957,43.0519059 24.1708242,43.0519358 23.9762853,42.8608513 L20.1545186,39.1069479 C19.9575152,38.9134427 19.9546793,38.5968729 20.1481845,38.3998695 C20.1502893,38.3977268 20.1524132,38.395603 20.1545562,38.3934985 L36.9937789,21.8567812 C37.1908028,21.6632968 37.193672,21.3467273 37.0001876,21.1497035 C36.9980647,21.1475418 36.9959223,21.1453995 36.9937605,21.1432767 L20.1545208,4.60825197 C19.9574869,4.41477773 19.9546013,4.09820839 20.1480756,3.90117456 C20.1501626,3.89904911 20.1522686,3.89694235 20.1543933,3.89485454 Z"/><path class="btn__arrow btn__arrow--3" d="M0.154393339,3.89485454 L3.97631488,0.139296592 C4.17083111,-0.0518420739 4.48263286,-0.0518571125 4.67716753,0.139262789 L25.6916134,20.7848311 C26.0855801,21.1718824 26.0911863,21.8050225 25.704135,22.1989893 C25.7000188,22.2031791 25.6958657,22.2073326 25.6916762,22.2114492 L4.67709797,42.8607841 C4.48259567,43.0519059 4.17082418,43.0519358 3.97628526,42.8608513 L0.154518591,39.1069479 C-0.0424848215,38.9134427 -0.0453206733,38.5968729 0.148184538,38.3998695 C0.150289256,38.3977268 0.152413239,38.395603 0.154556228,38.3934985 L16.9937789,21.8567812 C17.1908028,21.6632968 17.193672,21.3467273 17.0001876,21.1497035 C16.9980647,21.1475418 16.9959223,21.1453995 16.9937605,21.1432767 L0.15452076,4.60825197 C-0.0425130651,4.41477773 -0.0453986756,4.09820839 0.148075568,3.90117456 C0.150162624,3.89904911 0.152268631,3.89694235 0.154393339,3.89485454 Z"/></g></svg></span></a>
+            </article>
+            <article class="plan" data-pricing-card>
+              <div class="plan__head">
+                <h3 class="plan__name">Premium</h3>
+                
+              </div>
+              <p class="plan__price">
+                <span class="plan__from">From</span>
+                <strong class="plan__amount">€795</strong>
+                <span class="plan__unit">one-time</span>
+              </p>
+              
+              <ul class="plan__features"><li>Website up to 10 pages</li><li>More extensive web design</li><li>More extensive SEO</li><li>Extra features within the agreed project scope</li></ul>
+              <a class="btn btn--secondary btn--slant plan__cta" href="/en/quote?model=eenmalig&pakket=premium"><span class="btn__label">Choose Premium</span></a>
+            </article>
+          </div>
+          <p class="plans__note">With a website you buy, hosting, business email and maintenance are offered separately. All prices are starting prices, excluding 21% VAT.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="waas-vergelijking" aria-labelledby="waas-vergelijking-title">
-      <div class="container">
-        <header class="section__header section__header--center reveal">
-          <p class="section__eyebrow">Comparison</p>
-          <h2 id="waas-vergelijking-title" class="section__title">Start, Business, or Premium?</h2>
-          <p class="section__intro">The differences at a glance, so you can see which package fits.</p>
-        </header>
-        <div class="compare-collapsible is-collapsed" data-compare-collapsible>
-          <div class="compare-wrap reveal" role="region" aria-label="Comparison of Website as a Service packages" tabindex="0">
-            <table class="compare-table compare-table--waas" id="waas-compare-table">
-              <thead>
-                <tr>
-                  <td></td>
-                  <th scope="col">Start</th><th scope="col">Business <span class="compare-table__badge">Most chosen</span></th><th scope="col">Premium</th>
-                </tr>
-              </thead>
-              <tbody>
-            <tr>
-              <th scope="row">Price on a 12-month term</th>
-              <td>€39.50 / month</td><td>€59 / month</td><td>€79 / month</td>
-            </tr>
-            <tr>
-              <th scope="row">Flexible monthly</th>
-              <td>€54.50 / month</td><td>€74 / month</td><td>€94 / month</td>
-            </tr>
-            <tr>
-              <th scope="row">Pages</th>
-              <td>1 page (One Page)</td><td>Up to around 5 pages</td><td>Up to around 10 pages</td>
-            </tr>
-            <tr class="compare-row--extra">
-              <th scope="row">Responsive design</th>
-              <td>Included</td><td>Included</td><td>Included</td>
-            </tr>
-            <tr class="compare-row--extra">
-              <th scope="row">Hosting</th>
-              <td>Included</td><td>Included</td><td>Included</td>
-            </tr>
-            <tr class="compare-row--extra">
-              <th scope="row">SSL certificate</th>
-              <td>Included</td><td>Included</td><td>Included</td>
-            </tr>
-            <tr class="compare-row--extra">
-              <th scope="row">Automatic backups</th>
-              <td>Included</td><td>Included</td><td>Included</td>
-            </tr>
-            <tr class="compare-row--extra">
-              <th scope="row">Technical maintenance</th>
-              <td>Included</td><td>Included</td><td>Included</td>
-            </tr>
-            <tr class="compare-row--extra">
-              <th scope="row">Basic technical SEO</th>
-              <td>Included</td><td>Included</td><td>Included</td>
-            </tr>
-            <tr class="compare-row--extra">
-              <th scope="row">Form</th>
-              <td>Contact form</td><td>Contact and quote form</td><td>Contact and quote form</td>
-            </tr>
-            <tr>
-              <th scope="row">Business mailboxes</th>
-              <td>+€7.50 one-off</td><td>Up to 3 included</td><td>Up to 8 included</td>
-            </tr>
-            <tr>
-              <th scope="row">Online booking system</th>
-              <td>+€7.50 / month</td><td>Included</td><td>Included</td>
-            </tr>
-            <tr class="compare-row--extra">
-              <th scope="row">Content changes</th>
-              <td>On request</td><td>Small changes included</td><td>Broader content support</td>
-            </tr>
-            <tr class="compare-row--extra">
-              <th scope="row">Integrations</th>
-              <td>Basic</td><td>Standard integrations</td><td>Extended integrations</td>
-            </tr>
-            <tr class="compare-row--extra">
-              <th scope="row">Support</th>
-              <td>Basic support</td><td>Standard support</td><td>Priority support</td>
-            </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="compare-toggle-row">
-            <button type="button" class="btn btn--secondary compare-toggle" data-compare-toggle aria-expanded="false" aria-controls="waas-compare-table" data-label-more="Show full comparison (10 more)" data-label-less="Show less">
-              <span data-compare-toggle-label>Show full comparison (10 more)</span>
-              <svg class="compare-toggle__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-          </div>
+    <section class="section section--tight" aria-label="Extra services">
+      <div class="container price-lists">
+        <div class="price-lists__col">
+          <h2 class="price-lists__title">Online shop or custom build</h2>
+          <p class="price-lists__text">Need something bigger? We'll price it to fit.</p>
+          <dl class="price-list">
+              <div class="price-list__row"><dt>Online shop</dt><dd>On request</dd></div>
+              <div class="price-list__row"><dt>Custom website</dt><dd>On request</dd></div>
+              <div class="price-list__row"><dt>Complex integrations and automations</dt><dd>On request</dd></div>
+            </dl>
+          <a class="btn btn--primary" href="/en/quote?model=maatwerk"><span class="btn__label">Request a quote</span><span class="btn__icon" aria-hidden="true"><svg class="btn__arrows" width="50" height="20" viewBox="0 0 66 43" aria-hidden="true" focusable="false"><g fill="none" fill-rule="evenodd"><path class="btn__arrow btn__arrow--1" d="M40.1543933,3.89485454 L43.9763149,0.139296592 C44.1708311,-0.0518420739 44.4826329,-0.0518571125 44.6771675,0.139262789 L65.6916134,20.7848311 C66.0855801,21.1718824 66.0911863,21.8050225 65.704135,22.1989893 C65.7000188,22.2031791 65.6958657,22.2073326 65.6916762,22.2114492 L44.677098,42.8607841 C44.4825957,43.0519059 44.1708242,43.0519358 43.9762853,42.8608513 L40.1545186,39.1069479 C39.9575152,38.9134427 39.9546793,38.5968729 40.1481845,38.3998695 C40.1502893,38.3977268 40.1524132,38.395603 40.1545562,38.3934985 L56.9937789,21.8567812 C57.1908028,21.6632968 57.193672,21.3467273 57.0001876,21.1497035 C56.9980647,21.1475418 56.9959223,21.1453995 56.9937605,21.1432767 L40.1545208,4.60825197 C39.9574869,4.41477773 39.9546013,4.09820839 40.1480756,3.90117456 C40.1501626,3.89904911 40.1522686,3.89694235 40.1543933,3.89485454 Z"/><path class="btn__arrow btn__arrow--2" d="M20.1543933,3.89485454 L23.9763149,0.139296592 C24.1708311,-0.0518420739 24.4826329,-0.0518571125 24.6771675,0.139262789 L45.6916134,20.7848311 C46.0855801,21.1718824 46.0911863,21.8050225 45.704135,22.1989893 C45.7000188,22.2031791 45.6958657,22.2073326 45.6916762,22.2114492 L24.677098,42.8607841 C24.4825957,43.0519059 24.1708242,43.0519358 23.9762853,42.8608513 L20.1545186,39.1069479 C19.9575152,38.9134427 19.9546793,38.5968729 20.1481845,38.3998695 C20.1502893,38.3977268 20.1524132,38.395603 20.1545562,38.3934985 L36.9937789,21.8567812 C37.1908028,21.6632968 37.193672,21.3467273 37.0001876,21.1497035 C36.9980647,21.1475418 36.9959223,21.1453995 36.9937605,21.1432767 L20.1545208,4.60825197 C19.9574869,4.41477773 19.9546013,4.09820839 20.1480756,3.90117456 C20.1501626,3.89904911 20.1522686,3.89694235 20.1543933,3.89485454 Z"/><path class="btn__arrow btn__arrow--3" d="M0.154393339,3.89485454 L3.97631488,0.139296592 C4.17083111,-0.0518420739 4.48263286,-0.0518571125 4.67716753,0.139262789 L25.6916134,20.7848311 C26.0855801,21.1718824 26.0911863,21.8050225 25.704135,22.1989893 C25.7000188,22.2031791 25.6958657,22.2073326 25.6916762,22.2114492 L4.67709797,42.8607841 C4.48259567,43.0519059 4.17082418,43.0519358 3.97628526,42.8608513 L0.154518591,39.1069479 C-0.0424848215,38.9134427 -0.0453206733,38.5968729 0.148184538,38.3998695 C0.150289256,38.3977268 0.152413239,38.395603 0.154556228,38.3934985 L16.9937789,21.8567812 C17.1908028,21.6632968 17.193672,21.3467273 17.0001876,21.1497035 C16.9980647,21.1475418 16.9959223,21.1453995 16.9937605,21.1432767 L0.15452076,4.60825197 C-0.0425130651,4.41477773 -0.0453986756,4.09820839 0.148075568,3.90117456 C0.150162624,3.89904911 0.152268631,3.89694235 0.154393339,3.89485454 Z"/></g></svg></span></a>
         </div>
-        <p class="section-note section-note--center reveal">All listed prices exclude 21% VAT. Page counts are indicative; the exact scope is set out in your quote.</p>
-      </div>
-    </section>
-
-    <section class="section section--alt" id="hosting" aria-labelledby="hosting-title" data-pricing-section data-catalog="hosting">
-      <div class="container">
-        <header class="section__header section__header--center reveal">
-          <p class="section__eyebrow">Hosting</p>
-          <h2 id="hosting-title" class="section__title">Annual hosting without the admin.</h2>
-          <p class="section__intro">Fast, secure hosting with SSL, backups, and personal support.</p>
-        </header>
-        
-        <div class="pricing stagger" data-pricing-grid>
-        <article
-          class="pricing-card reveal"
-          data-pricing-card
-          data-catalog="hosting"
-          data-prices='{&quot;12&quot;:89}'
-          data-base-key="monthly"
-          data-monthly=""
-        >
-          
-          <h3 class="pricing-card__name">Essential</h3>
-          <div class="pricing-card__pricing">
-            <p class="pricing-card__price">
-              <span data-price-display>€89</span>
-              <span class="pricing-card__period">/ year</span>
-            </p>
-            <p class="pricing-card__savings" data-savings hidden></p>
-            <p class="pricing-card__vat">Excl. 21% VAT</p>
-          </div>
-          <p class="pricing-card__audience">For websites that need to stay reliably online.</p>
-          <ul class="pricing-card__list">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>SSL certificate</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Automatic backups</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Business email</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Fast SSD storage</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Email support</span></li>
-          </ul>
-          <a class="btn btn--secondary btn--full" href="/en/quote">Request Essential</a>
-        </article>
-        <article
-          class="pricing-card pricing-card--featured reveal"
-          data-pricing-card
-          data-catalog="hosting"
-          data-prices='{&quot;12&quot;:179}'
-          data-base-key="monthly"
-          data-monthly=""
-        >
-          <span class="pricing-card__badge">Most chosen</span>
-          <h3 class="pricing-card__name">Business</h3>
-          <div class="pricing-card__pricing">
-            <p class="pricing-card__price">
-              <span data-price-display>€179</span>
-              <span class="pricing-card__period">/ year</span>
-            </p>
-            <p class="pricing-card__savings" data-savings hidden></p>
-            <p class="pricing-card__vat">Excl. 21% VAT</p>
-          </div>
-          <p class="pricing-card__audience">For companies where the website is central to the business.</p>
-          <ul class="pricing-card__list">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Everything in Essential</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>More storage and speed</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Uptime monitoring</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Priority support</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Annual performance check</span></li>
-          </ul>
-          <a class="btn btn--primary btn--full" href="/en/quote">Request Business</a>
-        </article>
-        <article class="pricing-card reveal" data-pricing-card data-catalog="hosting" data-on-request="true">
-          
-          <h3 class="pricing-card__name">Fully managed</h3>
-          <div class="pricing-card__pricing">
-            <p class="pricing-card__price">On request</p>
-          </div>
-          <p class="pricing-card__audience">Hosting and maintenance fully handled - including updates and monitoring.</p>
-          <ul class="pricing-card__list">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Everything in Business</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Updates and maintenance included</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Proactive monitoring</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Dedicated contact person</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>SLA agreements available</span></li>
-          </ul>
-          <a class="btn btn--secondary btn--full" href="/en/contact">Discuss the options</a>
-        </article>
-        </div>
-        <p class="pricing-note reveal">Prices are annual amounts on a 12-month term and exclude 21% VAT. You always receive a clear proposal in advance.</p>
-        <div class="section__footer reveal">
-          <a class="btn btn--secondary" href="/hosting">Explore hosting</a>
+        <div class="price-lists__col">
+          <h2 class="price-lists__title">Extra services</h2>
+          <p class="price-lists__text">Available separately with your website.</p>
+          <dl class="price-list">
+              <div class="price-list__row"><dt>Business email with Start</dt><dd>from €7.50 one-time</dd></div>
+              <div class="price-list__row"><dt>Online booking system with Start</dt><dd>from €7.50 per month</dd></div>
+              <div class="price-list__row"><dt>Maintenance and updates</dt><dd>from €25 per month</dd></div>
+              <div class="price-list__row"><dt>Extra website page</dt><dd>from €25 one-time</dd></div>
+              <div class="price-list__row"><dt>WhatsApp integration and automations</dt><dd>On request</dd></div>
+              <div class="price-list__row"><dt>Hosting Essential</dt><dd>from €89 per year</dd></div>
+              <div class="price-list__row"><dt>Hosting Business</dt><dd>from €179 per year</dd></div>
+              <div class="price-list__row"><dt>Fully managed hosting</dt><dd>On request</dd></div>
+            </dl>
+          <p class="plans__note">All prices are starting prices, excluding 21% VAT.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="onderhoud" aria-labelledby="onderhoud-title" data-pricing-section data-catalog="maintenance">
+    <section class="section" aria-labelledby="facts-title">
       <div class="container">
-        <header class="section__header section__header--center reveal">
-          <p class="section__eyebrow">Maintenance</p>
-          <h2 id="onderhoud-title" class="section__title">Ongoing maintenance on a clear monthly plan.</h2>
-          <p class="section__intro">Updates, monitoring, and support - handled for you.</p>
-        </header>
-        <div class="pricing-toolbar reveal">
-        <div
-          class="segmented"
-          role="radiogroup"
-          aria-label="Choose maintenance period"
-          data-pricing-terms
-          data-group="maintenance"
-          data-default-term="12"
-        >
-          <button
-            type="button"
-            class="segmented__btn"
-            role="radio"
-            aria-checked="false"
-            data-term="monthly"
-            tabindex="-1"
-          >
-            <span class="segmented__label">Flexible monthly</span>
-            
-          </button>
-          <button
-            type="button"
-            class="segmented__btn is-active"
-            role="radio"
-            aria-checked="true"
-            data-term="12"
-            tabindex="0"
-          >
-            <span class="segmented__label">12 months</span>
-            <span class="segmented__badge">Best value</span>
-          </button>
-        </div></div>
-        <div class="pricing stagger" data-pricing-grid>
-        <article
-          class="pricing-card reveal"
-          data-pricing-card
-          data-catalog="maintenance"
-          data-prices='{&quot;12&quot;:32,&quot;monthly&quot;:39}'
-          data-base-key="monthly"
-          data-monthly="39"
-        >
-          
-          <h3 class="pricing-card__name">Basic</h3>
-          <div class="pricing-card__pricing">
-            <p class="pricing-card__price">
-              <span data-price-display>€32</span>
-              <span class="pricing-card__period">/ month</span>
-            </p>
-            <p class="pricing-card__savings" data-savings >Save €84 per year</p>
-            <p class="pricing-card__vat">Excl. 21% VAT</p>
-          </div>
-          <p class="pricing-card__audience">For websites that need to stay up to date and secure.</p>
-          <ul class="pricing-card__list">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Periodic CMS and plugin updates</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Backup verification</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Monthly health check</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Email support</span></li>
-          </ul>
-          <a class="btn btn--secondary btn--full" href="/en/quote">Choose Basic</a>
-        </article>
-        <article
-          class="pricing-card pricing-card--featured reveal"
-          data-pricing-card
-          data-catalog="maintenance"
-          data-prices='{&quot;12&quot;:64,&quot;monthly&quot;:79}'
-          data-base-key="monthly"
-          data-monthly="79"
-        >
-          <span class="pricing-card__badge">Most chosen</span>
-          <h3 class="pricing-card__name">Business</h3>
-          <div class="pricing-card__pricing">
-            <p class="pricing-card__price">
-              <span data-price-display>€64</span>
-              <span class="pricing-card__period">/ month</span>
-            </p>
-            <p class="pricing-card__savings" data-savings >Save €180 per year</p>
-            <p class="pricing-card__vat">Excl. 21% VAT</p>
-          </div>
-          <p class="pricing-card__audience">For companies that need to rely on their website.</p>
-          <ul class="pricing-card__list">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Everything in Basic</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Uptime and error monitoring</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Priority during outages</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Minor maintenance and edits (1 hour per month)</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Quarterly report</span></li>
-          </ul>
-          <a class="btn btn--primary btn--full" href="/en/quote">Choose Business</a>
-        </article>
-        <article class="pricing-card reveal" data-pricing-card data-catalog="maintenance" data-on-request="true">
-          
-          <h3 class="pricing-card__name">Custom</h3>
-          <div class="pricing-card__pricing">
-            <p class="pricing-card__price">On request</p>
-          </div>
-          <p class="pricing-card__audience">For custom platforms and organisations with specific requirements.</p>
-          <ul class="pricing-card__list">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Everything in Business</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Response times via SLA agreement</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Fixed number of development hours</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Direct contact with your administrator</span></li>
-          </ul>
-          <a class="btn btn--secondary btn--full" href="/en/contact">Discuss your situation</a>
-        </article>
+        <div class="section-head">
+          <h2 id="facts-title" class="section-title">Good to know</h2>
         </div>
-        <p class="pricing-note reveal">Prices are per month and exclude 21% VAT. A 12-month term gives you the best rate; the monthly plan stays flexible under the terms.</p>
-        <div class="section__footer reveal">
-          <a class="btn btn--secondary" href="/maintenance">Explore maintenance</a>
-        </div>
+        <dl class="facts">
+          <div class="fact reveal">
+            <dt class="fact__q">Do prices include VAT?</dt>
+            <dd class="fact__a">No. All prices are starting prices, excluding 21% VAT.</dd>
+          </div>
+          <div class="fact reveal">
+            <dt class="fact__q">What is the difference between a 12-month contract and cancelling monthly?</dt>
+            <dd class="fact__a">With a 12-month contract your subscription runs for at least a year and you pay the lowest monthly price. Cancelling monthly costs more per month, but you are not tied in for a year. Either way, the price is an amount per month.</dd>
+          </div>
+          <div class="fact reveal">
+            <dt class="fact__q">Are there setup costs with a subscription?</dt>
+            <dd class="fact__a">No. For a standard website within a subscription there are no one-time development costs.</dd>
+          </div>
+          <div class="fact reveal">
+            <dt class="fact__q">Is hosting included when I buy a website?</dt>
+            <dd class="fact__a">No. Hosting, business email and maintenance are offered separately. Hosting starts from €89 per year.</dd>
+          </div>
+          <div class="fact reveal">
+            <dt class="fact__q">What if I need more?</dt>
+            <dd class="fact__a">Extra pages, an online shop or integrations are priced separately. You'll receive a clear quote up front.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <section class="section section--alt" aria-labelledby="pricing-terms-title">
-      <div class="container">
-        <aside class="pricing-info reveal">
-          <div class="pricing-info__head">
-            <span class="icon-box" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
-            <h2 id="pricing-terms-title" class="pricing-info__title">Good to know</h2>
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-band__inner">
+        <h2 id="cta-title" class="cta-band__title">Ready for a new website?</h2>
+        <div class="cta-band__side">
+          <p class="cta-band__text">Request a quote in a few short steps. You'll hear back within one business day.</p>
+          <div class="cta-band__actions">
+            <a class="btn btn--primary btn--on-blue" href="/en/quote"><span class="btn__label">Start your website</span><span class="btn__icon" aria-hidden="true"><svg class="btn__arrows" width="50" height="20" viewBox="0 0 66 43" aria-hidden="true" focusable="false"><g fill="none" fill-rule="evenodd"><path class="btn__arrow btn__arrow--1" d="M40.1543933,3.89485454 L43.9763149,0.139296592 C44.1708311,-0.0518420739 44.4826329,-0.0518571125 44.6771675,0.139262789 L65.6916134,20.7848311 C66.0855801,21.1718824 66.0911863,21.8050225 65.704135,22.1989893 C65.7000188,22.2031791 65.6958657,22.2073326 65.6916762,22.2114492 L44.677098,42.8607841 C44.4825957,43.0519059 44.1708242,43.0519358 43.9762853,42.8608513 L40.1545186,39.1069479 C39.9575152,38.9134427 39.9546793,38.5968729 40.1481845,38.3998695 C40.1502893,38.3977268 40.1524132,38.395603 40.1545562,38.3934985 L56.9937789,21.8567812 C57.1908028,21.6632968 57.193672,21.3467273 57.0001876,21.1497035 C56.9980647,21.1475418 56.9959223,21.1453995 56.9937605,21.1432767 L40.1545208,4.60825197 C39.9574869,4.41477773 39.9546013,4.09820839 40.1480756,3.90117456 C40.1501626,3.89904911 40.1522686,3.89694235 40.1543933,3.89485454 Z"/><path class="btn__arrow btn__arrow--2" d="M20.1543933,3.89485454 L23.9763149,0.139296592 C24.1708311,-0.0518420739 24.4826329,-0.0518571125 24.6771675,0.139262789 L45.6916134,20.7848311 C46.0855801,21.1718824 46.0911863,21.8050225 45.704135,22.1989893 C45.7000188,22.2031791 45.6958657,22.2073326 45.6916762,22.2114492 L24.677098,42.8607841 C24.4825957,43.0519059 24.1708242,43.0519358 23.9762853,42.8608513 L20.1545186,39.1069479 C19.9575152,38.9134427 19.9546793,38.5968729 20.1481845,38.3998695 C20.1502893,38.3977268 20.1524132,38.395603 20.1545562,38.3934985 L36.9937789,21.8567812 C37.1908028,21.6632968 37.193672,21.3467273 37.0001876,21.1497035 C36.9980647,21.1475418 36.9959223,21.1453995 36.9937605,21.1432767 L20.1545208,4.60825197 C19.9574869,4.41477773 19.9546013,4.09820839 20.1480756,3.90117456 C20.1501626,3.89904911 20.1522686,3.89694235 20.1543933,3.89485454 Z"/><path class="btn__arrow btn__arrow--3" d="M0.154393339,3.89485454 L3.97631488,0.139296592 C4.17083111,-0.0518420739 4.48263286,-0.0518571125 4.67716753,0.139262789 L25.6916134,20.7848311 C26.0855801,21.1718824 26.0911863,21.8050225 25.704135,22.1989893 C25.7000188,22.2031791 25.6958657,22.2073326 25.6916762,22.2114492 L4.67709797,42.8607841 C4.48259567,43.0519059 4.17082418,43.0519358 3.97628526,42.8608513 L0.154518591,39.1069479 C-0.0424848215,38.9134427 -0.0453206733,38.5968729 0.148184538,38.3998695 C0.150289256,38.3977268 0.152413239,38.395603 0.154556228,38.3934985 L16.9937789,21.8567812 C17.1908028,21.6632968 17.193672,21.3467273 17.0001876,21.1497035 C16.9980647,21.1475418 16.9959223,21.1453995 16.9937605,21.1432767 L0.15452076,4.60825197 C-0.0425130651,4.41477773 -0.0453986756,4.09820839 0.148075568,3.90117456 C0.150162624,3.89904911 0.152268631,3.89694235 0.154393339,3.89485454 Z"/></g></svg></span></a>
+            <a class="text-link text-link--on-dark" href="mailto:info@axaweb.nl">info@axaweb.nl</a>
           </div>
-          <ul class="pricing-info__list">
-          <li>All listed prices exclude 21% VAT.</li>
-          <li>One-time websites are a one-time investment; Website as a Service is a monthly subscription.</li>
-          <li>Recurring services are available flexible monthly or on a 12-month term.</li>
-          <li>For Website as a Service, flexible monthly costs €15 per month more than the 12-month rate.</li>
-          <li>The basic online booking system is included with Business and Premium; with Start it is an add-on.</li>
-          <li>Hosting is billed annually on a 12-month term; maintenance according to the selected contract.</li>
-          <li>Subscriptions on a 12-month term can be cancelled afterwards according to the terms.</li>
-          <li>The final price depends on scope, features, and selected services. You always receive a clear quote in advance.</li>
-          <li>After delivery, you receive a full walkthrough of your website.</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="cta-title">
-      <div class="container">
-        <div class="cta-banner reveal">
-          <div>
-            <p class="section__eyebrow">Next step</p>
-            <h2 id="cta-title" class="cta-banner__title">Not sure which package is right?</h2>
-            <p class="cta-banner__text">Tell us what you need. We’ll advise clearly on what is worth doing now - and what can wait.</p>
-          </div>
-          <a class="btn btn--primary" href="/en/contact">Request advice</a>
         </div>
       </div>
     </section>
@@ -768,52 +517,24 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="site-footer__grid">
+      <div class="site-footer__top">
         <div class="site-footer__brand">
-          <a href="/en" aria-label="AxaWeb home">
-            <img src="/logo.png?v=5" srcset="/logo.png?v=5 1x, /logo@2x.png?v=5 2x" alt="AxaWeb" width="320" height="59" loading="lazy" decoding="async" />
-          </a>
-          <p class="site-footer__note">Websites, web shops, hosting, and maintenance - managed through one dedicated contact.</p>
+          <a href="/en" aria-label="AxaWeb, go to the homepage"><img src="/logo.png?v=5" srcset="/logo.png?v=5 1x, /logo@2x.png?v=5 2x" alt="AxaWeb" width="320" height="59" loading="lazy" decoding="async" /></a>
+          <p>Websites with character, built with care.</p>
         </div>
-        <div>
-          <p class="site-footer__title">Services</p>
-          <ul class="site-footer__links">
-            <li><a href="/en/websites">Websites</a></li>
-            <li><a href="/en/webshops">Web shops</a></li>
-            <li><a href="/en/hosting">Hosting</a></li>
-            <li><a href="/en/maintenance">Maintenance</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="site-footer__title">Navigation</p>
-          <ul class="site-footer__links">
-            <li><a href="/en/services">Services</a></li>
-            <li><a href="/en/packages">Packages</a></li>
-            <li><a href="/en/projects">Projects</a></li>
-            <li><a href="/en/contact">Contact</a></li>
-            <li><a href="/en/privacy">Privacy Policy</a></li>
-            <li><a href="/en/cookies">Cookie Policy</a></li>
-            <li><a href="/en/terms">Terms &amp; Conditions</a></li>
-            <li><a href="/en/disclaimer">Disclaimer</a></li>
-            <li><button type="button" class="site-footer__text-btn" data-open-cookie-settings>Cookie preferences</button></li>
-          </ul>
-        </div>
-        <div>
-          <p class="site-footer__title">Contact</p>
-          <ul class="site-footer__links">
-            <li><a href="mailto:info@axaweb.nl">info@axaweb.nl</a></li>
-          </ul>
+        <nav class="site-footer__nav" aria-label="Menu"><a href="/en/projects">Projects</a><a href="/en/packages">Pricing</a><a href="/en#werkwijze">Process</a><a href="/en/about">About</a><a href="/en/contact">Contact</a></nav>
+        <div class="site-footer__contact">
+          <p class="site-footer__label">Contact</p>
+          <a class="site-footer__email" href="mailto:info@axaweb.nl">info@axaweb.nl</a>
+          <p class="site-footer__kvk">Chamber of Commerce (KvK) 42034869</p>
         </div>
       </div>
       <div class="site-footer__bottom">
-        <p>© <span data-year></span> AxaWeb. All rights reserved.</p>
-        <p>Digital partner for ambitious businesses</p>
+        <p>© <span data-year>2026</span> AxaWeb. All rights reserved. All prices exclude VAT.</p>
+        <nav class="site-footer__legal" aria-label="Legal"><a href="/en/privacy">Privacy Policy</a><a href="/en/cookies">Cookie Policy</a><a href="/en/terms">Terms &amp; Conditions</a><a href="/en/disclaimer">Disclaimer</a><button type="button" class="site-footer__text-btn" data-open-cookie-settings>Cookie preferences</button></nav>
       </div>
     </div>
   </footer>
-
-  </div>
-  </div>
 
   <script type="module" src="/js/page-main.js"></script>
 </body>

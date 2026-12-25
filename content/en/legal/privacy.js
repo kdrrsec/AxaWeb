@@ -81,7 +81,7 @@ export const privacyDoc = {
         },
         {
           type: "p",
-          html: `Depending on your cookie consent, technical and statistical data may be processed, such as cookie identifiers, device or browser information, IP address (possibly truncated), page views and interactions. See the <a href="/cookies">cookie policy</a> for details.`,
+          html: `Depending on your cookie consent, technical and statistical data may be processed, such as cookie identifiers, device or browser information, IP address (possibly truncated), page views and interactions. See the <a href="/en/cookies">cookie policy</a> for details.`,
         },
         {
           type: "h3",
@@ -89,7 +89,7 @@ export const privacyDoc = {
         },
         {
           type: "p",
-          text: "For typography we load the Manrope font via Google Fonts. In doing so, Google may technically process your IP address.",
+          text: "The fonts on this website are loaded from our own server. No data is shared with an external font service in the process.",
         },
       ],
     },
@@ -163,7 +163,7 @@ export const privacyDoc = {
               html: "<strong>External form service:</strong> for processing and sending contact and quote forms we use an external form service. This service processes only the data needed to handle your request correctly.",
             },
             {
-              html: "<strong>Google (Fonts, and optionally Analytics):</strong> Google Fonts for typography; Google Analytics 4 only after consent for Statistics.",
+              html: "<strong>Google (optionally Analytics):</strong> Google Analytics 4 only after consent for Statistics.",
             },
             {
               html: "<strong>Microsoft Clarity:</strong> only after consent for Statistics, for usage and session insights (including session recordings).",
@@ -182,7 +182,7 @@ export const privacyDoc = {
       blocks: [
         {
           type: "p",
-          html: `We use a cookie banner with categories: necessary, preferences, statistics and marketing. Optional statistics tools load only after consent. More details are in the <a href="/cookies">cookie policy</a>.`,
+          html: `We use a cookie banner with categories: necessary, preferences, statistics and marketing. Optional statistics tools load only after consent. More details are in the <a href="/en/cookies">cookie policy</a>.`,
         },
         {
           type: "p",

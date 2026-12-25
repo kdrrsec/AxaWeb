@@ -56,7 +56,7 @@ export const termsDoc = {
         },
         {
           type: "p",
-          html: `The <a href="/privacy">privacy statement</a> also applies to personal data. Use of the website axaweb.nl is also subject to the <a href="/disclaimer">disclaimer</a>.`,
+          html: `The <a href="/en/privacy">privacy statement</a> also applies to personal data. Use of the website axaweb.nl is also subject to the <a href="/en/disclaimer">disclaimer</a>.`,
         },
       ],
     },
@@ -436,7 +436,7 @@ export const termsDoc = {
       blocks: [
         {
           type: "p",
-          html: `AxaWeb processes personal data as described in the <a href="/privacy">privacy statement</a>. Where AxaWeb acts as a processor for personal data in your systems, additional processor arrangements may be required; we will then record those in writing.`,
+          html: `AxaWeb processes personal data as described in the <a href="/en/privacy">privacy statement</a>. Where AxaWeb acts as a processor for personal data in your systems, additional processor arrangements may be required; we will then record those in writing.`,
         },
       ],
     },
@@ -480,8 +480,6 @@ export const termsDoc = {
     { href: "/privacy", label: "Privacy Statement" },
     { href: "/cookies", label: "Cookie Policy" },
     { href: "/disclaimer", label: "Disclaimer" },
-    { href: "/packages", label: "Packages and Website as a Service" },
-    { href: "/hosting", label: "Hosting" },
-    { href: "/maintenance", label: "Maintenance" },
+    { href: "/pakketten", label: "Pricing" },
   ],
 };

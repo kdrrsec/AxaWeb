@@ -3,23 +3,23 @@
   "nav": {
     "ariaLabel": "Hoofdnavigatie",
     "mobileAriaLabel": "Mobiele navigatie",
-    "diensten": "Diensten",
-    "pakketten": "Pakketten",
-    "projecten": "Projecten",
+    "werk": "Projecten",
+    "prijzen": "Prijzen",
+    "werkwijze": "Werkwijze",
+    "overOns": "Over ons",
     "contact": "Contact",
-    "homeAria": "AxaWeb home",
+    "homeAria": "AxaWeb, naar de homepage",
     "menuOpen": "Menu openen",
     "menuClose": "Menu sluiten"
   },
   "cta": {
     "requestQuote": "Offerte aanvragen",
-    "viewServices": "Bekijk onze diensten",
-    "viewAllServices": "Bekijk alle diensten",
-    "viewAllPackages": "Bekijk alle pakketten",
-    "viewAllProjects": "Alle projecten bekijken",
-    "viewProject": "Bekijk project",
-    "startProject": "Start een project",
     "planIntro": "Plan een kennismaking",
+    "sendMessage": "Stuur een bericht",
+    "viewWork": "Bekijk ons werk",
+    "viewPrices": "Bekijk de prijzen",
+    "allProjects": "Alle projecten",
+    "viewProject": "Bekijk project",
     "moreInfo": "Meer informatie"
   },
   "breadcrumb": {
@@ -27,22 +27,18 @@
     "home": "Home"
   },
   "footer": {
-    "note": "Websites, webshops, hosting en onderhoud. Alles onder één dak, met één vast aanspreekpunt.",
-    "servicesTitle": "Diensten",
-    "navTitle": "Navigatie",
+    "note": "Websites met karakter, gebouwd met zorg.",
+    "navTitle": "Menu",
+    "legalTitle": "Juridisch",
     "contactTitle": "Contact",
-    "websites": "Websites",
-    "webshops": "Webshops",
-    "hosting": "Hosting",
-    "onderhoud": "Onderhoud",
     "privacy": "Privacyverklaring",
     "terms": "Algemene voorwaarden",
     "cookiePolicy": "Cookiebeleid",
     "disclaimer": "Disclaimer",
     "cookieSettings": "Cookievoorkeuren",
-    "relatedTitle": "Gerelateerde documenten",
     "rights": "Alle rechten voorbehouden.",
-    "tagline": "Digitale partner voor ondernemers"
+    "vatNote": "Alle prijzen zijn exclusief btw.",
+    "kvk": "KvK 42034869"
   },
   "legal": {
     "relatedTitle": "Gerelateerde documenten"
@@ -55,24 +51,19 @@
   "case": {
     "category": "Categorie",
     "live": "Live",
-    "client": "Klant",
-    "context": "Context",
-    "approach": "Aanpak",
-    "design": "Design",
-    "development": "Ontwikkeling",
-    "responsive": "Responsive",
-    "tech": "Techniek",
-    "hosting": "Hosting",
+    "services": "Werk",
+    "client": "De klant",
+    "challenge": "De opdracht",
+    "approach": "Onze aanpak",
     "result": "Resultaat",
-    "screenshots": "Screenshots",
-    "screenshotsTitle": "Desktop en mobiel, zoals live te zien.",
-    "captionDesktop": "Desktop - detailsectie",
-    "captionMobile": "Mobiel - homepage",
     "nextProject": "Volgende project",
-    "viewNamed": "Bekijk {name}",
-    "nextStep": "Volgende stap",
-    "ctaTitle": "Ook een website die zo overtuigt?",
-    "ctaLead": "Vertel ons over je project. We denken vrijblijvend mee over aanpak, planning en investering.",
-    "ctaButton": "Offerte aanvragen"
+    "viewSite": "Bekijk de website",
+    "built": "Wat we bouwden"
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "Deze pagina bestaat niet.",
+    "text": "De pagina is verplaatst of bestaat niet meer.",
+    "button": "Naar de homepage"
   }
 }

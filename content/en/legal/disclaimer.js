@@ -40,7 +40,7 @@ export const disclaimerDoc = {
       blocks: [
         {
           type: "p",
-          html: `Content on this website, including the <a href="/terms">terms and conditions</a>, <a href="/privacy">privacy statement</a> and this document, is intended as clear information about our services. It is not personal legal advice. If you are unsure about your situation, seek advice from a qualified professional.`,
+          html: `Content on this website, including the <a href="/en/terms">terms and conditions</a>, <a href="/en/privacy">privacy statement</a> and this document, is intended as clear information about our services. It is not personal legal advice. If you are unsure about your situation, seek advice from a qualified professional.`,
         },
       ],
     },
@@ -64,7 +64,7 @@ export const disclaimerDoc = {
         },
         {
           type: "p",
-          html: `For assignments and subscriptions, the liability provisions in the <a href="/terms">terms and conditions</a> apply.`,
+          html: `For assignments and subscriptions, the liability provisions in the <a href="/en/terms">terms and conditions</a> apply.`,
         },
       ],
     },

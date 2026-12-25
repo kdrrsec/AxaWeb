@@ -4,23 +4,11 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { getMessages, createTranslator } from "../i18n/dictionary.js";
-import {
-  defaultLocale,
-  englishLocaleLive,
-  hreflangCode,
-  languageSwitcherEnabled,
-  locales,
-} from "../i18n/config.js";
+import { getMessages } from "../i18n/dictionary.js";
+import { defaultLocale, englishLocaleLive, hreflangCode, locales } from "../i18n/config.js";
 import { localizedPath } from "../i18n/routing.js";
-import { publicEnv } from "../js/config/public-env.js";
-import {
-  renderHreflangLinks,
-  renderSocialMeta,
-  canonicalUrl,
-  buildOrganizationNode,
-  buildBreadcrumbList,
-} from "../i18n/seo.js";
+import { canonicalUrl, buildOrganizationNode, buildBreadcrumbList, buildJsonLdGraph } from "../i18n/seo.js";
+import { createChrome, escapeHtml, secondaryButton } from "./site-chrome.js";
 import { privacyDoc as nlPrivacy } from "../content/nl/legal/privacy.js";
 import { termsDoc as nlTerms } from "../content/nl/legal/terms.js";
 import { cookiesDoc as nlCookies } from "../content/nl/legal/cookies.js";
@@ -47,13 +35,6 @@ const catalogs = {
   },
 };
 
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
 
 function renderBlocks(blocks = []) {
   return blocks
@@ -113,27 +94,12 @@ function renderRelated(related = [], t, locale) {
       </div>`;
 }
 
-function languageSwitcherMarkup(pathname, locale, t) {
-  const enabled = languageSwitcherEnabled ? "true" : "false";
-  const enDisabled = englishLocaleLive ? "false" : "true";
-  const nlCurrent = locale === "nl" ? ' aria-current="true"' : "";
-  const enCurrent = locale === "en" ? ' aria-current="true"' : "";
-  return `<div class="language-switcher" data-language-switcher data-enabled="${enabled}"${enabled === "false" ? " hidden" : ""} aria-hidden="${enabled === "false" ? "true" : "false"}">
-        <nav aria-label="${escapeHtml(t("languageSwitcher.ariaLabel"))}">
-          <a href="${localizedPath(pathname, "nl")}" data-locale="nl" hreflang="nl"${nlCurrent}>${escapeHtml(t("languageSwitcher.nl"))}</a>
-          <span class="language-switcher__sep" aria-hidden="true">|</span>
-          <a href="${localizedPath(pathname, "en")}" data-locale="en" hreflang="en"${enCurrent} aria-disabled="${enDisabled}">${escapeHtml(t("languageSwitcher.en"))}</a>
-        </nav>
-      </div>`;
-}
-
 function jsonLdForDoc(doc, messages, locale) {
   const pageUrl = canonicalUrl(doc.path, locale);
   const org = buildOrganizationNode(messages.seo || {}, locale);
-  const homeLabel = locale === "en" ? "Home" : "Home";
   const breadcrumb = buildBreadcrumbList(
     [
-      { label: homeLabel, href: localizedPath("/", locale) },
+      { label: "Home", href: localizedPath("/", locale) },
       { label: doc.h1, href: localizedPath(doc.path, locale) },
     ],
     localizedPath(doc.path, locale)
@@ -149,108 +115,40 @@ function jsonLdForDoc(doc, messages, locale) {
     about: { "@id": "https://axaweb.nl/#organization" },
     dateModified: doc.dateIso || undefined,
   };
-  const graph = {
-    "@context": "https://schema.org",
-    "@graph": [org, webPage, breadcrumb].filter(Boolean),
-  };
-  return `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>`;
+  return buildJsonLdGraph([org, webPage, breadcrumb]);
 }
 
 function renderLegalPage(doc, locale) {
-  const messages = getMessages(locale);
-  const t = createTranslator(messages, "common");
-  const title = doc.title;
-  const description = doc.description;
-  const canonical = canonicalUrl(doc.path, locale);
+  const chrome = createChrome(locale);
+  const { t } = chrome;
   const updatedPrefix = locale === "en" ? "Last updated:" : "Laatst bijgewerkt:";
-  const verification = publicEnv.GOOGLE_SITE_VERIFICATION
-    ? `<meta name="google-site-verification" content="${escapeHtml(publicEnv.GOOGLE_SITE_VERIFICATION)}" />`
-    : "";
 
   const cookieSettingsBlock =
     doc.showCookieSettingsButton === true
-      ? `<p class="legal__actions"><button type="button" class="btn btn--secondary" data-open-cookie-settings>${escapeHtml(t("footer.cookieSettings"))}</button></p>`
+      ? `<p class="legal__actions">${secondaryButton({ label: t("footer.cookieSettings"), attrs: "data-open-cookie-settings" })}</p>`
       : "";
 
   const related = renderRelated(doc.related || [], t, locale);
-  const homeHref = localizedPath("/", locale);
-  const quoteHref = localizedPath("/offerte", locale);
 
-  return `<!DOCTYPE html>
-<html lang="${locale === "en" ? "en" : "nl"}" data-locale="${locale}">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>${escapeHtml(title)}</title>
-  <meta name="description" content="${escapeHtml(description)}" />
-  <meta name="robots" content="index, follow" />
-  ${verification}
-  <link rel="canonical" href="${canonical}" />
-  ${renderHreflangLinks(doc.path)}
-  ${renderSocialMeta({ title, description, canonical, locale, ogImageAlt: messages.seo?.defaultOgImageAlt })}
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/main.css" />
-  <script src="/js/consent-default.js" defer></script>
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
-  <script type="application/json" id="i18n-messages">${JSON.stringify({
-    locale,
-    common: messages.common,
-    cookies: messages.cookies,
-    form: messages.form,
-    home: messages.home,
-    pricing: messages.pricing,
-  }).replace(/</g, "\\u003c")}</script>
-  ${jsonLdForDoc(doc, messages, locale)}
-</head>
-<body data-page="${escapeHtml(doc.pageId)}">
-  <a class="skip-link" href="#main">${escapeHtml(t("skipToContent"))}</a>
-  <div class="app-shell">
-  <header class="site-header is-scrolled">
-    <div class="container site-header__inner">
-      <a class="site-header__logo" href="${homeHref}" aria-label="${escapeHtml(t("nav.homeAria"))}">
-        <img src="/logo.png?v=5" srcset="/logo.png?v=5 1x, /logo@2x.png?v=5 2x" alt="AxaWeb" width="320" height="59" decoding="async" />
-      </a>
-      <div class="site-header__actions">
-        ${languageSwitcherMarkup(doc.path, locale, t)}
-        <a class="btn btn--primary" href="${quoteHref}">${escapeHtml(t("cta.requestQuote"))}</a>
+  const main = `    <article class="legal">
+      <div class="container legal__content">
+        <h1 class="legal__title">${escapeHtml(doc.h1)}</h1>
+        <p class="legal__meta">${escapeHtml(updatedPrefix)} ${escapeHtml(doc.updatedLabel)}</p>
+        ${renderBlocks(doc.intro || [])}
+        ${renderSections(doc.sections || [])}
+        ${cookieSettingsBlock}
+        ${related}
       </div>
-    </div>
-  </header>
-  <div class="app-shell__scroll" data-scroll-root>
-  <main id="main" class="legal">
-    <div class="container legal__content">
-      <h1>${escapeHtml(doc.h1)}</h1>
-      <p class="legal__meta">${escapeHtml(updatedPrefix)} ${escapeHtml(doc.updatedLabel)}</p>
-      ${renderBlocks(doc.intro || [])}
-      ${renderSections(doc.sections || [])}
-      ${cookieSettingsBlock}
-      ${related}
-    </div>
-  </main>
-  <footer class="site-footer">
-    <div class="container">
-      <div class="site-footer__bottom">
-        <p>
-          <a href="${localizedPath("/privacy", locale)}">${escapeHtml(t("footer.privacy"))}</a> ·
-          <a href="${localizedPath("/cookies", locale)}">${escapeHtml(t("footer.cookiePolicy"))}</a> ·
-          <a href="${localizedPath("/algemene-voorwaarden", locale)}">${escapeHtml(t("footer.terms"))}</a> ·
-          <a href="${localizedPath("/disclaimer", locale)}">${escapeHtml(t("footer.disclaimer"))}</a> ·
-          <button type="button" class="site-footer__text-btn" data-open-cookie-settings>${escapeHtml(t("footer.cookieSettings"))}</button>
-        </p>
-      </div>
-    </div>
-  </footer>
-  </div>
-  </div>
-  <script type="module" src="/js/page-main.js"></script>
-</body>
-</html>
-`;
+    </article>`;
+
+  return chrome.renderDocument({
+    title: doc.title,
+    description: doc.description,
+    pathname: doc.path,
+    pageId: doc.pageId,
+    main,
+    jsonLd: jsonLdForDoc(doc, getMessages(locale), locale),
+  });
 }
 
 function outputPathForDoc(doc, locale) {

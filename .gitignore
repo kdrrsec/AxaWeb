@@ -8,3 +8,6 @@ public/
 .env
 .env.*
 !.env.example
+
+# Webfonts (ITF FFL): worden bij de build van Fontshare gehaald, niet verspreiden via git
+fonts/

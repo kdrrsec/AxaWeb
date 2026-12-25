@@ -35,9 +35,9 @@ function buildBanner() {
           <a href="${localizedPath("/cookies", getLocale())}" class="cookie-consent__policy-link"></a>
         </p>
         <div class="cookie-consent__actions">
-          <button type="button" class="btn btn--primary cookie-consent__btn" data-cookie-accept-all></button>
+          <button type="button" class="btn btn--solid cookie-consent__btn" data-cookie-accept-all></button>
           <button type="button" class="btn btn--secondary cookie-consent__btn" data-cookie-reject-all></button>
-          <button type="button" class="btn btn--ghost cookie-consent__btn" data-cookie-customize></button>
+          <button type="button" class="btn btn--text cookie-consent__btn" data-cookie-customize></button>
         </div>
       </div>
       <div class="cookie-consent__prefs" data-cookie-prefs hidden>
@@ -74,8 +74,8 @@ function buildBanner() {
           </li>
         </ul>
         <div class="cookie-consent__actions cookie-consent__actions--prefs">
-          <button type="button" class="btn btn--primary cookie-consent__btn" data-cookie-save></button>
-          <button type="button" class="btn btn--ghost cookie-consent__btn" data-cookie-close-prefs></button>
+          <button type="button" class="btn btn--solid cookie-consent__btn" data-cookie-save></button>
+          <button type="button" class="btn btn--text cookie-consent__btn" data-cookie-close-prefs></button>
         </div>
       </div>
     </div>

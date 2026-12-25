@@ -1,0 +1,658 @@
+/* ---------- Hero ---------- */
+.hero {
+  padding-top: clamp(3.5rem, 9vw, 7rem);
+  overflow: hidden;
+}
+
+.hero__title {
+  max-width: 13ch;
+  font-size: clamp(3.25rem, 9vw, 8rem);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+}
+
+.hero__row {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.hero__text {
+  max-width: 30rem;
+  color: var(--muted);
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.5;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  margin-top: 2rem;
+}
+
+/* Prijs als redactioneel blok, geen kaart */
+.hero__price {
+  display: grid;
+  align-content: end;
+  gap: 0.35rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--blue);
+}
+
+.hero__price-label {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero__price-amount {
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__price-unit {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.hero__price:hover .hero__price-amount {
+  color: var(--blue-hover);
+}
+
+@media (min-width: 900px) {
+  .hero__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+/* Echte projecten als beeld */
+.hero__showcase {
+  position: relative;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+
+.hero__showcase::before {
+  content: "";
+  position: absolute;
+  inset: 22% calc(50% - 50vw) 0;
+  z-index: -1;
+  background: var(--mist);
+}
+
+.hero__laptop {
+  width: 86%;
+}
+
+.hero__phone {
+  position: absolute;
+  right: 0;
+  bottom: clamp(1.5rem, 4vw, 3rem);
+  width: clamp(7rem, 19%, 15rem);
+}
+
+/* ---------- Apparaatframes ---------- */
+
+/* Laptop: donker scherm met camera, aluminium onderkant met uitsparing */
+.laptop {
+  position: relative;
+  filter: drop-shadow(0 30px 40px rgba(10, 22, 38, 0.22));
+}
+
+.laptop__lid {
+  position: relative;
+  margin-inline: 6.5%;
+  padding: 2.4% 2.4% 1.8%;
+  border-radius: clamp(0.5rem, 1.4vw, 1.1rem) clamp(0.5rem, 1.4vw, 1.1rem) 0 0;
+  background: linear-gradient(180deg, #20252e 0%, #0b0e13 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 0 1px #3a414c;
+}
+
+/* Camera */
+.laptop__lid::before {
+  content: "";
+  position: absolute;
+  top: 1.2%;
+  left: 50%;
+  width: 0.8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #2f3846;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transform: translateX(-50%);
+}
+
+.laptop__screen {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.laptop__screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.laptop__base {
+  position: relative;
+  height: 0;
+  padding-bottom: 3.4%;
+  border-radius: 0 0 3% 3% / 0 0 100% 100%;
+  background: linear-gradient(180deg, #eef1f5 0%, #cfd5dd 45%, #a8b0bb 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Uitsparing om het scherm te openen */
+.laptop__base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 15%;
+  height: 42%;
+  border-radius: 0 0 0.6rem 0.6rem / 0 0 100% 100%;
+  background: linear-gradient(180deg, #a3abb6, #c3c9d1);
+  transform: translateX(-50%);
+}
+
+.phone {
+  padding: 0.45rem;
+  border-radius: 1.75rem;
+  background: var(--navy);
+  box-shadow: 0 30px 50px -20px rgba(10, 22, 38, 0.45);
+}
+
+.phone__screen {
+  overflow: hidden;
+  border-radius: 1.35rem;
+  aspect-ratio: 390 / 844;
+  background: #fff;
+}
+
+.phone__screen picture,
+.laptop__screen picture {
+  display: block;
+  height: 100%;
+}
+
+.phone__screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* ---------- Werk ---------- */
+.work-grid {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 760px) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.work-card__link {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.work-card__media {
+  overflow: hidden;
+  padding: 9% 7% 7%;
+  border-radius: var(--radius-lg);
+  background: var(--mist);
+}
+
+.work-card__media .laptop {
+  transition: transform 0.6s var(--ease);
+}
+
+.work-card__link:hover .work-card__media .laptop {
+  transform: translateY(-0.4rem);
+}
+
+.work-card__meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  align-items: start;
+}
+
+.work-card__title {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.work-card__category {
+  grid-column: 1;
+  color: var(--muted);
+}
+
+.work-card__arrow {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--mist);
+  transition:
+    background-color 220ms var(--ease),
+    color 220ms var(--ease);
+}
+
+.work-card__link:hover .work-card__arrow {
+  background: var(--blue);
+  color: #fff;
+}
+
+.work-card__link:hover .work-card__arrow .icon-arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- Prijzen (twee opties) ---------- */
+.offers {
+  display: grid;
+  border-top: 1px solid var(--navy-line);
+}
+
+.offer {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  padding-block: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.offer + .offer {
+  border-top: 1px solid var(--navy-line);
+}
+
+@media (min-width: 900px) {
+  .offers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .offer {
+    padding-right: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .offer + .offer {
+    padding-right: 0;
+    padding-left: clamp(2rem, 5vw, 4.5rem);
+    border-top: 0;
+    border-left: 1px solid var(--navy-line);
+  }
+}
+
+.offer__name {
+  font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+  font-weight: 600;
+}
+
+.offer__price {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.offer__from,
+.offer__unit {
+  color: var(--on-navy-muted);
+  font-size: 0.9375rem;
+}
+
+.offer__from {
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.8125rem;
+}
+
+.offer__amount {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 9vw, 7rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.offer--abonnement .offer__amount {
+  color: var(--blue-bright);
+}
+
+.offer__text {
+  max-width: 28rem;
+  color: var(--on-navy);
+  font-size: 1.0625rem;
+}
+
+.offer__extra {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--navy-line);
+}
+
+.offer__extra-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-navy-muted);
+}
+
+.offer__extra-price {
+  color: var(--on-navy-muted);
+}
+
+.offer__extra-price strong {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.offer__note {
+  max-width: 28rem;
+  color: var(--on-navy-muted);
+  font-size: 0.9375rem;
+}
+
+.offer__cta {
+  justify-self: start;
+  margin-top: 0.5rem;
+}
+
+.offers__vat {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--navy-line);
+  color: var(--on-navy-muted);
+  font-size: 0.875rem;
+}
+
+/* ---------- Werkwijze ---------- */
+.steps {
+  display: grid;
+  gap: 2.5rem 2rem;
+  counter-reset: steps;
+}
+
+@media (min-width: 700px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.step {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink);
+}
+
+.step__num {
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.step__title {
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+}
+
+.step__text {
+  color: var(--muted);
+}
+
+/* ---------- Diensten ---------- */
+.services {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 700px) {
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .services {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.service {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  background: #fff;
+  transition:
+    border-color 220ms var(--ease),
+    box-shadow 220ms var(--ease);
+}
+
+.service:hover {
+  border-color: var(--navy);
+  box-shadow: 6px 6px 0 var(--navy);
+}
+
+.service__icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0.75rem;
+  background: #eaf1ff;
+  color: var(--blue);
+}
+
+.service__icon .lucide {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.service__title {
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+}
+
+.service__text {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service {
+    transition: none;
+  }
+}
+
+/* ---------- Werkwijze als route ---------- */
+.route {
+  display: grid;
+  gap: 2rem;
+  counter-reset: route;
+}
+
+@media (min-width: 700px) {
+  .route {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+  }
+}
+
+@media (min-width: 1080px) {
+  .route {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 0.5rem;
+  }
+}
+
+.route__step {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.route__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0 1.25rem;
+  border: 2px solid var(--navy);
+  background: #fff;
+  color: var(--navy);
+  transform: skewX(-15deg);
+  transition:
+    background-color 220ms var(--ease),
+    color 220ms var(--ease),
+    box-shadow 220ms var(--ease);
+}
+
+.route__bar > * {
+  transform: skewX(15deg);
+}
+
+
+
+.route__icon {
+  display: grid;
+  color: var(--blue);
+  transition: color 220ms var(--ease);
+}
+
+.route__icon .lucide {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* De laatste stap is het doel: blauw gevuld */
+.route__step:last-child .route__bar {
+  border-color: var(--blue);
+  background: var(--blue);
+  box-shadow: 6px 6px 0 var(--navy);
+  color: #fff;
+}
+
+.route__step:last-child .route__icon {
+  color: #fff;
+}
+
+.route__step:not(:last-child):hover .route__bar {
+  background: var(--navy);
+  color: #fff;
+}
+
+.route__step:not(:last-child):hover .route__icon {
+  color: #fff;
+}
+
+.route__title {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.1;
+}
+
+.route__text {
+  padding-right: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Bij in beeld komen schuiven de blokken na elkaar in */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .route__step.reveal {
+    transition-delay: calc(var(--i) * 90ms);
+  }
+}
+
+.route__cta {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route__bar,
+  .route__icon {
+    transition: none;
+  }
+}
+
+/* ---------- Afsluitende call-to-action ---------- */
+.cta-band {
+  padding-block: clamp(4rem, 9vw, 7rem);
+  background: var(--blue);
+  color: #fff;
+}
+
+.cta-band__inner {
+  display: grid;
+  gap: 2rem;
+}
+
+.cta-band__title {
+  max-width: 14ch;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 0.98;
+}
+
+.cta-band__side {
+  display: grid;
+  gap: 1.75rem;
+  align-content: end;
+}
+
+.cta-band__text {
+  max-width: 26rem;
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.cta-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+@media (min-width: 900px) {
+  .cta-band__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 4rem;
+  }
+}

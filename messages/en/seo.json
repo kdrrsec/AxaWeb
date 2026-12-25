@@ -1,73 +1,37 @@
 {
   "siteName": "AxaWeb",
-  "defaultOgImageAlt": "AxaWeb: premium mountain landscape as visual identity",
+  "defaultOgImageAlt": "AxaWeb: websites for business owners",
   "organization": {
     "name": "AxaWeb",
     "legalName": "AxaWeb",
-    "description": "AxaWeb is a digital partner for ambitious businesses. Custom websites, web shops, hosting, maintenance, and technical support.",
+    "description": "AxaWeb designs and builds websites for business owners: a website subscription or a website you buy outright.",
     "email": "info@axaweb.nl",
     "areaServed": "Netherlands"
   },
   "pages": {
     "home": {
-      "title": "AxaWeb | Professional Websites & Digital Solutions",
-      "description": "AxaWeb designs and builds custom websites and web shops, with hosting, maintenance, and support for growing businesses. Request advice or a quote."
-    },
-    "diensten": {
-      "title": "Services | Websites, Web Shops, Hosting & Maintenance | AxaWeb",
-      "description": "Custom websites, web shops, hosting, and maintenance - from one digital partner."
-    },
-    "websites": {
-      "title": "Custom Website Design & Development | AxaWeb",
-      "description": "Custom websites by AxaWeb - with solid SEO foundations, fast load times, and clear starting prices. View packages and case studies."
-    },
-    "webshops": {
-      "title": "Custom Web Shop Development | AxaWeb",
-      "description": "Conversion-focused web shops by AxaWeb - with payments, inventory management, and room to scale. Request a quote."
-    },
-    "hosting": {
-      "title": "Hosting | Fast & Secure Website Hosting | AxaWeb",
-      "description": "Reliable website hosting with AxaWeb: SSL, backups, monitoring, and personal support. Stable hosting from a fixed annual price."
-    },
-    "onderhoud": {
-      "title": "Website Maintenance | Updates, Monitoring & Support | AxaWeb",
-      "description": "Website maintenance by AxaWeb: updates, monitoring, security, and support on a clear monthly plan."
+      "title": "AxaWeb | Your partner for a strong website",
+      "description": "Get a website built by AxaWeb. A website subscription from {subscriptionMonthly} per month or buy a website from {oneTimeFrom} one-time. Prices excl. VAT."
     },
     "pakketten": {
-      "title": "Packages & Pricing | Websites and Subscriptions | AxaWeb",
-      "description": "AxaWeb packages for websites, Website as a Service, hosting, and maintenance. Clear pricing, no surprises. Request advice with no obligation."
+      "title": "Pricing | Website subscription or buy a website | AxaWeb",
+      "description": "Website subscription from {subscriptionMonthly} per month with a 12-month contract, or cancel monthly. Buy a website from {oneTimeFrom} one-time. Prices excl. 21% VAT."
     },
     "projecten": {
-      "title": "Projects | View Our Work | AxaWeb",
-      "description": "Live AxaWeb websites such as Bandendepot, Axanet, and ViralOn - focused on structure, presence, and technical quality."
-    },
-    "contact": {
-      "title": "Contact | Request a Quote | AxaWeb",
-      "description": "Get in touch with AxaWeb about a website, web shop, hosting, or maintenance. Personal reply within one business day."
+      "title": "Projects | Websites for businesses | AxaWeb",
+      "description": "See websites AxaWeb designed and built for business owners, from hair salons and driving schools to professional service firms. All of them live."
     },
     "offerte": {
-      "title": "Request a Quote | Website or Web Shop | AxaWeb",
-      "description": "Request a quote from AxaWeb for your website or web shop. Clear starting prices, personal advice, and prompt follow-up."
+      "title": "Request a quote | Put your website together | AxaWeb",
+      "description": "Request a quote from AxaWeb: website subscription from {subscriptionMonthly} per month, buy a website from {oneTimeFrom}, online shop or custom build. Prices excl. VAT."
     },
-    "privacy": {
-      "title": "Privacy Policy | AxaWeb",
-      "description": "AxaWeb privacy policy: what data we process via forms, cookies, Analytics, and Clarity, and which rights you have."
+    "overOns": {
+      "title": "About us | Who is AxaWeb | AxaWeb",
+      "description": "AxaWeb designs and builds websites for business owners in the Netherlands. Personal, fast and clearly priced. Read briefly who we are and how we work."
     },
-    "terms": {
-      "title": "Terms & Conditions | AxaWeb",
-      "description": "AxaWeb terms and conditions for websites, web shops, hosting, maintenance, and Website as a Service. Clear agreements on collaboration."
-    },
-    "cookies": {
-      "title": "Cookie Policy | AxaWeb",
-      "description": "AxaWeb cookie policy: which cookie categories we use, Google Analytics, Microsoft Clarity, and how you change your consent."
-    },
-    "disclaimer": {
-      "title": "Disclaimer | AxaWeb",
-      "description": "AxaWeb disclaimer regarding accuracy of information, external links, liability, intellectual property, and site changes."
-    },
-    "notFound": {
-      "title": "Page Not Found | AxaWeb",
-      "description": "This page no longer exists. Return to the homepage, browse our services and projects, or contact AxaWeb for help."
+    "contact": {
+      "title": "Contact | Schedule an intro call | AxaWeb",
+      "description": "Contact AxaWeb by email or request a quote straight away. You will hear back within one business day. Including answers to frequently asked questions."
     }
   },
   "services": {

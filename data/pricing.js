@@ -1,260 +1,147 @@
 /**
- * Centrale pricing-configuratie voor AxaWeb.
- * Alle bedragen zijn exclusief 21% btw.
+ * Centrale prijsconfiguratie van AxaWeb.
  *
- * Terugkerende diensten kennen uitsluitend twee looptijden: `monthly` en `12`.
- * Waar een looptijd nog geen vastgestelde prijs heeft, staat die looptijd in
- * `pendingTerms` en wordt hij niet in de UI aangeboden.
+ * Alle pakketten, bedragen en inbegrepen onderdelen staan alleen hier.
+ * Pagina's, gestructureerde data en de offertepagina lezen uit dit bestand.
+ * Bedragen zijn vanafprijzen in euro, exclusief btw.
+ *
+ * Looptijden: uitsluitend 12 maanden vast of maandelijks opzegbaar. De
+ * looptijd zegt hoe lang een abonnement minimaal loopt; de prijs blijft een
+ * bedrag per maand.
  */
 
 export const pricing = {
   currency: "EUR",
-  locale: "nl-NL",
+  vatRate: 21,
+  pricesExcludeVat: true,
 
-  /** Eenmalige websiteontwikkeling */
-  oneTime: {
-    id: "one-time",
-    plans: [
-      {
-        id: "start",
-        price: 495,
-        featured: false,
-        featureKeys: ["onepage", "responsive", "contactForm", "basicSeo", "ssl", "delivery"],
-        ctaKey: "requestQuote",
-        href: "/offerte",
-      },
-      {
-        id: "business",
-        price: 795,
-        featured: true,
-        badgeKey: "mostChosen",
-        featureKeys: ["upToFivePages", "customDesign", "portfolio", "maps", "basicSeo", "performance"],
-        ctaKey: "discussWebsite",
-        href: "/offerte",
-      },
-      {
-        id: "premium",
-        price: 1595,
-        featured: false,
-        featureKeys: ["allBusiness", "morePages", "customFeatures", "api", "animations", "priority"],
-        ctaKey: "requestCustom",
-        href: "/offerte",
-      },
-    ],
-  },
-
-  /** Website as a Service - hoofdpakketten (maandbedragen, excl. btw) */
-  waas: {
-    id: "waas",
+  /** Websiteabonnement (WaaS): maandbedrag per looptijd */
+  subscription: {
+    id: "abonnement",
     defaultTerm: "12",
-    terms: [
-      { id: "monthly", months: 1 },
-      { id: "12", months: 12, badgeKey: "bestPrice" },
-    ],
-    /** Flexibel maandelijks is altijd dit bedrag duurder dan het 12-maandentarief */
-    monthlySurcharge: 15,
-    ctaKey: "planIntro",
-    href: "/contact",
-    /**
-     * Drie hoofdpakketten. `pages` is het indicatieve maximum aantal pagina's,
-     * `mailboxes` het aantal inbegrepen zakelijke mailboxen (0 = niet inbegrepen),
-     * `includesBooking` geeft aan of het BASIS boekingssysteem inbegrepen is.
-     */
+    terms: ["12", "monthly"],
+    /** Geen eenmalige ontwikkelkosten voor standaardwebsites in een abonnement */
+    setupFee: 0,
+    /** Maandelijks opzegbaar kost per maand dit bedrag meer dan 12 maanden vast */
+    monthlySurcharge: 5,
     plans: [
       {
         id: "start",
-        icon: "layout",
-        featured: false,
-        prices: { monthly: 54.5, "12": 39.5 },
+        prices: { "12": 19.95 },
         pages: 1,
+        seo: "basic",
+        /** 0 = niet inbegrepen, als uitbreiding te kiezen */
         mailboxes: 0,
-        includesBooking: false,
-        addonIds: ["businessEmail", "booking"],
-        featureKeys: [
-          "waasOnePage",
-          "waasResponsive",
-          "waasHostingSsl",
-          "waasAutomaticBackups",
-          "waasTechnicalMaintenance",
-          "waasBasicSeo",
-          "waasContactForm",
-          "waasBasicSupport",
-        ],
+        booking: false,
+        support: "standard",
       },
       {
         id: "business",
-        icon: "building2",
-        featured: true,
-        badgeKey: "mostChosen",
-        prices: { monthly: 74, "12": 59 },
+        recommended: true,
+        prices: { "12": 29.95 },
         pages: 5,
+        seo: "basic",
         mailboxes: 3,
-        includesBooking: true,
-        featureKeys: [
-          "waasUpToFivePages",
-          "waasResponsive",
-          "waasHostingSsl",
-          "waasAutomaticBackups",
-          "waasTechnicalMaintenance",
-          "waasBasicSeo",
-          "waasContactQuoteForm",
-          "waasMailboxesIncluded",
-          "waasBookingIncluded",
-          "waasStandardSupport",
-          "waasSmallContentEdits",
-        ],
+        booking: true,
+        support: "standard",
       },
       {
         id: "premium",
-        icon: "craft",
-        featured: false,
-        prices: { monthly: 94, "12": 79 },
+        prices: { "12": 39.95 },
         pages: 10,
+        seo: "extended",
         mailboxes: 8,
-        includesBooking: true,
-        featureKeys: [
-          "waasUpToTenPages",
-          "waasAllBusiness",
-          "waasMailboxesIncluded",
-          "waasBookingIncluded",
-          "waasExtendedIntegrations",
-          "waasMoreContentSupport",
-          "waasPrioritySupport",
-          "waasMoreCustomisation",
-        ],
+        booking: true,
+        support: "priority",
       },
     ],
-    /**
-     * Optionele add-ons. Alleen tonen bij de pakketten in `availableFor`.
-     * Nieuwe premium AxaBook-functionaliteit kan hier later worden toegevoegd.
-     */
-    addons: [
-      { id: "businessEmail", price: 7.5, billing: "oneTime", availableFor: ["start"] },
-      { id: "booking", price: 7.5, billing: "monthly", availableFor: ["start"] },
-    ],
-    /**
-     * Branchespecifieke voorbeelden. Dit is positionering, geen eigen pricing:
-     * iedere branche wordt geleverd binnen Start, Business of Premium.
-     */
-    industries: [
-      { id: "beauty-barber", icon: "scissors", bookingKey: "appointments" },
-      { id: "restaurant", icon: "utensils", bookingKey: "reservations" },
-      { id: "automotive", icon: "car" },
-      { id: "sport-fitness", icon: "dumbbell", bookingKey: "bookings" },
-      { id: "professional-services", icon: "briefcase" },
-    ],
+    /** Bij elk abonnement inbegrepen */
+    included: ["design", "hosting", "ssl", "maintenance", "responsive", "contactForm"],
   },
 
-  hosting: {
-    id: "hosting",
-    defaultTerm: "12",
-    terms: [{ id: "12", months: 12, badgeKey: "bestPrice" }],
-    /** Maandelijkse hostingtarieven zijn commercieel nog niet vastgesteld. */
-    pendingTerms: ["monthly"],
+  /** Website kopen: eenmalige ontwikkeling */
+  oneTime: {
+    id: "eenmalig",
     plans: [
-      {
-        id: "essential",
-        featured: false,
-        /** Jaarbedrag bij een looptijd van 12 maanden */
-        prices: { "12": 89 },
-        featureKeys: ["ssl", "automaticBackups", "businessEmail", "ssd", "emailSupport"],
-        ctaKey: "requestEssential",
-        href: "/offerte",
-      },
+      { id: "start", price: 295, features: ["onepage", "responsive", "contactForm", "basicSeo"] },
       {
         id: "business",
-        featured: true,
-        badgeKey: "mostChosen",
-        prices: { "12": 179 },
-        featureKeys: ["allEssential", "moreStorage", "uptime", "prioritySupport", "yearlyCheck"],
-        ctaKey: "requestBusiness",
-        href: "/offerte",
+        recommended: true,
+        price: 495,
+        features: ["upToFivePages", "design", "responsive", "basicSeo", "contactForm"],
       },
       {
-        id: "managed",
-        featured: false,
-        onRequest: true,
-        featureKeys: ["allBusinessHosting", "updatesIncluded", "proactive", "fixedContact", "sla"],
-        ctaKey: "discussOptions",
-        href: "/contact",
+        id: "premium",
+        price: 795,
+        features: ["upToTenPages", "extendedDesign", "extendedSeo", "extraFeatures"],
       },
     ],
   },
 
-  maintenance: {
-    id: "maintenance",
-    defaultTerm: "12",
-    terms: [
-      { id: "monthly", months: 1 },
-      { id: "12", months: 12, badgeKey: "bestPrice" },
-    ],
-    plans: [
-      {
-        id: "basic",
-        featured: false,
-        prices: { monthly: 39, "12": 32 },
-        featureKeys: ["cmsUpdates", "backupCheck", "healthCheck", "emailSupport"],
-        ctaKey: "chooseBasic",
-        href: "/offerte",
-      },
-      {
-        id: "business",
-        featured: true,
-        badgeKey: "mostChosen",
-        prices: { monthly: 79, "12": 64 },
-        featureKeys: ["allBasic", "monitoring", "incidentPriority", "smallEdits", "quarterlyReport"],
-        ctaKey: "chooseBusiness",
-        href: "/offerte",
-      },
-      {
-        id: "custom",
-        featured: false,
-        onRequest: true,
-        featureKeys: ["allBusinessMaint", "slaResponse", "devHours", "directAdmin"],
-        ctaKey: "discussSituation",
-        href: "/contact",
-      },
-    ],
-  },
+  /** Prijs op aanvraag */
+  onRequest: ["webshop", "maatwerk", "integraties"],
+
+  /**
+   * Losse diensten en uitbreidingen.
+   * billing: "oneTime" | "monthly" | "yearly" | "onRequest".
+   * appliesTo beperkt een prijs tot een model en pakket (bijv. alleen Start-abonnement).
+   */
+  extras: [
+    { id: "email", price: 7.5, billing: "oneTime", appliesTo: { model: "abonnement", plans: ["start"] } },
+    { id: "booking", price: 7.5, billing: "monthly", appliesTo: { model: "abonnement", plans: ["start"] } },
+    { id: "maintenance", price: 25, billing: "monthly" },
+    { id: "extraPage", price: 25, billing: "oneTime" },
+    { id: "whatsapp", billing: "onRequest" },
+  ],
+
+  /** Zelfstandige hosting, ongewijzigd: jaarbedragen */
+  hosting: [
+    { id: "essential", price: 89, billing: "yearly" },
+    { id: "business", price: 179, billing: "yearly" },
+    { id: "managed", billing: "onRequest" },
+  ],
 };
 
-/** Actieve WaaS-hoofdpakketten (enabled !== false) */
-export function getWaasPlans() {
-  return pricing.waas.plans.filter((plan) => plan.enabled !== false);
+/* Maandelijks opzegbaar = 12 maanden vast + toeslag (in centen gerekend) */
+for (const plan of pricing.subscription.plans) {
+  plan.prices.monthly =
+    (Math.round(plan.prices["12"] * 100) + Math.round(pricing.subscription.monthlySurcharge * 100)) / 100;
 }
 
-/** Add-ons die bij een pakket getoond mogen worden */
-export function getWaasAddons(planId) {
-  return pricing.waas.addons.filter((addon) => addon.availableFor.includes(planId));
+export function getSubscriptionPlan(id) {
+  return pricing.subscription.plans.find((plan) => plan.id === id);
 }
 
-export function getWaasAddon(addonId) {
-  return pricing.waas.addons.find((addon) => addon.id === addonId);
+export function getOneTimePlan(id) {
+  return pricing.oneTime.plans.find((plan) => plan.id === id);
 }
 
-/** Branchevoorbeelden; puur positionering, zonder eigen prijzen */
-export function getWaasIndustries() {
-  return pricing.waas.industries.filter((industry) => industry.enabled !== false);
+export function getExtra(id) {
+  return pricing.extras.find((extra) => extra.id === id);
 }
 
-/** Maandtotaal van een pakket inclusief gekozen maandelijkse add-ons */
-export function getWaasMonthlyTotal(planId, termId = pricing.waas.defaultTerm, addonIds = []) {
-  const plan = getWaasPlans().find((p) => p.id === planId);
-  if (!plan) return null;
-  const base = plan.prices[termId] ?? plan.prices.monthly;
-  const addons = addonIds
-    .map((id) => getWaasAddon(id))
-    .filter((addon) => addon && addon.billing === "monthly" && addon.availableFor.includes(planId))
-    .reduce((sum, addon) => sum + addon.price, 0);
-  return Math.round((base + addons) * 100) / 100;
+/** Laagste maandprijs bij 12 maanden vast */
+export function subscriptionFrom() {
+  return Math.min(...pricing.subscription.plans.map((plan) => plan.prices["12"]));
 }
 
-/** Cijfernotatie per taal; de bedragen zelf zijn in beide talen identiek. */
-const numberLocales = { nl: "nl-NL", en: "en-GB" };
+/** Laagste eenmalige prijs */
+export function oneTimeFrom() {
+  return Math.min(...pricing.oneTime.plans.map((plan) => plan.price));
+}
+
+/** Optellen in centen, zodat €24,95 + €7,50 precies €32,45 blijft. */
+export function addAmounts(...amounts) {
+  return amounts.reduce((sum, amount) => sum + Math.round(Number(amount || 0) * 100), 0) / 100;
+}
+
+const numberLocales = {
+  nl: "nl-NL",
+  en: "en-GB",
+};
 
 /**
- * Format bedrag als €495 / €1.595 / €39,50 (nl) of €1,595 / €39.50 (en).
- * Decimalen alleen tonen wanneer het bedrag ze werkelijk heeft.
+ * Notatie zonder overbodige decimalen: €295, €24,95 (nl) of €24.95 (en).
  */
 export function formatEuro(amount, locale = "nl") {
   if (amount === null || amount === undefined || Number.isNaN(Number(amount))) return "";
@@ -267,53 +154,11 @@ export function formatEuro(amount, locale = "nl") {
   return `€${formatted}`;
 }
 
-/**
- * Besparing t.o.v. maandelijks flexibel betalen over de contractduur.
- * @returns {{ amount: number, months: number } | null}
- */
-export function calcSavings(monthlyPrice, termPrice, termMonths) {
-  if (!monthlyPrice || !termPrice || !termMonths || termMonths <= 1) return null;
-  const amount = Math.round((monthlyPrice - termPrice) * termMonths * 100) / 100;
-  if (amount <= 0) return null;
-  return { amount, months: termMonths };
-}
-
-/** Looptijden die daadwerkelijk een prijs hebben en dus getoond mogen worden */
-export function getAvailableTerms(catalog) {
-  const pending = new Set(catalog.pendingTerms || []);
-  return (catalog.terms || []).filter((term) => !pending.has(term.id));
-}
-
-export function getOneTimePlans() {
-  return pricing.oneTime.plans;
-}
-
-export function getHostingPlans() {
-  return pricing.hosting.plans;
-}
-
-export function getMaintenancePlans() {
-  return pricing.maintenance.plans;
-}
-
-/** Laagste WaaS-vanafprijs: Start bij een looptijd van 12 maanden */
-export function getWaasFromPrice() {
-  const prices = getWaasPlans().map((p) => p.prices["12"] ?? p.prices.monthly);
-  return Math.min(...prices);
-}
-
-export function getOneTimeFromPrice() {
-  return Math.min(...pricing.oneTime.plans.map((p) => p.price));
-}
-
-/** Laagste hosting-vanafprijs (jaarbedrag) */
-export function getHostingFromPrice() {
-  const priced = pricing.hosting.plans.filter((p) => !p.onRequest);
-  return Math.min(...priced.flatMap((p) => Object.values(p.prices)));
-}
-
-/** Laagste onderhouds-vanafprijs (maandbedrag) */
-export function getMaintenanceFromPrice() {
-  const priced = pricing.maintenance.plans.filter((p) => !p.onRequest);
-  return Math.min(...priced.flatMap((p) => Object.values(p.prices)));
+/** Vaste bedragen als tekst, per locale, voor templates en SEO-teksten. */
+export function priceLabels(locale = "nl") {
+  return {
+    subscriptionMonthly: formatEuro(subscriptionFrom(), locale),
+    oneTimeFrom: formatEuro(oneTimeFrom(), locale),
+    vatRate: `${pricing.vatRate}%`,
+  };
 }

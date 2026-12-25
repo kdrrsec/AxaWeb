@@ -21,7 +21,7 @@ export const cookiesDoc = {
     },
     {
       type: "p",
-      html: `For the processing of personal data, see also the <a href="/privacy">privacy statement</a>.`,
+      html: `For the processing of personal data, see also the <a href="/en/privacy">privacy statement</a>.`,
     },
   ],
   sections: [
@@ -102,9 +102,6 @@ export const cookiesDoc = {
             },
             {
               html: "<strong>Microsoft Clarity:</strong> session insights and session recordings, only after consent. Sensitive fields on the contact and quote form are masked; other page text is not fully masked by default.",
-            },
-            {
-              html: "<strong>Google Fonts:</strong> loads the Manrope font for display.",
             },
             {
               html: "<strong>Marketing tools:</strong> not active without marketing consent.",
