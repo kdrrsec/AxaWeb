@@ -40,7 +40,7 @@
 
 ## Projecten
 
-- [Bandendepot](https://axaweb.nl/projecten/bandendepot): Conversiegerichte website voor een online bandenassortiment, met een snelle route naar offerte en advies.
+- [Bandendepot](https://axaweb.nl/projecten/bandendepot): Conversiegerichte website voor autobanden, met het offerteformulier direct in beeld en een snelle route naar advies.
 - [Axanet](https://axaweb.nl/projecten/axanet): Premium B2B-website voor IT-beheer en support, gebouwd rond vertrouwen en een heldere kennismakingsflow.
 - [ViralOn](https://axaweb.nl/projecten/viralon): Donkere marketingwebsite voor short-form content, met sterke CTA's en een duidelijk groeiproces.
 - [Kadir's Hairstyle](https://axaweb.nl/projecten/kadirs-hairstyle): Stijlvolle website voor een herenkapper in Zutphen, met heldere prijzen en een eigen online afsprakensysteem.
